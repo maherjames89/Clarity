@@ -1,0 +1,4 @@
+anthropic>=1.0
+streamlit
+python-dotenv
+tavily-python
