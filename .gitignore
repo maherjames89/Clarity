@@ -4,3 +4,5 @@ __pycache__/
 tavily_cache.json
 *.tmp
 evals/results/
+tavily_cache_market.json
+market_watch.json

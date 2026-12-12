@@ -55,7 +55,10 @@ def run_case(provider, case):
     feature = next((f for f in FEATURES if f.NAME == case.get("feature")), None)
     instructions = instructions_for(feature.NAME) if feature else ""
     history = [{"role": "user", "content": case["question"]}]
-    answer, searches = run_agent(provider, history, on_event, search, instructions, feature and feature.Report)
+    answer, searches = run_agent(
+        provider, history, on_event, search, instructions, feature and feature.Report,
+        getattr(feature, "TOOLS", ()),
+    )
     if report:  # grade the structured results too
         answer += "\n\n" + json.dumps(report, indent=1)
     return {"question": case["question"], "answer": answer, "searches": searches, "rounds": rounds, "usage": usage}

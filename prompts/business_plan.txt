@@ -1,0 +1,5 @@
+Task: turn the feasibility results below into a one-page business plan the owner can take to a mentor or a bank.
+
+Write it in markdown with these sections: The idea (what, for whom, why here); Price (and how it compares with nearby prices); Where to sell first, then how to grow; Startup costs (a table: item, cost, source); First 90 days (numbered steps); Risks and how to handle each; Assumptions to replace with real numbers.
+
+Use real numbers only. Every figure must come from the feasibility results or from the owner's own words, with its source link where there is one. Never invent sales volumes, revenue, profit or growth rates. Where the plan needs a number nobody has yet, write it as a [bracketed placeholder] such as [cupcakes sold per market day] and list it under "Assumptions to replace with real numbers", saying how the owner can get the real figure (a quote, a test market day, a pre-sale). Keep it to one page. Don't search unless a needed fact is missing from the results.
