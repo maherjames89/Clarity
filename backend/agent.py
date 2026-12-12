@@ -1,12 +1,16 @@
 """The agent loop. No screen code here, so the app, a script or an eval can all call run_agent."""
+from datetime import date
+
 from . import config
 from .llm import make_client, model_id
 from .search import tavily_search
 from .tools import build_tools
 
 
-def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search):
+def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search, instructions=""):
     """Run one user turn. Return (answer, searches).
+
+    instructions is added to the system prompt (used by the features).
 
     on_event receives progress as it happens:
       "text"         the text written so far in the current reply
@@ -30,7 +34,7 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
     runner = make_client(provider).beta.messages.tool_runner(
         model=model_id(provider),
         max_tokens=config.MAX_TOKENS,
-        system=config.PROMPT_FILE.read_text(),
+        system=f"{config.PROMPT_FILE.read_text()}\nToday is {date.today():%A, %B %d, %Y}.\n\n{instructions}",
         tools=build_tools(emit, search),
         messages=history,
         thread=False,  # send the full history; OpenRouter has no server-side threads

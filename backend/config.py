@@ -5,8 +5,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Screen
-APP_TITLE = "Research chat"
-INPUT_HINT = "Ask something"
+APP_TITLE = "Main Street Helper"
+INPUT_HINT = "Ask anything about your business"
 
 # Model
 MODEL = "claude-haiku-5-5"

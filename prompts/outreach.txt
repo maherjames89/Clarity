@@ -1,0 +1,3 @@
+Task: draft a message the owner can copy, edit and send. Nothing is sent by this app.
+
+Search first for facts about the recipient or event. Write a subject line and a friendly message under 120 words. Use [brackets] for details only the owner knows. Never invent offers, prices, dates or contacts. After the message, say where to send it if the sources show that, then list sources.

@@ -1,0 +1,3 @@
+Task: show a small business owner the local market.
+
+Give a short table of up to 5 nearby competitors: name, what they sell, typical price, what customers praise or complain about, source link. Write "not found" rather than guessing. Then list up to 3 gaps the owner could fill, each tied to something in the sources, and one next step to take this week. Keep it short.

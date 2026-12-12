@@ -5,6 +5,7 @@ import anthropic
 import streamlit as st
 
 from backend.agent import run_agent
+from backend.features import FEATURES, instructions_for
 from backend import config
 from backend.llm import model_id
 
@@ -24,7 +25,7 @@ def render(message):
                     st.markdown(f"- [{r['title']}]({r['url']})")
 
 
-def answer_live(provider, history):
+def answer_live(provider, history, instructions=""):
     """Run the agent, showing searches and text as they arrive. Return (answer, searches)."""
     progress = st.empty()
     status = progress.status("Thinking...")
@@ -45,7 +46,7 @@ def answer_live(provider, history):
             status.update(label="Reading results...")
 
     try:
-        return run_agent(provider, history, on_event)
+        return run_agent(provider, history, on_event, instructions=instructions)
     finally:
         progress.empty()
         live.empty()
@@ -61,22 +62,59 @@ if not available or not os.environ.get("TAVILY_API_KEY"):
 provider = st.sidebar.radio("Provider", available)
 st.sidebar.caption(f"Model: {model_id(provider)}")
 
-st.session_state.setdefault("messages", [])
-for past in st.session_state.messages:
-    with st.chat_message(past["role"]):
-        render(past)
-
-if question := st.chat_input(config.INPUT_HINT):
-    user_message = {"role": "user", "content": question}
-    with st.chat_message("user"):
-        render(user_message)
-    history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
-    with st.chat_message("assistant"):
+def feature_tab(provider, feature, business, area):
+    """One tab: an optional text box, a button, and the last result."""
+    extra = st.text_area(feature.EXTRA_LABEL, key=f"extra-{feature.NAME}") if feature.EXTRA_LABEL else ""
+    saved = st.session_state.setdefault("results", {})
+    if st.button(feature.BUTTON, key=f"run-{feature.NAME}", type="primary"):
+        if not business.strip() or not area.strip():
+            st.warning("Fill in your business and neighborhood first.")
+            return
+        question = feature.build_question(business, area, extra)
         try:
-            answer, searches = answer_live(provider, history + [user_message])
+            answer, searches = answer_live(
+                provider, [{"role": "user", "content": question}], instructions_for(feature.NAME)
+            )
         except anthropic.APIError as error:
             st.error(f"{provider} API error: {error.message}")
-        else:
-            reply = {"role": "assistant", "content": answer, "searches": searches}
-            st.session_state.messages += [user_message, reply]
-            render(reply)
+            return
+        saved[feature.NAME] = {"content": answer, "searches": searches, "for": f"{business}, {area}"}
+    if feature.NAME in saved:
+        st.caption(f"For {saved[feature.NAME]['for']}")
+        render(saved[feature.NAME])
+
+
+def chat_tab(provider):
+    st.session_state.setdefault("messages", [])
+    conversation = st.container()
+    question = st.chat_input(config.INPUT_HINT)
+    with conversation:
+        for past in st.session_state.messages:
+            with st.chat_message(past["role"]):
+                render(past)
+        if not question:
+            return
+        user_message = {"role": "user", "content": question}
+        with st.chat_message("user"):
+            render(user_message)
+        history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
+        with st.chat_message("assistant"):
+            try:
+                answer, searches = answer_live(provider, history + [user_message])
+            except anthropic.APIError as error:
+                st.error(f"{provider} API error: {error.message}")
+            else:
+                reply = {"role": "assistant", "content": answer, "searches": searches}
+                st.session_state.messages += [user_message, reply]
+                render(reply)
+
+
+business = st.text_input("Your business", placeholder="Cupcake shop")
+area = st.text_input("Neighborhood", placeholder="Ballard, Seattle")
+
+*tabs, ask = st.tabs([f.TITLE for f in FEATURES] + ["Ask anything"])
+for tab, feature in zip(tabs, FEATURES):
+    with tab:
+        feature_tab(provider, feature, business, area)
+with ask:
+    chat_tab(provider)

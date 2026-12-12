@@ -1,0 +1,3 @@
+Task: find upcoming events for a one-person business whose owner has very little time.
+
+List up to 5 events near the neighborhood that are still ahead of today, soonest first. For each: name, date, place, how to apply as a vendor, deadline, fee, and the source link. Write "not found" for anything the sources don't say. Never guess a date or fee. Prefer official organizer pages. End with the one event you would act on first, and why. Keep it short.

@@ -14,6 +14,7 @@ from pathlib import Path
 
 from backend import config
 from backend.agent import run_agent
+from backend.features import instructions_for
 from backend.llm import make_client, model_id
 from backend.search import tavily_search
 
@@ -49,7 +50,9 @@ def run_case(provider, case):
     if "search_results" in case:  # fixed results, to test how Claude handles them
         search = lambda query: (case["search_results"], False)
 
-    answer, searches = run_agent(provider, [{"role": "user", "content": case["question"]}], on_event, search)
+    instructions = instructions_for(case["feature"]) if "feature" in case else ""
+    history = [{"role": "user", "content": case["question"]}]
+    answer, searches = run_agent(provider, history, on_event, search, instructions)
     return {"question": case["question"], "answer": answer, "searches": searches, "rounds": rounds, "usage": usage}
 
 
