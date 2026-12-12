@@ -4,6 +4,8 @@ from typing import Literal, get_args
 
 from pydantic import BaseModel, Field
 
+from ..search import page_images
+
 NAME = "events"
 TITLE = "Events"
 BUTTON = "Find events"
@@ -161,3 +163,20 @@ def build_question(business, area, extra):
     else:
         question += " I haven't given a budget or preferences."
     return question
+
+
+NOT_A_PHOTO = ("logo", "icon", "favicon", "sprite", "avatar", "pixel", "badge", "button", "banner-ad", ".svg", ".gif")
+
+
+def pick_photo(images):
+    """The first image that looks like a photo, not a logo or icon. Only https links."""
+    for url in images:
+        url = str(url).strip()
+        if url.startswith("https://") and not any(word in url.lower() for word in NOT_A_PHOTO):
+            return url
+    return ""
+
+
+def event_photos(events):
+    """A real photo for each event, taken from its own page with Tavily Extract. Return {event url: photo or ""}."""
+    return {url: pick_photo(images) for url, images in page_images([e["url"] for e in events]).items()}

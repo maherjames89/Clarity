@@ -1,4 +1,4 @@
-"""Event tiles, with filters that work on the results already found (no new search), and a hand-off to Outreach.
+"""Event cards with real photos, and filters that work on the results already found (no new search), and a hand-off to Outreach.
 
 Each event lands in one of three groups:
   match   meets every filter and must-have, as far as the sources show
@@ -6,12 +6,13 @@ Each event lands in one of three groups:
   out     a source shows it fails a filter or must-have; counted, not shown
 """
 import hashlib
+import html
 import json
 from datetime import date
 
 import streamlit as st
 
-from backend.features.events import DISTANCES, EVENT_TYPES, NOT_PUBLISHED, search_window
+from backend.features.events import DISTANCES, EVENT_TYPES, NOT_PUBLISHED, event_photos, search_window
 
 from .common import clean, safe_url
 
@@ -178,25 +179,51 @@ def _analysis(event):
         st.markdown(f"**Next step:** {clean(advice['next_action'])}")
 
 
-def _tile(event, key, to_check, nice_to_have):
+PHOTO_STYLE = "width:100%;height:190px;object-fit:cover;border-radius:8px;display:block"
+LABEL = "<div style='font-size:.85rem;opacity:.7'>{}</div>"
+BIG = "<div style='font-size:1.55rem;font-weight:600;line-height:1.3;color:{}'>{}</div>"
+
+
+def _photo(url):
+    """A real photo from the event's own page, or a quiet placeholder. Never a stand-in picture."""
+    if url := safe_url(url):
+        st.markdown(f'<img src="{html.escape(url, quote=True)}" alt="" referrerpolicy="no-referrer" '
+                    f'loading="lazy" style="{PHOTO_STYLE}">', unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div style="{PHOTO_STYLE};background:rgba(128,128,128,.12);display:flex;align-items:center;'
+                    'justify-content:center;font-size:.85rem;opacity:.7">No photo on the event page</div>',
+                    unsafe_allow_html=True)
+
+
+def _fee_text(event):
+    """The published booth fee, big. "$" is written as an entity so markdown doesn't read it as math."""
+    amount = event.get("fee_amount")
+    if amount is None:
+        return "inherit", "<span style='font-size:1.1rem'>Not published</span>"
+    return "inherit", "Free" if amount == 0 else f"&#36;{amount:,.0f}"
+
+
+def _card(event, key, to_check, nice_to_have, photo):
     advice = event.get("advice", {})
     with st.container(border=True):
-        name, score = st.columns([5, 1], vertical_alignment="center")
-        name.markdown(f"**{clean(event['name'])}**")
-        if advice.get("score"):
-            with score:
-                st.badge(f"Fit {advice['score']}/10", color="green" if advice["score"] >= 7 else "gray")
+        _photo(photo)
+        st.markdown(f"<div style='font-size:1.2rem;font-weight:600;margin-top:.4rem'>{html.escape(event['name'])}</div>",
+                    unsafe_allow_html=True)
         kind = " · ".join(x for x in (event.get("event_type"), event.get("distance")) if x)
-        st.caption(
+        st.markdown(
             f":material/calendar_today: {clean(event['date'])}  \n:material/location_on: {clean(event['place'])}"
-            + (f"  \n:material/sell: {clean(kind)}" if kind else "")
+            + (f"  \n:gray[:material/sell: {clean(kind)}]" if kind else "")
         )
+        st.markdown("<hr style='margin:.2rem 0 .1rem'>", unsafe_allow_html=True)
+        fee_box, fit_box = st.columns(2)
+        fee_box.markdown(LABEL.format("Booth fee") + BIG.format(*_fee_text(event)), unsafe_allow_html=True)
+        score = advice.get("score") or 0
+        fit_box.markdown(LABEL.format("Fit score") + BIG.format("#1a9e8f" if score >= 7 else "inherit",
+                                                                f"{score}/10" if score else "–"),
+                         unsafe_allow_html=True)
         if advice.get("why_picked"):
-            st.markdown(f"<small>{clean(advice['why_picked'])}</small>", unsafe_allow_html=True)
-        apply, deadline, fee = st.columns([2, 1, 1])
-        apply.markdown(f"<small>**How to apply**</small>  \n{_found(event['how_to_apply'])}", unsafe_allow_html=True)
-        deadline.markdown(f"<small>**Deadline**</small>  \n{_found(event['deadline'])}", unsafe_allow_html=True)
-        fee.markdown(f"<small>**Fee**</small>  \n{_found(event['fee'])}", unsafe_allow_html=True)
+            st.markdown(LABEL.format("Why it works") + f"<div>{html.escape(advice['why_picked'])}</div>",
+                        unsafe_allow_html=True)
         wanted = {p.strip().lower() for p in nice_to_have}
         met = [c["preference"] for c in event.get("checks", [])
                if c["status"] == "Confirmed" and c["preference"].strip().lower() in wanted]
@@ -208,11 +235,24 @@ def _tile(event, key, to_check, nice_to_have):
             if url := safe_url(event["url"]):
                 st.link_button("Event page", url, icon=":material/open_in_new:")
             st.button(
-                "Draft outreach for this", key=f"draft-{key}", on_click=_use_for_outreach, args=(event,),
+                "Draft outreach", key=f"draft-{key}", on_click=_use_for_outreach, args=(event,),
                 help="Fills in the Outreach tab", icon=":material/mail:",
             )
-        with st.expander("Detailed analysis"):
+        with st.expander("Explore event"):
+            st.markdown(
+                f"**How to apply:** {_found(event['how_to_apply'])}  \n"
+                f"**Deadline:** {_found(event['deadline'])}  \n"
+                f"**Fee, as published:** {_found(event['fee'])}"
+            )
             _analysis(event)
+
+
+def _grid(items, sig, nice, photos, show_reasons):
+    """Two cards per row; Streamlit stacks them on a phone."""
+    for i in range(0, len(items), 2):
+        for column, (rank, event, reasons) in zip(st.columns(2), items[i:i + 2]):
+            with column:
+                _card(event, f"{sig}-{rank}", reasons if show_reasons else [], nice, photos.get(event["url"], ""))
 
 
 def render(data):
@@ -224,6 +264,7 @@ def render(data):
     typed = st.session_state.get("extra-events", "").strip()
     used = st.session_state.setdefault(f"events-searched-with-{sig}", typed)
 
+    st.markdown("### Discover local events")
     st.success(f"**Start here:** {clean(data['top_pick'])}")
     _interpretation(prefs)
     if typed != used:
@@ -242,22 +283,40 @@ def render(data):
     narrowed = bool(must_haves) or f["max_fee"] is not None or f["dates"] or f["types"] or f["statuses"] \
         or f["min_score"] > 1 or len(f["distances"]) < len(DISTANCES)
     nice = prefs.get("nice_to_have", [])
+    photos = _photos(data["events"], sig)
+    shown = len(groups["match"]) + len(groups["verify"])
+    count, order = st.columns([3, 2], vertical_alignment="bottom")
+    count.markdown(f"#### {shown} {'opportunity' if shown == 1 else 'opportunities'}")
+    order.markdown(f"<div style='text-align:right;opacity:.7'>Ranked by {f['sort'].lower()}</div>",
+                   unsafe_allow_html=True)
     if groups["match"]:
         if narrowed:
             st.markdown(f"##### :material/verified: Confirmed matches ({len(groups['match'])})")
             st.caption("The sources confirm these meet your filters and must-haves.")
-        for rank, event, _ in _sorted(groups["match"], f["sort"]):
-            _tile(event, f"{sig}-{rank}", [], nice)
+        _grid(_sorted(groups["match"], f["sort"]), sig, nice, photos, show_reasons=False)
     elif narrowed:
         st.info("No event is confirmed to meet everything you asked for.")
     if groups["verify"]:
         st.markdown(f"##### :material/help: Needs verification ({len(groups['verify'])})")
         st.caption("These may fit, but the sources don't say everything. Check the listed items with the organizer.")
-        for rank, event, reasons in _sorted(groups["verify"], f["sort"]):
-            _tile(event, f"{sig}-{rank}", reasons, nice)
+        _grid(_sorted(groups["verify"], f["sort"]), sig, nice, photos, show_reasons=True)
     if groups["out"]:
         why = sorted({r[0] for _, _, r in groups["out"]})
         st.caption(f"{len(groups['out'])} more hidden by your filters ({', '.join(why)}).")
     if not groups["match"] and not groups["verify"]:
         st.caption("Loosen a filter, or describe what you need under **Tell us what matters to you** and press "
                    "**Find events** to search for it specifically.")
+    if any(photos.values()):
+        st.caption("Photos come from each event's own page.")
+
+
+def _photos(events, sig):
+    """Look up photos once per set of results (one Tavily Extract call, cached). Filters never trigger it."""
+    key = f"events-photos-{sig}"
+    if key not in st.session_state:
+        try:
+            with st.spinner("Finding event photos..."):
+                st.session_state[key] = event_photos(events)
+        except Exception:  # photos are a nice-to-have; the cards work without them
+            st.session_state[key] = {}
+    return st.session_state[key]
