@@ -5,7 +5,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Screen
-APP_TITLE = "Main Street Helper"
+APP_TITLE = "Clarity"
+TAGLINE = "Clear, sourced answers for your local business, from first idea to busy season."
 INPUT_HINT = "Ask anything about your business"
 
 # Model
@@ -18,6 +19,9 @@ JUDGE_MODEL = "claude-sonnet-5-5"  # grades eval answers; keep it different from
 SEARCH_MAX_RESULTS = 5
 SEARCH_DEPTH = "basic"  # "advanced" costs more Tavily credits
 SNIPPET_CHARS = 300  # how much of each result Claude reads
+RESEARCH_MODEL = "mini"  # Tavily Research: "mini" is faster, "pro" goes deeper
+RESEARCH_TIMEOUT = 240  # seconds before giving up on a research task
+SENTIMENT_SITES = ["reddit.com", "nextdoor.com", "yelp.com", "x.com", "tiktok.com", "instagram.com", "facebook.com"]
 
 ROOT = Path(__file__).parent.parent
 PROMPT_FILE = ROOT / "prompt.txt"

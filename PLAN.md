@@ -23,6 +23,7 @@ Edit only your own files, so merges stay clean.
 | 1. Lead | `lead` | `app.py`, `backend/*.py`, `requirements.txt` | Branches merged, app runs on one laptop, events can be passed to Outreach in one click |
 | 2. Events | `events` | `backend/features/events.py`, `prompts/events.txt`, `frontend/events.py` | 5 real upcoming Ballard events with working links and no guessed dates |
 | 3. Market | `market` | `backend/features/competitors.py`, `prompts/competitors.txt`, `frontend/competitors.py` | Competitor table with prices or "not found", and 3 sourced gaps |
+| Feasibility (unassigned; Lead until someone takes it) | `feasibility` | `backend/features/feasibility.py`, `prompts/feasibility.txt`, `frontend/feasibility.py` | A verdict with 5 rated factors, real costs from official pages, and cheap ways to test the idea |
 | 4. Outreach | `outreach` | `backend/features/outreach.py`, `prompts/outreach.txt`, `frontend/outreach.py` | A message you would really send, with no made-up facts |
 
 Each feature has three parts: `Report` in the backend file is the shape of the results Claude hands back, `prompts/` says what to look for, and `frontend/` draws the results. If you add a field to `Report`, show it in your `frontend/` file. Shared helpers are in `frontend/common.py` (Lead owns it).
