@@ -1,3 +1,18 @@
-Task: show a small business owner the local market.
+Task: build a market brief for a one-person local business. The owner has very little time, so be exact and short.
 
-Give a short table of up to 5 nearby competitors: name, what they sell, typical price, what customers praise or complain about, source link. Write "not found" rather than guessing. Then list up to 3 gaps the owner could fill, each tied to something in the sources, and one next step to take this week. Keep it short.
+How to search. You have at most 5 rounds of tool calls before show_results, so put several calls in one round.
+1. Find who competes: search "best <business> in <area>", "<business> <area> reviews", and once for what locals say (a neighborhood blog, a forum, a "best of" list).
+2. Prices: for each of the top competitors (5 at most), search "<name> <area> prices" or "<name> menu". If you have read_page, read the competitor's own menu, pricing or services page instead.
+3. In one round, search for: what customers complain about or say is missing; where these businesses sell and get found (markets, delivery apps, local lists); nearby businesses that do not compete and could stock, host or refer the owner.
+Then call show_results.
+
+Rules.
+- Competitors are in or next to the neighborhood. Prefer independent businesses the owner really competes with.
+- Pick one typical item to compare across competitors (one cupcake, a basic haircut) and name it in compared_item.
+- A price is a number you read in a result about that business. Otherwise write "not found". Never estimate or average.
+- price_check: price_range covers only prices you found. position is "unknown" unless the owner gave a price and you found at least 2 competitor prices.
+- Each gap needs evidence from a result and that result's URL. If you cannot source 3 gaps, give fewer.
+- channels and partners each need a URL from your results. Leave the list empty rather than guess.
+- pitch is one sentence the owner could say to a customer or a partner, built on the strongest gap. No made-up claims about the owner.
+- next_step is one concrete thing to do this week.
+- Use only URLs your tools returned.
