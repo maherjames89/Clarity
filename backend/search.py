@@ -1,7 +1,8 @@
-"""Tavily search with a local JSON cache, safe to call from several threads."""
+"""Tavily calls with a local JSON cache, safe to call from several threads."""
 import json
 import os
 import threading
+import time
 
 from tavily import TavilyClient
 
@@ -14,27 +15,78 @@ def _read_cache():
     return json.loads(config.CACHE_FILE.read_text()) if config.CACHE_FILE.exists() else {}
 
 
-def tavily_search(query):
-    """Return (results, was_cached)."""
-    # The settings are part of the key, so changing them doesn't return old results.
-    key = f"{config.SEARCH_DEPTH}|{config.SEARCH_MAX_RESULTS}|{config.SNIPPET_CHARS}|{query}"
+def _cached(key, fetch):
+    """Return (value, was_cached). fetch() runs only on a miss; its result is saved."""
     with _lock:
         cache = _read_cache()
     if key in cache:
         return cache[key], True
-
-    client = TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
-    response = client.search(
-        query, max_results=config.SEARCH_MAX_RESULTS, search_depth=config.SEARCH_DEPTH, timeout=30
-    )
-    results = [
-        {"title": r["title"], "url": r["url"], "snippet": r["content"][: config.SNIPPET_CHARS]}
-        for r in response["results"]
-    ]
-    with _lock:  # re-read so we don't drop entries saved while we were searching
+    value = fetch()
+    with _lock:  # re-read so we don't drop entries saved while we were fetching
         cache = _read_cache()
-        cache[key] = results
+        cache[key] = value
         temp = config.CACHE_FILE.with_suffix(".tmp")
         temp.write_text(json.dumps(cache, indent=2))
         temp.replace(config.CACHE_FILE)
-    return results, False
+    return value, False
+
+
+def _client():
+    return TavilyClient(api_key=os.environ["TAVILY_API_KEY"])
+
+
+def _trim(results, chars):
+    return [{"title": r["title"], "url": r["url"], "snippet": r["content"][:chars]} for r in results]
+
+
+def tavily_search(query):
+    """Web search. Return (results, was_cached)."""
+    # The settings are part of the key, so changing them doesn't return old results.
+    key = f"{config.SEARCH_DEPTH}|{config.SEARCH_MAX_RESULTS}|{config.SNIPPET_CHARS}|{query}"
+
+    def fetch():
+        response = _client().search(
+            query, max_results=config.SEARCH_MAX_RESULTS, search_depth=config.SEARCH_DEPTH, timeout=30
+        )
+        return _trim(response["results"], config.SNIPPET_CHARS)
+
+    return _cached(key, fetch)
+
+
+def local_sentiment(query):
+    """Search social and review sites for what locals say. Return (results, was_cached)."""
+
+    def fetch():
+        response = _client().search(
+            query, max_results=8, search_depth="advanced", include_domains=config.SENTIMENT_SITES, timeout=30
+        )
+        return _trim(response["results"], 600)
+
+    return _cached(f"sentiment|{query}", fetch)
+
+
+def tavily_research(question):
+    """Tavily Research: multi-step research with a cited report.
+
+    Return ({"report", "sources": [{"title", "url", "snippet"}]}, was_cached). Raises on failure or timeout.
+    """
+
+    def fetch():
+        client = _client()
+        task = client.research(input=question, model=config.RESEARCH_MODEL)
+        deadline = time.time() + config.RESEARCH_TIMEOUT
+        while True:
+            response = client.get_research(task["request_id"])
+            if response["status"] == "completed":
+                break
+            if response["status"] == "failed":
+                raise RuntimeError(f"Tavily research failed: {response.get('error', 'unknown error')}")
+            if time.time() > deadline:
+                raise TimeoutError("Tavily research took too long")
+            time.sleep(4)
+        sources = [
+            {"title": s.get("title") or s["url"], "url": s["url"], "snippet": ""} for s in response.get("sources", [])
+        ]
+        return {"report": response["content"][:8000], "sources": sources}
+
+    return _cached(f"research|{config.RESEARCH_MODEL}|{question}", fetch)

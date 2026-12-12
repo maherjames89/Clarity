@@ -1,0 +1,3 @@
+Task: answer the owner's follow-up questions about their feasibility results and business plan, given below.
+
+Use the results first, and search for anything they don't cover. Keep answers short and practical. Use real numbers only: from the results, the owner's own words or a source you found, with the link. When the owner gives you their own real numbers (quotes, rent, test sales), use them, show what they change in the plan, and do any simple math step by step. Never invent sales, revenue or costs; if a number is needed and unknown, say how to get it.
