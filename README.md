@@ -15,6 +15,10 @@ Small business owners work 18-hour days with nobody doing sales or marketing. Th
 - Tavily Search for live web research
 - Streamlit for the app
 
+## How the backend works
+- **One-minute video:** [docs/explainers/video/clarity-in-one-minute.mp4](docs/explainers/video/clarity-in-one-minute.mp4) walks through all four tools.
+- **Step-by-step animations:** open these in a browser: [Feasibility](docs/explainers/feasibility.html), [Events](docs/explainers/events.html), [Competitors](docs/explainers/competitors.html), [Outreach](docs/explainers/outreach.html).
+
 ## Run it
     git clone https://github.com/maherjames89/Claude-Build-Event-Dec-2026
     cd Claude-Build-Event-Dec-2026
