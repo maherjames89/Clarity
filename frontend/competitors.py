@@ -1,4 +1,4 @@
-"""Competitor table, price check, gaps, where customers are, partner leads, pitch and next step."""
+"""Competitor table, price check, gaps, where customers are, pitch and next step."""
 import pandas as pd
 import streamlit as st
 
@@ -7,13 +7,6 @@ from .common import clean, safe_url
 
 def _source(url):
     return f" ([source]({link}))" if (link := safe_url(url)) else ""
-
-
-def _use_for_outreach(partner, pitch):
-    st.session_state["extra-outreach"] = (
-        f"{partner['name']}, a nearby business that does not compete with me, proposing we work together. "
-        f"Why them: {partner['why']} My pitch: {pitch} Their page: {partner['url']}"
-    )
 
 
 def _watch(watch):
@@ -70,17 +63,6 @@ def render(data):
             st.markdown(f"- **{clean(channel['channel'])}**: {clean(channel['why'])}{_source(channel['url'])}")
 
     pitch = data.get("pitch", "")
-    if data.get("partners"):
-        st.markdown("#### Who to team up with")
-        for i, partner in enumerate(data["partners"]):
-            with st.container(border=True):
-                st.markdown(f"**{clean(partner['name'])}**")
-                st.caption(clean(partner["why"]) + _source(partner["url"]))
-                st.button(
-                    "Draft outreach for this", key=f"partner-{i}", on_click=_use_for_outreach, args=(partner, pitch),
-                    help="Fills in the Outreach tab",
-                )
-
     if pitch:
         st.markdown("#### Your pitch")
         st.code(pitch, language=None, wrap_lines=True)

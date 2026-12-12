@@ -1,9 +1,10 @@
-"""The local market: competitors and prices, gaps, where customers are, who to partner with."""
+"""The local market: competitors and prices, gaps, where customers are, and a pitch."""
+import difflib
 import json
 import re
 from datetime import date
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 from .. import config
 
@@ -39,7 +40,7 @@ WATCH_FILE = config.ROOT / "market_watch.json"
 class Competitor(BaseModel):
     name: str
     sells: str
-    price: str = Field(description='Price of the compared item as a source states it, or "not found"')
+    price: str = Field(description='Price of the compared item in a few words, for example "$4.75 each", or "not found"')
     praise: str
     complaints: str
     url: str = Field(description="The source page")
@@ -65,12 +66,6 @@ class Channel(BaseModel):
     url: str = Field(description="The source page")
 
 
-class Partner(BaseModel):
-    name: str = Field(description="A nearby business that does not compete with the owner")
-    why: str = Field(description="Why it could stock, host or refer the owner")
-    url: str = Field(description="The source page")
-
-
 class Report(BaseModel):
     summary: str = Field(description="The market in one or two sentences")
     compared_item: str = Field(default="not found", description="The one typical item whose price you compare, for example one cupcake")
@@ -78,11 +73,23 @@ class Report(BaseModel):
     price_check: PriceCheck = Field(default_factory=PriceCheck)
     gaps: list[Gap] = Field(description="Up to 3 gaps")
     channels: list[Channel] = Field(default_factory=list, description="Up to 3 places to reach local customers")
-    partners: list[Partner] = Field(default_factory=list, description="Up to 3 nearby businesses to approach")
     pitch: str = Field(default="", description="One sentence the owner can use to sell themselves, built on the strongest gap")
     overview: str = Field(default="", description="Local demand and trends in up to 4 sentences. Only if deep_research ran, otherwise empty")
     overview_sources: list[str] = Field(default_factory=list, description="URLs behind the overview")
     next_step: str = Field(description="One thing to do this week")
+
+    @model_validator(mode="before")
+    @classmethod
+    def _unpack(cls, data):
+        """Claude sometimes sends a nested part as JSON text. Unpack it rather than fail and lose a round."""
+        if isinstance(data, dict):
+            for key, value in data.items():
+                if isinstance(value, str) and value.strip()[:1] in ("{", "["):
+                    try:
+                        data[key] = json.loads(value)
+                    except ValueError:
+                        pass
+        return data
 
 
 def build_question(business, area, extra):
@@ -107,9 +114,49 @@ def _key(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
-def after_run(report, business, area, options):
-    """Price watch: compare this report's prices with the last saved check, then save this one."""
-    if not report or not options.get("watch"):
+def _ground(report, searches):
+    """Keep only links a tool returned. A near miss (a dropped "www.", a typo) becomes the real link, others go."""
+    real = [r["url"] for s in searches for r in s["results"]]
+    known = {url.rstrip("/"): url for url in real}
+
+    def fix(url):
+        if url.rstrip("/") in known:
+            return url
+        close = difflib.get_close_matches(url, real, n=1, cutoff=0.85)
+        return close[0] if close else ""
+
+    for part in ("competitors", "gaps", "channels"):
+        for item in report[part]:
+            item["url"] = fix(item["url"])
+    report["overview_sources"] = [url for url in map(fix, report["overview_sources"]) if url]
+    return report
+
+
+def _tidy(report, options, searches):
+    """Enforce in code the rules Claude sometimes misses."""
+    for key, value in report.items():  # stray tool-call markup at the end of a text
+        if isinstance(value, str):
+            report[key] = re.split(r"\s*</?(?:parameter|invoke|antml)", value)[0].strip()
+    priced = [c for c in report["competitors"] if c["price"].strip().lower() != "not found"]
+    if len(priced) < 2:  # one price is not a market
+        report["price_check"]["position"] = "unknown"
+    if not options.get("research"):
+        report["overview"], report["overview_sources"] = "", []
+    elif searches:  # the overview's sources come straight from the research tool
+        found = [r["url"] for s in searches if s["query"].startswith("Deep research:") for r in s["results"]]
+        if found:
+            report["overview_sources"] = found[:8]
+    return report
+
+
+def after_run(report, business, area, options, searches=None):
+    """Finish the report in code: tidy it, check its links against the searches, run the price watch if asked."""
+    if not report:
+        return report
+    report = _tidy(report, options, searches)
+    if searches is not None:
+        report = _ground(report, searches)
+    if not options.get("watch"):
         return report
     key = f"{_key(business)}|{_key(area)}"
     history = json.loads(WATCH_FILE.read_text()) if WATCH_FILE.exists() else {}
