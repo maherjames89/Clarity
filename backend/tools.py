@@ -25,9 +25,17 @@ def build_tools(emit, search=tavily_search, report=None, extra=()):
                 ["instagram.com", "facebook.com"] for social posts or ["lu.ma", "eventbrite.com", "meetup.com"]
                 for event listings. Leave empty to search the whole web.
         """
+        # Tavily rejects a domain without its ending ("eventbrite"), so keep only real domains.
+        sites = [site.strip() for site in sites or [] if "." in str(site)]
         emit("search_start", f"{query}  [{', '.join(sites)}]" if sites else query)
-        # Evals may pass a stand-in search that takes only a query, so sites goes to the real search only.
-        results, cached = search(query, sites=sites) if sites and search is tavily_search else search(query)
+        try:
+            # Evals may pass a stand-in search that takes only a query, so sites goes to the real search only.
+            results, cached = search(query, sites=sites) if sites and search is tavily_search else search(query)
+        except Exception:
+            if not sites:
+                emit("search_done", {"query": query, "cached": False, "results": []})
+                return "The search failed. Try different words."
+            results, cached = search(query)  # the site filter was the problem: search the whole web instead
         emit("search_done", {"query": query, "cached": cached, "results": results})
         return json.dumps(results)
 

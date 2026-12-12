@@ -7,12 +7,16 @@ from .search import tavily_search
 from .tools import build_tools
 
 
-def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search, instructions="", report=None, extra_tools=()):
+def run_agent(
+    provider, history, on_event=lambda event, data: None, search=tavily_search, instructions="", report=None,
+    extra_tools=(),
+):
     """Run one user turn. Return (answer, searches).
 
     instructions is added to the system prompt (used by the features).
     report is a pydantic model for structured results; they arrive as a "report" event.
-    extra_tools names more tools for Claude, such as "deep_research".
+    extra_tools is either a list of tool names, such as "deep_research" (see tools.py), or
+    extra_tools(emit, searches), which returns a feature's own tools (see market_tools.py).
 
     on_event receives progress as it happens:
       "text"         the text written so far in the current reply
@@ -34,6 +38,11 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
     if provider == "Anthropic" and "haiku" not in config.MODEL:
         params = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
+    if callable(extra_tools):
+        tools = build_tools(emit, search, report) + extra_tools(emit, searches)
+    else:
+        tools = build_tools(emit, search, report, extra_tools or ())
+
     system = f"{config.PROMPT_FILE.read_text()}\nToday is {date.today():%A, %B %d, %Y}.\n\n{instructions}"
     if report is not None:
         system += (
@@ -45,7 +54,7 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
         model=model_id(provider),
         max_tokens=config.MAX_TOKENS,
         system=system,
-        tools=build_tools(emit, search, report, extra_tools),
+        tools=tools,
         messages=history,
         thread=False,  # send the full history; OpenRouter has no server-side threads
         max_iterations=config.MAX_TOOL_ROUNDS + 2,  # search rounds, show_results, then one answer

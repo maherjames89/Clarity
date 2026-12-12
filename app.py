@@ -98,6 +98,11 @@ st.sidebar.caption(f"Model: {model_id(provider)}")
 def feature_tab(provider, feature, business, area, details, context):
     """One tab: an optional text box, a button, and the last result."""
     extra = st.text_area(feature.EXTRA_LABEL, key=f"extra-{feature.NAME}") if feature.EXTRA_LABEL else ""
+    # A feature can offer checkboxes: OPTIONS = {key: (label, on by default, help)}.
+    options = {
+        key: st.checkbox(label, value=on, key=f"option-{feature.NAME}-{key}", help=tip)
+        for key, (label, on, tip) in getattr(feature, "OPTIONS", {}).items()
+    }
     saved = st.session_state.setdefault("results", {})
     if st.button(feature.BUTTON, key=f"run-{feature.NAME}", type="primary"):
         if not business.strip() or not area.strip():
@@ -107,14 +112,19 @@ def feature_tab(provider, feature, business, area, details, context):
         question += f"\n\n{context}"
         if details.strip():
             question += f"\n\nMore about my business or idea, in my own words: {details.strip()}"
+        instructions, extra_tools = instructions_for(feature.NAME), getattr(feature, "TOOLS", ())
+        if options:  # the feature turns its options into instructions and tools
+            more, extra_tools = feature.configure(options)
+            instructions += more
         try:
             answer, searches, report = answer_live(
-                provider, [{"role": "user", "content": question}], instructions_for(feature.NAME), feature.Report,
-                getattr(feature, "TOOLS", ()),
+                provider, [{"role": "user", "content": question}], instructions, feature.Report, extra_tools
             )
         except anthropic.APIError as error:
             st.error(f"{provider} API error: {error.message}")
             return
+        if report and hasattr(feature, "after_run"):
+            report = feature.after_run(report, business, area, options, searches)
         saved[feature.NAME] = {
             "content": answer, "searches": searches, "report": report, "feature": feature.NAME,
             "for": f"{business}, {area}", "details": details.strip(),
@@ -280,7 +290,10 @@ else:
     order, labels = FEATURES, {}
 st.caption("Tip: tap the microphone on your keyboard, or use dictation on your Mac, to talk instead of typing.")
 
-*tabs, ask = st.tabs([labels.get(f.NAME, f.TITLE) for f in order] + ["Ask anything"])
+# key + on_change make the tabs stateful, so a button (like "Draft outreach for this") can switch tabs.
+*tabs, ask = st.tabs(
+    [labels.get(f.NAME, f.TITLE) for f in order] + ["Ask anything"], key="active_tab", on_change="rerun"
+)
 for tab, feature in zip(tabs, order):
     with tab:
         feature_tab(provider, feature, business, area, details, context)

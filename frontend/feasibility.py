@@ -122,7 +122,7 @@ def render(data):
             table = pd.DataFrame(data["costs"])
             table["url"] = table["url"].map(safe_url)
             st.dataframe(
-                table, hide_index=True, use_container_width=True,
+                table, hide_index=True, width="stretch",
                 column_config={
                     "item": "Cost", "estimate": "Estimate",
                     "url": st.column_config.LinkColumn("Source", display_text="open"),
