@@ -25,6 +25,11 @@ https://github.com/user-attachments/assets/c579467f-6663-4c85-b1a7-7c028cc1e25c
 
 ## How the backend works
 - **One-minute video:** [docs/explainers/video/clarity-in-one-minute.mp4](docs/explainers/video/clarity-in-one-minute.mp4) walks through all four tools.
+
+
+https://github.com/user-attachments/assets/a418a912-cf06-4a8a-84ae-3d3a16571ca7
+
+
 - **Step-by-step animations:** open these in a browser: [Feasibility](docs/explainers/feasibility.html), [Events](docs/explainers/events.html), [Competitors](docs/explainers/competitors.html), [Outreach](docs/explainers/outreach.html).
 
 ## Run it
