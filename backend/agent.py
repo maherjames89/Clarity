@@ -7,10 +7,11 @@ from .search import tavily_search
 from .tools import build_tools
 
 
-def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search, instructions=""):
+def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search, instructions="", report=None):
     """Run one user turn. Return (answer, searches).
 
     instructions is added to the system prompt (used by the features).
+    report is a pydantic model for structured results; they arrive as a "report" event.
 
     on_event receives progress as it happens:
       "text"         the text written so far in the current reply
@@ -18,6 +19,7 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
       "search_start" the query
       "search_done"  {"query", "cached", "results"}
       "usage"        token counts for one reply
+      "report"       the structured results, as a dict
     """
     searches = []
 
@@ -31,14 +33,21 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
     if provider == "Anthropic" and "haiku" not in config.MODEL:
         params = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": "default"}
 
+    system = f"{config.PROMPT_FILE.read_text()}\nToday is {date.today():%A, %B %d, %Y}.\n\n{instructions}"
+    if report is not None:
+        system += (
+            "\n\nWhen you have the facts, call show_results once with everything you found, "
+            'using "not found" for anything the sources don\'t say. Then reply with one short sentence.'
+        )
+
     runner = make_client(provider).beta.messages.tool_runner(
         model=model_id(provider),
         max_tokens=config.MAX_TOKENS,
-        system=f"{config.PROMPT_FILE.read_text()}\nToday is {date.today():%A, %B %d, %Y}.\n\n{instructions}",
-        tools=build_tools(emit, search),
+        system=system,
+        tools=build_tools(emit, search, report),
         messages=history,
         thread=False,  # send the full history; OpenRouter has no server-side threads
-        max_iterations=config.MAX_TOOL_ROUNDS + 1,  # tool rounds, then one answer
+        max_iterations=config.MAX_TOOL_ROUNDS + 2,  # search rounds, show_results, then one answer
         stream=True,
         **params,
     )
@@ -52,7 +61,9 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
         emit("usage", message.usage)
         if message.stop_reason == "tool_use":
             emit("note", text)
-        if turn == config.MAX_TOOL_ROUNDS:  # the next request has to answer without searching
+        if turn == config.MAX_TOOL_ROUNDS and report is None:  # the next request has to answer without searching
+            runner.set_messages_params(lambda p: {**p, "tool_choice": {"type": "none"}})
+        elif turn == config.MAX_TOOL_ROUNDS + 1:  # last request: no more tools
             runner.set_messages_params(lambda p: {**p, "tool_choice": {"type": "none"}})
 
     if message.stop_reason == "refusal":

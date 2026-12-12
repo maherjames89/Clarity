@@ -8,15 +8,17 @@ from backend.agent import run_agent
 from backend.features import FEATURES, instructions_for
 from backend import config
 from backend.llm import model_id
-
-
-def clean(text):
-    # No images: a malicious search result could use an image URL to leak chat data. "$" is escaped to avoid LaTeX.
-    return text.replace("![", "[").replace("$", "\\$")
+from frontend import RENDERERS
+from frontend.common import clean
 
 
 def render(message):
-    st.markdown(clean(message["content"]))
+    if message.get("report"):
+        RENDERERS[message["feature"]](message["report"])
+        if message["content"]:
+            st.caption(clean(message["content"]))
+    else:
+        st.markdown(clean(message["content"]))
     if message.get("searches"):
         with st.expander(f"Searches ({len(message['searches'])})"):
             for search in message["searches"]:
@@ -25,11 +27,12 @@ def render(message):
                     st.markdown(f"- [{r['title']}]({r['url']})")
 
 
-def answer_live(provider, history, instructions=""):
-    """Run the agent, showing searches and text as they arrive. Return (answer, searches)."""
+def answer_live(provider, history, instructions="", report=None):
+    """Run the agent, showing searches and text as they arrive. Return (answer, searches, report data)."""
     progress = st.empty()
     status = progress.status("Thinking...")
     live = st.empty()
+    result = {}
 
     def on_event(event, data):
         if event == "text":
@@ -38,6 +41,9 @@ def answer_live(provider, history, instructions=""):
             live.empty()
             if data:
                 status.text(data)
+        elif event == "report":
+            result["report"] = data
+            status.update(label="Laying out results...")
         elif event == "search_start":
             status.update(label=f"Searching: {data}")
         elif event == "search_done":
@@ -46,7 +52,8 @@ def answer_live(provider, history, instructions=""):
             status.update(label="Reading results...")
 
     try:
-        return run_agent(provider, history, on_event, instructions=instructions)
+        answer, searches = run_agent(provider, history, on_event, instructions=instructions, report=report)
+        return answer, searches, result.get("report")
     finally:
         progress.empty()
         live.empty()
@@ -72,13 +79,16 @@ def feature_tab(provider, feature, business, area):
             return
         question = feature.build_question(business, area, extra)
         try:
-            answer, searches = answer_live(
-                provider, [{"role": "user", "content": question}], instructions_for(feature.NAME)
+            answer, searches, report = answer_live(
+                provider, [{"role": "user", "content": question}], instructions_for(feature.NAME), feature.Report
             )
         except anthropic.APIError as error:
             st.error(f"{provider} API error: {error.message}")
             return
-        saved[feature.NAME] = {"content": answer, "searches": searches, "for": f"{business}, {area}"}
+        saved[feature.NAME] = {
+            "content": answer, "searches": searches, "report": report, "feature": feature.NAME,
+            "for": f"{business}, {area}",
+        }
     if feature.NAME in saved:
         st.caption(f"For {saved[feature.NAME]['for']}")
         render(saved[feature.NAME])
@@ -100,7 +110,7 @@ def chat_tab(provider):
         history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
         with st.chat_message("assistant"):
             try:
-                answer, searches = answer_live(provider, history + [user_message])
+                answer, searches, _ = answer_live(provider, history + [user_message])
             except anthropic.APIError as error:
                 st.error(f"{provider} API error: {error.message}")
             else:

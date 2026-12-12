@@ -14,7 +14,7 @@ from pathlib import Path
 
 from backend import config
 from backend.agent import run_agent
-from backend.features import instructions_for
+from backend.features import FEATURES, instructions_for
 from backend.llm import make_client, model_id
 from backend.search import tavily_search
 
@@ -36,12 +36,14 @@ def judge_answer(provider, criterion, question, answer):
 
 def run_case(provider, case):
     """The adapter: run the app on one case and describe what happened."""
-    rounds, usage = 0, {"input": 0, "output": 0}
+    rounds, usage, report = 0, {"input": 0, "output": 0}, {}
 
     def on_event(event, data):
         nonlocal rounds
         if event == "note":
             rounds += 1
+        elif event == "report":
+            report.update(data)
         elif event == "usage":
             usage["input"] += data.input_tokens
             usage["output"] += data.output_tokens
@@ -50,9 +52,12 @@ def run_case(provider, case):
     if "search_results" in case:  # fixed results, to test how Claude handles them
         search = lambda query: (case["search_results"], False)
 
-    instructions = instructions_for(case["feature"]) if "feature" in case else ""
+    feature = next((f for f in FEATURES if f.NAME == case.get("feature")), None)
+    instructions = instructions_for(feature.NAME) if feature else ""
     history = [{"role": "user", "content": case["question"]}]
-    answer, searches = run_agent(provider, history, on_event, search, instructions)
+    answer, searches = run_agent(provider, history, on_event, search, instructions, feature and feature.Report)
+    if report:  # grade the structured results too
+        answer += "\n\n" + json.dumps(report, indent=1)
     return {"question": case["question"], "answer": answer, "searches": searches, "rounds": rounds, "usage": usage}
 
 
