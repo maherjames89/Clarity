@@ -9,6 +9,7 @@ import base64
 import hashlib
 import html
 import json
+import re
 from datetime import date
 
 import streamlit as st
@@ -185,41 +186,111 @@ LABEL = "<div style='font-size:.85rem;opacity:.7'>{}</div>"
 BIG = "<div style='font-size:1.55rem;font-weight:600;line-height:1.3;color:{}'>{}</div>"
 
 
-# Stand-in pictures by event type: (emoji, two gradient colours that read well in light and dark mode).
-ILLUSTRATIONS = {
-    "Market or fair": ("🧺", "#7a5c2e", "#d1a866"),
-    "Festival": ("🎪", "#6a3d8f", "#b58ad6"),
-    "Holiday event": ("🎄", "#2f6f5e", "#7fb59f"),
-    "Pop-up": ("🛍️", "#2c5d8f", "#7fb0de"),
-    "Community or school": ("🏫", "#3d6a8f", "#8ab5d6"),
-    "Business or networking": ("🤝", "#4a5568", "#a0aec0"),
+# Stand-in pictures when the event page has no photo. Made here as SVG: no API call, and always labelled.
+# Themes are checked in order against the event name, so the more specific ones come first.
+# (words, emoji, label, two gradient colours that read well in light and dark mode)
+THEMES = [
+    (("lunar new year", "tet", "chinese new year"), "🧧", "Lunar New Year", "#9b2226", "#e9a23b"),
+    (("wedding", "bridal"), "💍", "Wedding show", "#8f3d5e", "#e8a6bf"),
+    (("christmas", "holiday", "yuletide", "winter", "santa", "solstice", "jingle"), "🎄", "Holiday", "#1f5f4a", "#8cc7a8"),
+    (("flower", "garden", "plant"), "🌷", "Flowers and gardens", "#3f7d4e", "#e79ab7"),
+    (("halloween", "pumpkin", "harvest"), "🎃", "Harvest", "#8a3b12", "#f0a34a"),
+    (("valentine", "galentine"), "💝", "Valentine's", "#9d2b4f", "#f29bb2"),
+    (("farmers", "farm", "produce"), "🥕", "Farmers market", "#6b5a1e", "#cdb05a"),
+    (("handmade", "craft", "maker", "artisan"), "🧶", "Handmade and crafts", "#7d3c6b", "#d99ac4"),
+    (("art walk", "art fair", "gallery", "artist", "art"), "🎨", "Art", "#3b4a8f", "#e6a85c"),
+    (("taco", "food", "eats", "night market", "culinary", "bake", "dessert", "cupcake"), "🧁", "Food and treats", "#9a4a2b", "#f2b880"),
+    (("brew", "beer", "taproom", "wine", "cider"), "🍻", "Brewery", "#7a4a12", "#e0b050"),
+    (("music", "concert", "jazz"), "🎶", "Music", "#3d2f7a", "#9b8be0"),
+    (("book", "library", "reading", "zine"), "📚", "Books", "#3e5a6b", "#a9c4cf"),
+    (("pet", "dog", "puppy"), "🐶", "Pets", "#6b4f2a", "#d9b98a"),
+    (("wellness", "yoga", "fitness", "5k", "fun run"), "🧘", "Wellness", "#2f6b6b", "#8fd0c8"),
+    (("kids", "family", "school", "pta", "carnival"), "🎈", "Family event", "#2e5c99", "#f2a65a"),
+    (("pop up", "pop-up", "popup", "shop small", "small business"), "🛍️", "Pop-up shop", "#2c5d8f", "#f19cb7"),
+    (("network", "startup", "chamber", "meetup", "business", "coworking"), "🤝", "Networking", "#3a4a5e", "#9fb3c8"),
+    (("festival", "fest", "fair"), "🎪", "Festival", "#6a3d8f", "#b58ad6"),
+    (("market", "bazaar", "swap"), "🧺", "Market", "#7a5c2e", "#d1a866"),
+]
+TYPE_THEMES = {  # when the name gives no clue, use the event type
+    "Market or fair": ("🧺", "Market", "#7a5c2e", "#d1a866"),
+    "Festival": ("🎪", "Festival", "#6a3d8f", "#b58ad6"),
+    "Holiday event": ("🎄", "Holiday event", "#1f5f4a", "#8cc7a8"),
+    "Pop-up": ("🛍️", "Pop-up shop", "#2c5d8f", "#f19cb7"),
+    "Community or school": ("🏫", "Community event", "#3d6a8f", "#8ab5d6"),
+    "Business or networking": ("🤝", "Networking", "#3a4a5e", "#9fb3c8"),
 }
-DEFAULT_ILLUSTRATION = ("📍", "#4a5568", "#a0aec0")
+DEFAULT_THEME = ("📍", "Local event", "#4a5568", "#a0aec0")
+# Venues are checked against the place (and the name), and shown as a small badge.
+VENUES = [
+    (("mall", "southcenter", "south center", "shopping center"), "🏬", "Mall"),
+    (("convention center", "expo center", "exhibition"), "🏛️", "Convention center"),
+    (("seattle center", "space needle"), "🎡", "Seattle Center"),
+    (("brewery", "brewing", "taproom"), "🍺", "Brewery"),
+    (("pier", "waterfront", "marina", "beach", "lake", "harbor"), "⛵", "Waterfront"),
+    (("park", "garden", "plaza"), "🌳", "Park"),
+    (("school", "elementary", "academy", "college", "university"), "🏫", "School"),
+    (("church", "parish", "temple"), "⛪", "Church hall"),
+    (("library",), "📚", "Library"),
+    (("hotel", "resort"), "🏨", "Hotel"),
+    (("community center", "hall", "armory", "center"), "🏠", "Community hall"),
+    (("street", "ave", "avenue", "downtown", "boulevard", "blvd"), "🏙️", "Street"),
+]
 
 
-def _illustration(event_type):
-    """A labelled illustration, made here with no API call, so nobody mistakes it for a photo of the event."""
-    emoji, dark, light = ILLUSTRATIONS.get(event_type, DEFAULT_ILLUSTRATION)
-    label = html.escape(event_type if event_type in ILLUSTRATIONS else "Local event")
+def _has(text, words):
+    """True if any word starts a word in text, so "mall" doesn't match "small" and "art" doesn't match "party"."""
+    return any(re.search(r"(?<![a-z])" + re.escape(w), text) for w in words)
+
+
+def _theme(event):
+    name = str(event.get("name", "")).lower()
+    for words, emoji, label, dark, light in THEMES:
+        if _has(name, words):
+            return emoji, label, dark, light
+    return TYPE_THEMES.get(event.get("event_type"), DEFAULT_THEME)
+
+
+def _venue(event):
+    place = f"{event.get('place', '')} {event.get('name', '')}".lower()
+    for words, emoji, label in VENUES:
+        if _has(place, words):
+            return emoji, label
+    return None
+
+
+def _illustration(event):
+    """A picture that fits the event's theme and venue, labelled so nobody mistakes it for a photo of the event."""
+    emoji, label, dark, light = _theme(event)
+    venue = _venue(event)
+    caption = label + (f" · {venue[1]}" if venue and venue[0] != emoji else "")
+    badge = (
+        '<circle cx="282" cy="38" r="24" fill="white" fill-opacity="0.85"/>'
+        f'<text x="282" y="40" font-size="26" text-anchor="middle" dominant-baseline="middle">{venue[0]}</text>'
+        if venue and venue[0] != emoji else ""
+    )
     svg = (
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">'
         f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{dark}"/>'
         f'<stop offset="1" stop-color="{light}"/></linearGradient></defs>'
         '<rect width="320" height="180" fill="url(#g)"/>'
-        f'<text x="160" y="96" font-size="64" text-anchor="middle" dominant-baseline="middle">{emoji}</text>'
-        f'<text x="26" y="166" font-size="11" fill="white" fill-opacity="0.9" font-family="sans-serif">'
-        f'Illustration · {label}</text></svg>'
+        '<circle cx="40" cy="30" r="46" fill="white" fill-opacity="0.08"/>'
+        '<circle cx="250" cy="160" r="70" fill="white" fill-opacity="0.07"/>'
+        '<circle cx="160" cy="92" r="48" fill="white" fill-opacity="0.12"/>'
+        f'<text x="160" y="96" font-size="60" text-anchor="middle" dominant-baseline="middle">{emoji}</text>'
+        f'{badge}'
+        '<text x="26" y="166" font-size="11" fill="white" fill-opacity="0.92" font-family="sans-serif">'
+        f'Illustration · {html.escape(caption)}</text></svg>'
     )
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
 
 
-def _photo(url, event_type):
-    """A real photo from the event's own page, or a clearly labelled illustration of the event type."""
+def _photo(url, event):
+    """A real photo from the event's own page, or a labelled illustration that fits its theme and venue."""
     if url := safe_url(url):
         st.markdown(f'<img src="{html.escape(url, quote=True)}" alt="" referrerpolicy="no-referrer" '
                     f'loading="lazy" style="{PHOTO_STYLE}">', unsafe_allow_html=True)
     else:
-        st.markdown(f'<img src="{_illustration(event_type)}" alt="Illustration, not a photo of this event" '
+        st.markdown(f'<img src="{_illustration(event)}" alt="Illustration, not a photo of this event" '
                     f'style="{PHOTO_STYLE}">', unsafe_allow_html=True)
 
 
@@ -234,7 +305,7 @@ def _fee_text(event):
 def _card(event, key, to_check, nice_to_have, photo):
     advice = event.get("advice", {})
     with st.container(border=True):
-        _photo(photo, event.get("event_type", "Other"))
+        _photo(photo, event)
         st.markdown(f"<div style='font-size:1.2rem;font-weight:600;margin-top:.4rem'>{html.escape(event['name'])}</div>",
                     unsafe_allow_html=True)
         kind = " · ".join(x for x in (event.get("event_type"), event.get("distance")) if x)
