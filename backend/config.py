@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 APP_TITLE = "Clarity"
 TAGLINE = "Clear, sourced answers for your local business, from first idea to busy season."
 INPUT_HINT = "Ask anything about your business"
+SHOW_ASK_ANYTHING = False  # the free-form chat tab; hidden for now
 
 # Model
 MODEL = "claude-haiku-5-5"

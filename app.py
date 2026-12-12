@@ -291,11 +291,11 @@ else:
 st.caption("Tip: tap the microphone on your keyboard, or use dictation on your Mac, to talk instead of typing.")
 
 # key + on_change make the tabs stateful, so a button (like "Draft outreach for this") can switch tabs.
-*tabs, ask = st.tabs(
-    [labels.get(f.NAME, f.TITLE) for f in order] + ["Ask anything"], key="active_tab", on_change="rerun"
-)
+extra_tabs = ["Ask anything"] if config.SHOW_ASK_ANYTHING else []
+tabs = st.tabs([labels.get(f.NAME, f.TITLE) for f in order] + extra_tabs, key="active_tab", on_change="rerun")
 for tab, feature in zip(tabs, order):
     with tab:
         feature_tab(provider, feature, business, area, details, context)
-with ask:
-    chat_tab(provider)
+if config.SHOW_ASK_ANYTHING:
+    with tabs[-1]:
+        chat_tab(provider)
