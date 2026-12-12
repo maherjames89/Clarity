@@ -9,8 +9,9 @@ TITLE = "Events"
 BUTTON = "Find events"
 EXTRA_LABEL = (
     "Tell us what matters to you (optional)\n\n"
-    "In your own words, for example: weekends only, beginner-friendly, families with children, indoor with tables "
-    "provided, at least three weeks to prepare, near public transport, shoppers ready to buy."
+    "Describe your custom filters in your own words, for example: weekends only, beginner-friendly, "
+    "families with children, indoor with tables provided, at least three weeks to prepare, near public transport, "
+    "shoppers ready to buy."
 )
 
 NOT_PUBLISHED = "Not published"

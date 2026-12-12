@@ -17,7 +17,7 @@ from .common import clean, safe_url
 
 BUDGETS = {"Any fee": None, "Free only": 0, "Up to $50": 50, "Up to $100": 100, "Up to $250": 250}
 CUSTOM = "Custom amount"
-NEAR = {"Anywhere": DISTANCES, "Neighborhood and nearby": DISTANCES[:2], "Neighborhood only": DISTANCES[:1]}
+NEAR = {"Anywhere": DISTANCES, "Nearby": DISTANCES[:2], "My neighborhood": DISTANCES[:1]}
 STATUSES = ("Open", "Waitlist", "Closed")
 SORTS = ("Best fit", "Soonest", "Lowest fee")
 CHECK_ICONS = {"Confirmed": ":green[:material/check_circle:]", "Not confirmed": ":orange[:material/help:]",
@@ -168,7 +168,7 @@ def _analysis(event):
             st.markdown(f"**{label}:** {clean(advice[key])}")
     pros, cons = st.columns(2)
     if advice.get("pros"):
-        pros.markdown("**Pros**  \n" + "  \n".join(f"+ {clean(p)}" for p in advice["pros"]))
+        pros.markdown("**Pros**  \n" + "  \n".join(f"\\+ {clean(p)}" for p in advice["pros"]))
     if advice.get("cons"):
         cons.markdown("**Cons**  \n" + "  \n".join(f"− {clean(c)}" for c in advice["cons"]))
     if advice.get("questions_for_organizer"):
