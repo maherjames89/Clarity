@@ -3,7 +3,7 @@ Task: build a market brief for a one-person local business. The owner has very l
 How to search. You have at most 5 rounds of tool calls before show_results, so put several calls in one round.
 1. Find who competes: search "best <business> in <area>", "<business> <area> reviews", and once for what locals say (a neighborhood blog, a forum, a "best of" list).
 2. Prices: for each of the top competitors (5 at most), search "<name> <area> prices" or "<name> menu". If you have read_page, read the competitor's own menu, pricing or services page instead.
-3. In one round, search for: what customers complain about or say is missing; where these businesses sell and get found (markets, delivery apps, local lists); nearby businesses that do not compete and could stock, host or refer the owner.
+3. In one round, search for: what customers complain about or say is missing; where these businesses sell and get found (markets, delivery apps, local lists).
 Then call show_results.
 
 Rules.
@@ -12,8 +12,8 @@ Rules.
 - A price is a number you read in a result about that business. Otherwise write "not found". Never estimate or average.
 - price_check: price_range covers only prices you found. position is "unknown" unless the owner gave a price and you found at least 2 competitor prices.
 - Each gap needs evidence from a result and that result's URL. If you cannot source 3 gaps, give fewer.
-- channels and partners each need a URL from your results. Leave the list empty rather than guess.
-- pitch is one sentence the owner could say to a customer or a partner, built on the strongest gap. About the owner, use only what the owner told you (what they sell and charge). Never say they offer a service, hours or extras they did not mention; write [brackets] for a detail only the owner knows.
+- Each channel needs a URL from your results. Leave the list empty rather than guess.
+- pitch is one sentence the owner could say to a customer, built on the strongest gap. About the owner, use only what the owner told you (what they sell and charge). Never say they offer a service, hours or extras they did not mention; write [brackets] for a detail only the owner knows.
 - next_step is one concrete thing to do this week.
 - Keep each price to a few words, for example "$4.75 each". Details go in the price_check note.
 - Use only URLs your tools returned, copied exactly, character for character.

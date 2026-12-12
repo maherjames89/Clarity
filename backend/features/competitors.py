@@ -1,4 +1,4 @@
-"""The local market: competitors and prices, gaps, where customers are, who to partner with."""
+"""The local market: competitors and prices, gaps, where customers are, and a pitch."""
 import difflib
 import json
 import re
@@ -66,12 +66,6 @@ class Channel(BaseModel):
     url: str = Field(description="The source page")
 
 
-class Partner(BaseModel):
-    name: str = Field(description="A nearby business that does not compete with the owner")
-    why: str = Field(description="Why it could stock, host or refer the owner")
-    url: str = Field(description="The source page")
-
-
 class Report(BaseModel):
     summary: str = Field(description="The market in one or two sentences")
     compared_item: str = Field(default="not found", description="The one typical item whose price you compare, for example one cupcake")
@@ -79,7 +73,6 @@ class Report(BaseModel):
     price_check: PriceCheck = Field(default_factory=PriceCheck)
     gaps: list[Gap] = Field(description="Up to 3 gaps")
     channels: list[Channel] = Field(default_factory=list, description="Up to 3 places to reach local customers")
-    partners: list[Partner] = Field(default_factory=list, description="Up to 3 nearby businesses to approach")
     pitch: str = Field(default="", description="One sentence the owner can use to sell themselves, built on the strongest gap")
     overview: str = Field(default="", description="Local demand and trends in up to 4 sentences. Only if deep_research ran, otherwise empty")
     overview_sources: list[str] = Field(default_factory=list, description="URLs behind the overview")
@@ -132,7 +125,7 @@ def _ground(report, searches):
         close = difflib.get_close_matches(url, real, n=1, cutoff=0.85)
         return close[0] if close else ""
 
-    for part in ("competitors", "gaps", "channels", "partners"):
+    for part in ("competitors", "gaps", "channels"):
         for item in report[part]:
             item["url"] = fix(item["url"])
     report["overview_sources"] = [url for url in map(fix, report["overview_sources"]) if url]
