@@ -39,14 +39,18 @@ def _trim(results, chars):
     return [{"title": r["title"], "url": r["url"], "snippet": r["content"][:chars]} for r in results]
 
 
-def tavily_search(query):
-    """Web search. Return (results, was_cached)."""
+def tavily_search(query, sites=None):
+    """Web search. Return (results, was_cached). sites, if given, limits results to those domains (e.g. instagram.com)."""
+    sites = sorted(sites or [])
     # The settings are part of the key, so changing them doesn't return old results.
     key = f"{config.SEARCH_DEPTH}|{config.SEARCH_MAX_RESULTS}|{config.SNIPPET_CHARS}|{query}"
+    if sites:
+        key += f"|sites={','.join(sites)}"
 
     def fetch():
         response = _client().search(
-            query, max_results=config.SEARCH_MAX_RESULTS, search_depth=config.SEARCH_DEPTH, timeout=30
+            query, max_results=config.SEARCH_MAX_RESULTS, search_depth=config.SEARCH_DEPTH, timeout=30,
+            **({"include_domains": sites} if sites else {}),
         )
         return _trim(response["results"], config.SNIPPET_CHARS)
 
