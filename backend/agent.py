@@ -7,11 +7,15 @@ from .search import tavily_search
 from .tools import build_tools
 
 
-def run_agent(provider, history, on_event=lambda event, data: None, search=tavily_search, instructions="", report=None):
+def run_agent(
+    provider, history, on_event=lambda event, data: None, search=tavily_search, instructions="", report=None,
+    extra_tools=None,
+):
     """Run one user turn. Return (answer, searches).
 
     instructions is added to the system prompt (used by the features).
     report is a pydantic model for structured results; they arrive as a "report" event.
+    extra_tools(emit, searches) returns more tools for this run (a feature's own, see market_tools.py).
 
     on_event receives progress as it happens:
       "text"         the text written so far in the current reply
@@ -44,7 +48,7 @@ def run_agent(provider, history, on_event=lambda event, data: None, search=tavil
         model=model_id(provider),
         max_tokens=config.MAX_TOKENS,
         system=system,
-        tools=build_tools(emit, search, report),
+        tools=build_tools(emit, search, report) + (extra_tools(emit, searches) if extra_tools else []),
         messages=history,
         thread=False,  # send the full history; OpenRouter has no server-side threads
         max_iterations=config.MAX_TOOL_ROUNDS + 2,  # search rounds, show_results, then one answer
