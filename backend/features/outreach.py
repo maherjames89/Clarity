@@ -14,7 +14,12 @@ class Report(BaseModel):
     tips: list[str] = Field(description="Up to 3 things to check or know before sending")
     sources: list[str] = Field(description="URLs used")
 
+DEFAULT_GOAL = "the organizer of a nearby farmers market or street fair, asking for a vendor stall"
+
 
 def build_question(business, area, extra):
-    goal = extra.strip() or "an organizer of a nearby market, asking for a stall"
-    return f"I run a {business} in {area}. Draft a message for this: {goal}"
+    goal = (extra or "").strip() or DEFAULT_GOAL
+    return (
+        f"I run a {business} in {area}. Draft a message for this: {goal}\n"
+        "Use only facts I gave you or facts a source states; put everything else in [brackets]."
+    )
