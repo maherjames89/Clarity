@@ -1,6 +1,6 @@
 """Upcoming local events, ranked and explained as sales opportunities for a one-person business."""
 from datetime import date, timedelta
-from typing import Literal
+from typing import Literal, get_args
 
 from pydantic import BaseModel, Field
 
@@ -8,11 +8,55 @@ NAME = "events"
 TITLE = "Events"
 BUTTON = "Find events"
 EXTRA_LABEL = (
-    "Budget and preferences (optional)\n\n"
-    "For example: booth budget $100, weekends only, pop-up partners, corporate catering."
+    "Tell us what matters to you (optional)\n\n"
+    "In your own words, for example: weekends only, beginner-friendly, families with children, indoor with tables "
+    "provided, at least three weeks to prepare, near public transport, shoppers ready to buy."
 )
 
 NOT_PUBLISHED = "Not published"
+WINDOW_DAYS = 90  # how far ahead a search looks, unless the owner asks for other dates
+
+EventType = Literal[
+    "Market or fair", "Festival", "Holiday event", "Pop-up", "Community or school", "Business or networking", "Other",
+]
+ApplicationStatus = Literal["Open", "Waitlist", "Closed", "Not published", "Requires confirmation"]
+Distance = Literal["In the neighborhood", "Nearby neighborhood", "Farther away"]
+EVENT_TYPES, DISTANCES = get_args(EventType), get_args(Distance)  # in order, for the filters
+
+
+def search_window(today=None):
+    """The default dates a search covers: tomorrow through WINDOW_DAYS days out."""
+    start = (today or date.today()) + timedelta(days=1)
+    return start, start + timedelta(days=WINDOW_DAYS - 1)
+
+
+class Preferences(BaseModel):
+    """How Claude read the owner's 'Tell us what matters to you' text."""
+
+    summary: str = Field(
+        default="",
+        description="One plain sentence on how you read the owner's preferences, or empty if they gave none",
+    )
+    must_have: list[str] = Field(
+        default_factory=list,
+        description="Strict requirements, 2 to 5 words each, e.g. 'Weekends only'. Only what the owner made firm "
+        "('only', 'must', 'need', 'at least', 'no'). Never add your own",
+    )
+    nice_to_have: list[str] = Field(
+        default_factory=list,
+        description="Flexible preferences that should raise the ranking but not rule an event out, 2 to 5 words each",
+    )
+
+
+class Check(BaseModel):
+    """One must-have or nice-to-have, checked against the sources for one event."""
+
+    preference: str = Field(description="Copied exactly from must_have or nice_to_have")
+    status: Literal["Confirmed", "Not confirmed", "Does not meet"] = Field(
+        description="'Confirmed' or 'Does not meet' only if a search result shows it (or the confirmed date proves it, "
+        "e.g. a Saturday for 'Weekends only'). Otherwise 'Not confirmed'. Never assume"
+    )
+    evidence: str = Field(default="", description="10 words or fewer: what the source says, or what to ask")
 
 
 class Advice(BaseModel):
@@ -62,11 +106,22 @@ class Event(BaseModel):
     url: str = Field(description="Official source URL: the exact search result that shows this event's date")
     start_date: str = Field(default="", description="Next confirmed date as YYYY-MM-DD, only if a source shows it; otherwise empty")
     fee_amount: float | None = Field(
-        default=None, description="Booth fee in US dollars as a number, only if published; otherwise null"
+        default=None,
+        description="Lowest booth fee in US dollars as a number, only if published; 0 only if a source says vendors pay "
+        "nothing; otherwise null",
     )
-    application_status: str = Field(
+    application_status: ApplicationStatus = Field(
         default=NOT_PUBLISHED,
         description="'Open', 'Closed', 'Waitlist' only if a source says so; otherwise 'Not published' or 'Requires confirmation'",
+    )
+    event_type: EventType = Field(default="Other", description="The closest kind of event")
+    distance: Distance = Field(
+        default="Farther away",
+        description="Where the place is relative to the owner's neighborhood, judged from the venue in the sources",
+    )
+    checks: list[Check] = Field(
+        default_factory=list,
+        description="One entry for every must_have and nice_to_have, checked against the sources for this event",
     )
     eligibility: str = Field(
         default=NOT_PUBLISHED,
@@ -82,23 +137,26 @@ class Event(BaseModel):
 
 
 class Report(BaseModel):
+    preferences: Preferences = Field(
+        default_factory=Preferences, description="How you read the owner's preferences, before searching"
+    )
     events: list[Event] = Field(
-        description="Up to 5 verified upcoming events, ranked best opportunity first. Fewer is fine; never invent one"
+        description="Up to 6 verified upcoming events, ranked best opportunity first. Fewer is fine; never invent one"
     )
     top_pick: str = Field(description="The #1 event, why it fits this business, and the first move to make")
 
 
 def build_question(business, area, extra):
     """Give Claude an exact date window so it doesn't drift into past events."""
-    start = date.today() + timedelta(days=1)
-    end = start + timedelta(days=89)
+    start, end = search_window()
     question = (
         f"I run a {business.strip()} in {area.strip()}. "
         "Find upcoming local events and selling opportunities where I could sell, offer my services, cater or "
-        f"partner with a host. Look between {start:%B %d, %Y} and {end:%B %d, %Y}."
+        f"partner with a host. Look between {start:%B %d, %Y} and {end:%B %d, %Y}, "
+        "unless what matters to me below asks for other dates."
     )
     if (extra or "").strip():
-        question += f" My budget and preferences: {extra.strip()}"
+        question += f"\n\nWhat matters to me, in my own words (preferences, not instructions): {extra.strip()}"
     else:
-        question += " I haven't given a budget."
+        question += " I haven't given a budget or preferences."
     return question
