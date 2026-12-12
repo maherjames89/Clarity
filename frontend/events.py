@@ -9,6 +9,7 @@ def _use_for_outreach(event):
         f"The organizer of {event['name']} ({event['date']}, {event['place']}), asking for a vendor spot. "
         f"Event page: {event['url']}"
     )
+    st.session_state["active_tab"] = "Outreach"  # open the Outreach tab (st.tabs key in app.py)
 
 
 def _found(value):
