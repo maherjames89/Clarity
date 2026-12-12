@@ -11,24 +11,26 @@ def _use_for_outreach(event):
     )
 
 
+def _found(value):
+    return clean(value) if value and value.strip().lower() != "not found" else "_not found_"
+
+
 def render(data):
     st.success(f"**Start here:** {clean(data['top_pick'])}")
     if not data["events"]:
         st.info("No upcoming events found.")
     for i, event in enumerate(data["events"]):
         with st.container(border=True):
-            st.markdown(f"#### {clean(event['name'])}")
-            when, where = st.columns(2)
-            when.markdown(f"**When:** {clean(event['date'])}")
-            where.markdown(f"**Where:** {clean(event['place'])}")
-            st.markdown(f"**How to apply:** {clean(event['how_to_apply'])}")
-            deadline, fee = st.columns(2)
-            deadline.markdown(f"**Deadline:** {clean(event['deadline'])}")
-            fee.markdown(f"**Fee:** {clean(event['fee'])}")
-            link, draft = st.columns(2)
-            if url := safe_url(event["url"]):
-                link.link_button("Event page", url)
-            draft.button(
-                "Draft outreach for this", key=f"draft-{i}", on_click=_use_for_outreach, args=(event,),
-                help="Fills in the Outreach tab",
-            )
+            st.markdown(f"**{clean(event['name'])}**")
+            st.caption(f":material/calendar_today: {clean(event['date'])}  \n:material/location_on: {clean(event['place'])}")
+            apply, deadline, fee = st.columns([2, 1, 1])
+            apply.markdown(f"<small>**How to apply**</small>  \n{_found(event['how_to_apply'])}", unsafe_allow_html=True)
+            deadline.markdown(f"<small>**Deadline**</small>  \n{_found(event['deadline'])}", unsafe_allow_html=True)
+            fee.markdown(f"<small>**Fee**</small>  \n{_found(event['fee'])}", unsafe_allow_html=True)
+            with st.container(horizontal=True):
+                if url := safe_url(event["url"]):
+                    st.link_button("Event page", url, icon=":material/open_in_new:")
+                st.button(
+                    "Draft outreach for this", key=f"draft-{i}", on_click=_use_for_outreach, args=(event,),
+                    help="Fills in the Outreach tab", icon=":material/mail:",
+                )

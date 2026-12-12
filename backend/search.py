@@ -90,3 +90,14 @@ def tavily_research(question):
         return {"report": response["content"][:8000], "sources": sources}
 
     return _cached(f"research|{config.RESEARCH_MODEL}|{question}", fetch)
+
+
+def tavily_extract(url):
+    """Read one page with Tavily Extract. Return (text, was_cached); text is "" if the page can't be read."""
+
+    def fetch():
+        response = _client().extract(url, format="text", timeout=30)
+        pages = response.get("results") or []
+        return pages[0].get("raw_content", "")[:6000] if pages else ""
+
+    return _cached(f"extract|{url}", fetch)
