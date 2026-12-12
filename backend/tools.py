@@ -9,19 +9,23 @@ from .search import tavily_search
 def build_tools(emit, search=tavily_search, report=None):
     """Make the tools for one request. emit(event, data) reports progress to the caller.
 
-    search(query) returns (results, was_cached). Evals pass their own to control what Claude sees.
+    search(query, sites=None) returns (results, was_cached). Evals pass their own to control what Claude sees.
     report is a pydantic model: if given, Claude also gets show_results to hand back structured results.
     """
 
     @beta_tool
-    def web_search(query: str) -> str:
+    def web_search(query: str, sites: list[str] | None = None) -> str:
         """Search the web for current information.
 
         Args:
             query: The search query.
+            sites: Optional. Only return results from these domains, for example
+                ["instagram.com", "facebook.com"] for social posts or ["lu.ma", "eventbrite.com", "meetup.com"]
+                for event listings. Leave empty to search the whole web.
         """
-        emit("search_start", query)
-        results, cached = search(query)
+        emit("search_start", f"{query}  [{', '.join(sites)}]" if sites else query)
+        # Evals may pass a stand-in search that takes only a query, so sites goes to the real search only.
+        results, cached = search(query, sites=sites) if sites and search is tavily_search else search(query)
         emit("search_done", {"query": query, "cached": cached, "results": results})
         return json.dumps(results)
 

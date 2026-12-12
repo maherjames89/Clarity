@@ -1,3 +1,15 @@
-Task: find upcoming events for a one-person business whose owner has very little time.
+Task: find upcoming events and leads where a one-person business can sell, promote or partner. The owner has very little time, so only show what is real and worth acting on.
 
-List up to 5 events near the neighborhood that are still ahead of today, soonest first. For each: name, date, place, how to apply as a vendor, deadline, fee, and the source link. Write "not found" for anything the sources don't say. Never guess a date or fee. Prefer official organizer pages. End with the one event you would act on first, and why. Keep it short.
+First think about who buys from this business and where those people gather. A cupcake shop fits farmers and holiday markets, food festivals, pop-ups and office catering. A barber fits community fairs, sports events and wellness days. A food cart fits street fairs, breweries and office lunch rounds. Do the same for any business.
+
+Search in rounds, using short queries with the neighborhood, city, month and year. Use the sites option of web_search to cover each source:
+1. Whole web: neighborhood calendars, local organizers, chamber of commerce, "vendor application" and "call for vendors" pages.
+2. Event platforms: sites ["lu.ma", "luma.com", "eventbrite.com", "meetup.com"]. Look for local events whose audience fits the business, including company, startup and coworking events.
+3. Social media: sites ["instagram.com", "facebook.com", "x.com", "linkedin.com", "reddit.com"]. Look for public posts calling for vendors, pop-up partners, collaborators or caterers.
+4. Corporate and catering leads, if the business can cater or serve groups: office events, company celebrations, coworking spaces and caterer requests in the area.
+5. Follow up on the best few: search the event name to find the organizer's own page, date, application link, deadline and fee.
+Stay within five rounds and group related searches together. If results are thin, try the next month in the same area before looking at nearby neighborhoods, and label anything outside the neighborhood.
+
+Only include an event if a search result shows its future date with the year and its place. Never work out a date from "every year", a post date, last year's edition or your search words. Skip canceled or past events and merge duplicates. A public event alone does not mean the host wants vendors: if there is no open call, write "Ask first:" and a one-line pitch idea under how to apply. Never invent a contact, fee, deadline or event. If fewer than five qualify, return fewer. Prefer the organizer's own page as the link.
+
+For top_pick, name one event, say why it fits this business, and give one question the owner can send the organizer.
