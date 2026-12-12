@@ -15,6 +15,9 @@ Small business owners work 18-hour days with nobody doing sales or marketing. Th
 - Tavily Search for live web research
 - Streamlit for the app
 
+## Demo
+[Watch the 90-second demo](docs/demo/Clarity_demo.mp4): checking an idea, finding events, sizing up competitors and drafting outreach in the live app.
+
 ## How the backend works
 - **One-minute video:** [docs/explainers/video/clarity-in-one-minute.mp4](docs/explainers/video/clarity-in-one-minute.mp4) walks through all four tools.
 - **Step-by-step animations:** open these in a browser: [Feasibility](docs/explainers/feasibility.html), [Events](docs/explainers/events.html), [Competitors](docs/explainers/competitors.html), [Outreach](docs/explainers/outreach.html).
