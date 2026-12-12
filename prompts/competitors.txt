@@ -13,6 +13,7 @@ Rules.
 - price_check: price_range covers only prices you found. position is "unknown" unless the owner gave a price and you found at least 2 competitor prices.
 - Each gap needs evidence from a result and that result's URL. If you cannot source 3 gaps, give fewer.
 - channels and partners each need a URL from your results. Leave the list empty rather than guess.
-- pitch is one sentence the owner could say to a customer or a partner, built on the strongest gap. No made-up claims about the owner.
+- pitch is one sentence the owner could say to a customer or a partner, built on the strongest gap. About the owner, use only what the owner told you (what they sell and charge). Never say they offer a service, hours or extras they did not mention; write [brackets] for a detail only the owner knows.
 - next_step is one concrete thing to do this week.
-- Use only URLs your tools returned.
+- Keep each price to a few words, for example "$4.75 each". Details go in the price_check note.
+- Use only URLs your tools returned, copied exactly, character for character.

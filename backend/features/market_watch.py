@@ -39,11 +39,11 @@ def check(business, area, provider=None):
             found.update(data)
 
     question = competitors.build_question(business, area, "")
-    run_agent(
+    _, searches = run_agent(
         provider, [{"role": "user", "content": question}], on_event, fresh_search,
         instructions_for(competitors.NAME) + more, competitors.Report, tools,
     )
-    return competitors.after_run(found, business, area, OPTIONS) if found else None
+    return competitors.after_run(found, business, area, OPTIONS, searches) if found else None
 
 
 def main():

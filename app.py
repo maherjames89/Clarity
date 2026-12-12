@@ -97,7 +97,7 @@ def feature_tab(provider, feature, business, area):
             st.error(f"{provider} API error: {error.message}")
             return
         if report and hasattr(feature, "after_run"):
-            report = feature.after_run(report, business, area, options)
+            report = feature.after_run(report, business, area, options, searches)
         saved[feature.NAME] = {
             "content": answer, "searches": searches, "report": report, "feature": feature.NAME,
             "for": f"{business}, {area}",
