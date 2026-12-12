@@ -280,7 +280,10 @@ else:
     order, labels = FEATURES, {}
 st.caption("Tip: tap the microphone on your keyboard, or use dictation on your Mac, to talk instead of typing.")
 
-*tabs, ask = st.tabs([labels.get(f.NAME, f.TITLE) for f in order] + ["Ask anything"])
+# key + on_change make the tabs stateful, so a button (like "Draft outreach for this") can switch tabs.
+*tabs, ask = st.tabs(
+    [labels.get(f.NAME, f.TITLE) for f in order] + ["Ask anything"], key="active_tab", on_change="rerun"
+)
 for tab, feature in zip(tabs, order):
     with tab:
         feature_tab(provider, feature, business, area, details, context)
