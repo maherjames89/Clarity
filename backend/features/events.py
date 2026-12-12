@@ -54,7 +54,7 @@ class Advice(BaseModel):
 class Event(BaseModel):
     # Verified facts: only from the search results.
     name: str
-    date: str = Field(description="Full future date with the year, copied from the source, or 'Requires confirmation'")
+    date: str = Field(description="Full future date with the year, copied from the source. Events without one are left out")
     place: str = Field(description="Venue and neighborhood")
     how_to_apply: str = Field(description="Vendor application link or public organizer contact from the sources, or 'Not published'")
     deadline: str = Field(description="Vendor deadline from the sources, or 'Not published'")
