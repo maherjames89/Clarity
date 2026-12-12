@@ -40,7 +40,7 @@ def _trim(results, chars):
 
 
 def tavily_search(query, sites=None):
-    """Web search. Return (results, was_cached). sites, if given, limits results to those domains (e.g. instagram.com)."""
+    """Web search. Return (results, was_cached). sites, if given, limits results to those domains (e.g. eventbrite.com)."""
     sites = sorted(sites or [])
     # The settings are part of the key, so changing them doesn't return old results.
     key = f"{config.SEARCH_DEPTH}|{config.SEARCH_MAX_RESULTS}|{config.SNIPPET_CHARS}|{query}"

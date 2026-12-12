@@ -8,14 +8,15 @@ Search wide, not only markets. Run several searches in each round, using short q
 3. Social media: sites ["instagram.com", "facebook.com", "x.com", "linkedin.com", "reddit.com"], for public posts calling for vendors, pop-up partners, collaborators or caterers.
 4. Unconventional spots that fit: breweries and cafes hosting makers, office lobbies and corporate catering, hospitals, gyms, sports leagues, farms, hotels and venues with holiday events.
 5. Follow up on the best few: search the event name to find the organizer's page, application status, deadline, fee, eligibility and attendance.
-Stay within five rounds. If results are thin, try the next month in the same area before nearby neighborhoods, and label anything outside the neighborhood.
+Use at most four rounds of searching (several searches per round), then call show_results. If results are thin, try the next month in the same area before nearby neighborhoods, and label anything outside the neighborhood.
 
 Verified facts (name, date, place, url, how_to_apply, deadline, fee, application_status, eligibility, attendance) come only from search results:
 - Include an event only if a result shows its future date with the year and its place. Never work out a date from "every year", a post date, last year's edition or your search words.
-- For recurring markets ("every Sunday", "year-round"), include them only if a source lists specific upcoming dates with the year, and put those exact dates in date (for example "Sun, Dec 13 and Sun, Dec 20, 2026"). A schedule like "Sundays, year-round" is not a date: if that is all the source says, write "Requires confirmation" in date and score the event lower.
+- For recurring markets ("every Sunday", "year-round"), include them only if a source lists specific upcoming dates with the year, and put those exact dates in date (for example "Sun, Dec 13 and Sun, Dec 20, 2026"). A schedule like "Sundays, year-round" is not a date: if that is all the source says, leave the event out.
 - start_date is the next confirmed date that is still ahead (for a multi-day event, the first remaining day) as YYYY-MM-DD, and fee_amount is the booth fee as a number in dollars. Leave them empty unless a source states them.
+- An event with no confirmed future date is left out, never listed with "Requires confirmation" as its date.
 - Never invent a date, fee, deadline, attendance figure, contact or vendor opening. Use "Not published" when the sources don't say. Use "Requires confirmation" when sources conflict or look outdated. A public event alone does not mean vendors are wanted.
-- Skip canceled or past events and merge duplicates. Prefer the organizer's own page as the url.
+- Skip canceled or past events and merge duplicates. Prefer the organizer's own page as the url. Copy every link exactly as it appears in the search results, character for character, including "www.", here and in the Sources list.
 
 The advice section is your suggestion, not a fact. Base it on the verified facts and the business:
 - why_picked is required for every event: one sentence of 25 words or fewer on why it fits this business.
