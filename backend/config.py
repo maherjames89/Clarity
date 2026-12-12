@@ -5,7 +5,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 # Screen
-APP_TITLE = "Main Street Helper"
+APP_TITLE = "Clarity"
+TAGLINE = "Clear, sourced answers for your local business, from first idea to busy season."
 INPUT_HINT = "Ask anything about your business"
 
 # Model
