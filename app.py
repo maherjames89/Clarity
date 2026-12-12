@@ -1,4 +1,5 @@
 """Front end: the Streamlit chat screen. The agent lives in backend/."""
+import base64
 import json
 import os
 
@@ -77,14 +78,11 @@ def answer_live(provider, history, instructions="", report=None, extra_tools=())
         live.empty()
 
 
-LOGO = (config.ROOT / "assets" / "clarity-mark.svg").read_text()
+LOGO = base64.b64encode((config.ROOT / "assets" / "clarity-logo.png").read_bytes()).decode()
 st.markdown(
-    f"""<div style="display:flex;align-items:center;gap:14px;margin:0 0 22px">
-  <div style="width:52px;height:52px;flex:none">{LOGO.replace('<svg ', '<svg width="52" height="52" ', 1)}</div>
-  <div>
-    <div style="font-size:38px;font-weight:800;line-height:1;letter-spacing:-0.02em">{config.APP_TITLE}</div>
-    <div style="font-size:15px;opacity:.7;margin-top:4px">{config.TAGLINE}</div>
-  </div>
+    f"""<div style="margin:0 0 22px">
+  <img src="data:image/png;base64,{LOGO}" alt="{config.APP_TITLE}" style="height:64px;margin-left:-6px">
+  <div style="font-size:15px;opacity:.7;margin-top:2px">{config.TAGLINE}</div>
 </div>""",
     unsafe_allow_html=True,
 )
@@ -235,7 +233,7 @@ def read_business_into_form(provider, link):
     st.toast("Filled in from your link. Check it, add your goals, then pick a tab.", icon="✅")
 
 
-st.markdown("<style>.block-container{padding-top:2.5rem}</style>", unsafe_allow_html=True)
+st.markdown("<style>.block-container{padding-top:4.5rem !important}</style>", unsafe_allow_html=True)
 if st.session_state.pop("cancelled", False):
     st.toast("Stopped. Nothing from that run was saved.", icon="⏹️")
 
