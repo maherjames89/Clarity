@@ -1,10 +1,11 @@
-"""Event cards with real photos, and filters that work on the results already found (no new search), and a hand-off to Outreach.
+"""Event cards with real photos (or a labelled illustration), and filters that work on the results already found (no new search), and a hand-off to Outreach.
 
 Each event lands in one of three groups:
   match   meets every filter and must-have, as far as the sources show
   verify  might fit, but a source doesn't say (fee not published, "weekends only" not confirmed, ...)
   out     a source shows it fails a filter or must-have; counted, not shown
 """
+import base64
 import hashlib
 import html
 import json
@@ -184,15 +185,42 @@ LABEL = "<div style='font-size:.85rem;opacity:.7'>{}</div>"
 BIG = "<div style='font-size:1.55rem;font-weight:600;line-height:1.3;color:{}'>{}</div>"
 
 
-def _photo(url):
-    """A real photo from the event's own page, or a quiet placeholder. Never a stand-in picture."""
+# Stand-in pictures by event type: (emoji, two gradient colours that read well in light and dark mode).
+ILLUSTRATIONS = {
+    "Market or fair": ("🧺", "#7a5c2e", "#d1a866"),
+    "Festival": ("🎪", "#6a3d8f", "#b58ad6"),
+    "Holiday event": ("🎄", "#2f6f5e", "#7fb59f"),
+    "Pop-up": ("🛍️", "#2c5d8f", "#7fb0de"),
+    "Community or school": ("🏫", "#3d6a8f", "#8ab5d6"),
+    "Business or networking": ("🤝", "#4a5568", "#a0aec0"),
+}
+DEFAULT_ILLUSTRATION = ("📍", "#4a5568", "#a0aec0")
+
+
+def _illustration(event_type):
+    """A labelled illustration, made here with no API call, so nobody mistakes it for a photo of the event."""
+    emoji, dark, light = ILLUSTRATIONS.get(event_type, DEFAULT_ILLUSTRATION)
+    label = html.escape(event_type if event_type in ILLUSTRATIONS else "Local event")
+    svg = (
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">'
+        f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{dark}"/>'
+        f'<stop offset="1" stop-color="{light}"/></linearGradient></defs>'
+        '<rect width="320" height="180" fill="url(#g)"/>'
+        f'<text x="160" y="96" font-size="64" text-anchor="middle" dominant-baseline="middle">{emoji}</text>'
+        f'<text x="26" y="166" font-size="11" fill="white" fill-opacity="0.9" font-family="sans-serif">'
+        f'Illustration · {label}</text></svg>'
+    )
+    return "data:image/svg+xml;base64," + base64.b64encode(svg.encode()).decode()
+
+
+def _photo(url, event_type):
+    """A real photo from the event's own page, or a clearly labelled illustration of the event type."""
     if url := safe_url(url):
         st.markdown(f'<img src="{html.escape(url, quote=True)}" alt="" referrerpolicy="no-referrer" '
                     f'loading="lazy" style="{PHOTO_STYLE}">', unsafe_allow_html=True)
     else:
-        st.markdown(f'<div style="{PHOTO_STYLE};background:rgba(128,128,128,.12);display:flex;align-items:center;'
-                    'justify-content:center;font-size:.85rem;opacity:.7">No photo on the event page</div>',
-                    unsafe_allow_html=True)
+        st.markdown(f'<img src="{_illustration(event_type)}" alt="Illustration, not a photo of this event" '
+                    f'style="{PHOTO_STYLE}">', unsafe_allow_html=True)
 
 
 def _fee_text(event):
@@ -206,7 +234,7 @@ def _fee_text(event):
 def _card(event, key, to_check, nice_to_have, photo):
     advice = event.get("advice", {})
     with st.container(border=True):
-        _photo(photo)
+        _photo(photo, event.get("event_type", "Other"))
         st.markdown(f"<div style='font-size:1.2rem;font-weight:600;margin-top:.4rem'>{html.escape(event['name'])}</div>",
                     unsafe_allow_html=True)
         kind = " · ".join(x for x in (event.get("event_type"), event.get("distance")) if x)
@@ -307,7 +335,7 @@ def render(data):
         st.caption("Loosen a filter, or describe what you need under **Tell us what matters to you** and press "
                    "**Find events** to search for it specifically.")
     if any(photos.values()):
-        st.caption("Photos come from each event's own page.")
+        st.caption("Photos come from each event's own page. Pictures marked Illustration are stand-ins.")
 
 
 def _photos(events, sig):
