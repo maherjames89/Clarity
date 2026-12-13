@@ -13,7 +13,7 @@ backend in `clarity/api.py`. The design spec is `docs/design/` (read its README 
 cd web
 npm install
 npm run dev          # http://localhost:5173, /api is proxied to :8000
-npm run dev:mock     # no API needed: replays recorded runs (events and outreach only)
+npm run dev:mock     # no API needed: replays recorded runs of the four jobs
 npm run build        # type-check + production build into dist/
 npx oxlint src       # lint
 ```

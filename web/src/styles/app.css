@@ -88,6 +88,11 @@ dd {
 .logo:hover {
   color: var(--ink);
 }
+.logo__img {
+  height: 34px;
+  width: auto;
+  display: block;
+}
 .profile-card {
   padding: 12px;
   background: var(--surface);

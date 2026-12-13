@@ -1,6 +1,6 @@
 # Clarity: product brief
 
-*For the UI/UX redesign and the backend rearchitecture. This brief describes what Clarity does and promises, not how today's Streamlit screens look. Treat the current layout as a prototype, not a reference.*
+*For the UI/UX redesign and the backend rearchitecture. This brief describes what Clarity does and promises, not how the first Streamlit screens looked. Treat the current layout as a prototype, not a reference.*
 
 ## The idea in one line
 

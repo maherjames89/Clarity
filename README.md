@@ -1,22 +1,28 @@
-# Main Street Helper: your resident SDR
+# Clarity: your resident SDR
 
-Big companies have teams of sales development reps (SDRs) backed by tools like Apollo, ZoomInfo and Clay. A one-person business has none of that. Main Street Helper gives the owner a resident SDR: it finds where their customers will be, sizes up the competition, and writes the first message. Every fact comes with a source link.
+Big companies have teams of sales development reps (SDRs) backed by tools like Apollo, ZoomInfo and Clay. A one-person business has none of that. Clarity gives the owner a resident SDR: it checks whether an idea can work, finds where their customers will be, sizes up the competition, and writes the first message. Every fact comes with a source link.
+
+Clarity started as "Main Street Helper" at the Claude × Tavily Build Day in Seattle (December 12, 2026).
 
 ## Why
 Small business owners work 18-hour days with nobody doing sales or marketing. They hear about street fairs and markets after they're over, and they don't have time to research competitors or write pitches.
 
 ## What your SDR does
-- **Prospecting (Events):** finds 5 real upcoming local events where the owner's customers will be, with working links and no guessed dates.
-- **Account research (Market):** a competitor table with prices, or "not found", plus 3 gaps the owner can use, each with a source.
-- **First touch (Outreach):** drafts a message to an event organizer in one click, like a good SDR's first email. It has one specific detail, a clear ask and no made-up facts.
+- **Start from a link:** paste the shop's website or Google Maps link and Clarity fills in the business profile.
+- **Test an idea (Feasibility):** a verdict on five factors (demand, competition, startup costs, rules and permits, pricing), real costs from official pages and how often they're paid, what locals say, and cheap ways to test the idea first. It answers the owner's own question too, such as "could I start at farmers markets?".
+- **Prospecting (Events):** real upcoming local events where the owner's customers will be, ranked by what the owner says matters ("weekends only, under $75"), with the fee, deadline and how to apply, each linked to its source. No guessed dates.
+- **Account research (Competitors):** nearby competitors with prices, praise and complaints, and a price check of up to 4 of the owner's own items against theirs. A price that isn't published says "not found". An optional price watch flags changes since the last run.
+- **First touch (Outreach):** drafts a message to an event organizer, like a good SDR's first email: one specific detail, a clear ask and no made-up facts. It reads the organizer's own recent public posts for a hook and lists what to check before paying.
+- **Plan:** turns any result into a short action plan, and answers follow-up questions about it.
 
 ## Built with
 - Claude for reasoning and writing
-- Tavily Search for live web research
-- Streamlit for the app
+- Tavily for live web research: Search, Extract, Map, Crawl and Research
+- FastAPI for the backend API
+- React, TypeScript and Vite for the web app
 
 ## Demo
-[Watch the 90-second demo](docs/demo/Clarity_demo.mp4): checking an idea, finding events, sizing up competitors and drafting outreach in the live app.
+[Watch the 90-second demo](docs/demo/Clarity_demo.mp4): checking an idea, finding events, sizing up competitors and drafting outreach. It was recorded on the first app, built at the event; the web app has since replaced it.
 
 
 https://github.com/user-attachments/assets/c579467f-6663-4c85-b1a7-7c028cc1e25c
@@ -35,10 +41,15 @@ https://github.com/user-attachments/assets/a418a912-cf06-4a8a-84ae-3d3a16571ca7
 ## Run it
     git clone https://github.com/maherjames89/Claude-Build-Event-Dec-2026
     cd Claude-Build-Event-Dec-2026
-    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+    python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # tested on Python 3.12
     cp .env.example .env   # add TAVILY_API_KEY and ANTHROPIC_API_KEY
-    .venv/bin/streamlit run app.py              # the app
-    .venv/bin/uvicorn clarity.api:app --port 8000   # or the API, for a web front end
+    .venv/bin/uvicorn clarity.api:app --port 8000   # the API
+
+Then, in a second terminal, the web app (needs Node 20+):
+
+    cd web && npm install && npm run dev        # open http://localhost:5173
+
+`npm run dev:mock` replays recorded runs instead, with no API keys or credits.
 
 ## Code layout
 All the work happens in `clarity/`, in three shared layers. A job only describes itself.
@@ -51,20 +62,28 @@ All the work happens in `clarity/`, in three shared layers. A job only describes
 | Jobs | `clarity/jobs/*.py` + `prompts/*.txt` | Each job is a question, a report shape, its tool names and switches, and any checks of its own |
 | Engine | `clarity/engine.py`, `clarity/grounding.py` | Runs any job, then checks every link in its report against the pages its tools really returned |
 | API | `clarity/api.py` | `GET /api/jobs`, `POST /api/jobs/{name}`, `/api/profile`, `/api/plan`, `/api/chat`. Long runs stream JSON lines; closing the connection cancels the run |
+| Profile and plan | `clarity/profile.py`, `clarity/plan.py` | Reads a business from its link; writes the action plan and answers follow-ups |
+| Web app | `web/` | React front end. It only talks to the API |
+
+More on the web app: [web/README.md](web/README.md).
 
 To add a job, write `clarity/jobs/<name>.py` with a `JOB` and list it in `clarity/jobs/__init__.py`. The price watch also runs on its own: `python -m clarity.watch "Cupcake shop" "Ballard, Seattle"`.
 
 ## Quality checks
-Test cases are in evals/cases.jsonl, with at least one per feature. They check that answers cite sources, use only what was searched, and never invent dates, prices or contacts. Run one with:
+Test cases are in `evals/cases.jsonl`, for Events, Competitors and Outreach, plus general checks (known facts, recent news, made-up products, prompt injection). They check that answers cite sources, use only what was searched, and never invent dates, prices or contacts. Run them all, or one by id:
 
-    python -m evals.run --only <id>
+    .venv/bin/python -m evals.run
+    .venv/bin/python -m evals.run --only <id>
+
+Separately, every job's report goes through a link check before it's shown: each link must match a page the tools really returned, or it's removed.
 
 ## What's next: the full SDR loop
 - Send the drafted emails from the app
 - Follow-up sequences when an organizer doesn't reply
 - A simple pipeline of who was contacted and who replied
 - Find nearby businesses to partner with
-- Alert the owner when a new local event appears
+- Alert the owner when a new local event appears (prices are already watched)
+- Save results in the web app (the Saved page is not built yet)
 - Connect the shop's sales system for follow-ups and coupons to past customers
 
 ## Team

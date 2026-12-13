@@ -19,16 +19,6 @@ function Icon({ size = 22, children, strokeWidth = 2 }: { size?: number; childre
   )
 }
 
-export function LogoMark({ size = 26 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="8" fill="#1A1C1E" />
-      <circle cx="14" cy="14" r="6" fill="none" stroke="#F7F6F2" strokeWidth="2.2" />
-      <circle cx="14" cy="14" r="1.8" fill="#7FD1AE" />
-    </svg>
-  )
-}
-
 export const CheckIcon = ({ size = 14 }: { size?: number }) => (
   <Icon size={size} strokeWidth={3}>
     <path d="M5 12l5 5L20 7" />

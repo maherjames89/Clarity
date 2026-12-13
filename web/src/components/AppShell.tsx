@@ -5,7 +5,6 @@ import type { ReactNode } from 'react'
 import { Link, Outlet, useLocation } from 'react-router'
 import { paths } from '../routes'
 import { useProfile } from '../state/profile'
-import { LogoMark } from './Icons'
 
 interface NavItem {
   label: string
@@ -38,8 +37,7 @@ export function Sidebar() {
   return (
     <aside className="sidebar">
       <Link to={profile ? paths.home : paths.welcome} className="logo" aria-label="Clarity, home">
-        <LogoMark />
-        <span aria-hidden="true">Clarity</span>
+        <img src="/clarity-logo.png" alt="" className="logo__img" />
       </Link>
       <Link to={paths.welcome} className="profile-card" aria-label={`Edit profile: ${profile?.name ?? 'not set up yet'}`}>
         <span className="profile-card__name">{profile ? (isIdea ? 'Your idea' : profile.name) : 'Set up your profile'}</span>

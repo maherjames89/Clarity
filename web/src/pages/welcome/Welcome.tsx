@@ -2,7 +2,7 @@
 // "Where are you starting from?" picks the path; each path sets up the profile every job uses.
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { LogoMark, MailIcon } from '../../components/Icons'
+import { MailIcon } from '../../components/Icons'
 import { IdeaForm } from '../idea/IdeaForm'
 import { startIdeaTest } from '../idea/startIdea'
 import { paths } from '../../routes'
@@ -18,10 +18,7 @@ export function Welcome() {
     <div className="welcome">
       <header className="welcome__bar">
         <Link to={profile ? paths.home : paths.welcome} className="logo" aria-label="Clarity">
-          <LogoMark size={28} />
-          <span aria-hidden="true" style={{ fontSize: 20 }}>
-            Clarity
-          </span>
+          <img src="/clarity-logo.png" alt="" className="logo__img" style={{ height: 40 }} />
         </Link>
         <nav aria-label="Site" className="welcome__nav">
           {profile && <Link to={paths.home}>Back to your home</Link>}
