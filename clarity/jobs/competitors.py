@@ -1,11 +1,13 @@
 """The local market: competitors and prices, gaps, where customers are, and a pitch."""
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from .. import watch
 from . import base
 from .base import Job, Option
 
-INPUT_LABEL = "What do you sell, and what do you charge? (optional, for a price check)"
+INPUT_LABEL = "What do you sell, and what do you charge? (optional, for a price check; up to 4 items)"
 
 OPTIONS = {
     "extract": Option(
@@ -42,6 +44,28 @@ class Competitor(BaseModel):
     praise: str
     complaints: str
     url: str = Field(description="The source page")
+    price_url: str = Field(default="", description='The page showing the price, if not the source page above; else ""')
+    reviews_url: str = Field(default="", description='The page with the praise and complaints, if not the source page above; else ""')
+    distance: str = Field(default="not found", description='How far from the owner, only if a source gives it, e.g. "0.4 miles"; else "not found"')
+
+
+class ItemPrice(BaseModel):
+    competitor: str = Field(description="Exactly the name of one of the competitors")
+    price: str = Field(description='Their price in a few words, e.g. "$4.75 each", or "not found"')
+    match: Literal["same", "closest", "not_on_menu", "not_published"] = Field(
+        description='"same" item, "closest" match (name it in matched_item), "not_on_menu" when their menu shows they '
+        "don't sell it, \"not_published\" when you found no price"
+    )
+    matched_item: str = Field(default="", description='What they actually sell, when match is "closest"')
+    url: str = Field(default="not found", description="The page showing this price")
+
+
+class Item(BaseModel):
+    name: str = Field(description='One item the owner sells, e.g. "Vanilla cupcake"')
+    unit: str = Field(default="", description='"each", "box of 6", "30-minute cut"')
+    owner_price: str = Field(default="not given", description='The owner\'s price for it, or "not given"')
+    prices: list[ItemPrice] = Field(default_factory=list, description="One for each competitor")
+    position: str = Field(default="unknown", description='"below", "in line", "above" or "unknown"')
 
 
 class PriceCheck(BaseModel):
@@ -69,6 +93,7 @@ class Report(base.Report):
     compared_item: str = Field(default="not found", description="The one typical item whose price you compare, for example one cupcake")
     competitors: list[Competitor] = Field(description="Up to 5 nearby competitors")
     price_check: PriceCheck = Field(default_factory=PriceCheck)
+    items: list[Item] = Field(default_factory=list, description="Up to 4 items the owner sells, each compared across competitors")
     gaps: list[Gap] = Field(description="Up to 3 gaps")
     channels: list[Channel] = Field(default_factory=list, description="Up to 3 places to reach local customers")
     pitch: str = Field(default="", description="One sentence the owner can use to sell themselves, built on the strongest gap")
@@ -92,6 +117,13 @@ def finish(report, run):
     priced = [c for c in report["competitors"] if c["price"].strip().lower() != "not found"]
     if len(priced) < 2:  # one price is not a market
         report["price_check"]["position"] = "unknown"
+    for item in report["items"]:
+        for price in item["prices"]:  # no price shown, so no page to cite for it
+            if price["match"] == "not_published":
+                price["url"] = ""
+        found = [p for p in item["prices"] if p["match"] in ("same", "closest") and p["price"].lower() != "not found"]
+        if len(found) < 2 or item["owner_price"].lower() == "not given":
+            item["position"] = "unknown"
     if not run.options.get("research"):
         report["overview"], report["overview_sources"] = "", []
     else:  # the overview's sources come straight from the research tool

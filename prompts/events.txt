@@ -22,6 +22,7 @@ Verified facts (name, date, place, url, how_to_apply, deadline, fee, application
 - start_date is the next confirmed date that is still ahead (for a multi-day event, the first remaining day) as YYYY-MM-DD, and fee_amount is the booth fee as a number in dollars. Leave them empty unless a source states them.
 - An event with no confirmed future date is left out, never listed with "Requires confirmation" as its date.
 - Never invent a date, fee, deadline, attendance figure, contact or vendor opening. Use "Not published" when the sources don't say. Use "Requires confirmation" when sources conflict or look outdated. A public event alone does not mean vendors are wanted.
+- When the fee, deadline or how to apply comes from a different page than url, put that page in fee_url, deadline_url or how_to_apply_url; otherwise leave them empty.
 - Skip canceled or past events and merge duplicates. Prefer the organizer's own page as the url. Copy every link exactly as it appears in the search results, character for character, including "www.", here and in the Sources list.
 
 The advice section is your suggestion, not a fact. Base it on the verified facts and the business:

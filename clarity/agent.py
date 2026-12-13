@@ -10,6 +10,7 @@ Progress arrives through on_event(event, data), always on the calling thread, as
   "search_done"  {"query", "cached", "results": [{"title", "url", "snippet"}]}
   "usage"        {"input_tokens", "output_tokens"} for one reply
   "report"       the structured results, as a dict
+  "round"        {"n", "max"} as each request starts: n counts up from 1; past max, Claude is handing in results
 """
 import queue
 import threading
@@ -36,6 +37,11 @@ class Result:
     report: dict | None = None
     searches: list = field(default_factory=list)
     usage: dict = field(default_factory=lambda: {"input_tokens": 0, "output_tokens": 0})
+
+    @property
+    def pages_read(self):
+        """How many different pages the tools returned."""
+        return len({r["url"] for s in self.searches for r in s["results"] if r.get("url")})
 
 
 def _system(instructions, report):
@@ -135,6 +141,7 @@ def run(
     pool = ThreadPoolExecutor(max_workers=MAX_PARALLEL)
     try:
         for turn in range(1, last_turn + 1):
+            emit("round", {"n": turn, "max": max_rounds})
             request = {
                 "model": model_id(provider), "max_tokens": config.MAX_TOKENS, "system": system,
                 "tools": definitions, "messages": messages, **params,

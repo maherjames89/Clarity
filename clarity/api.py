@@ -2,8 +2,16 @@
 
     .venv/bin/uvicorn clarity.api:app --port 8000
 
-Streaming endpoints send one JSON object per line: progress events as {"type": <event>, "data": ...}
-(see agent.py), then {"type": "result", "data": {...}} or {"type": "error", "data": "message"}.
+Streaming endpoints send one JSON object per line, then end with a result or an error:
+  {"type": "round", "data": {"n", "max"}}     a request to Claude starts; past max, results are being handed in
+  {"type": "text", "data": "..."}             the reply written so far
+  {"type": "note", "data": "..."}             a finished reply that leads to tool calls
+  {"type": "search_start", "data": "label"}   a tool call starts
+  {"type": "search_done", "data": {...}}      it finished: {"query", "cached", "results": [{"title", "url", "snippet"}]}
+  {"type": "usage", "data": {...}}            tokens for one reply
+  {"type": "report", "data": {...}}           the structured results, before the job's own last checks
+  {"type": "result", "data": {...}}           the end: for a job, {"answer", "report", "searches", "usage", "pages_read"}
+  {"type": "error", "data": "message"}        the end, when something went wrong
 Closing the connection cancels the run.
 """
 import json
@@ -120,7 +128,10 @@ def start_job(name: str, body: JobIn):
         result = run_job(
             name, body.business.build(), body.extra, body.options, body.earlier, on_event=on_event, cancel=cancel,
         )
-        return {"answer": result.answer, "report": result.report, "searches": result.searches, "usage": result.usage}
+        return {
+            "answer": result.answer, "report": result.report, "searches": result.searches, "usage": result.usage,
+            "pages_read": result.pages_read,
+        }
 
     return _stream(work)
 

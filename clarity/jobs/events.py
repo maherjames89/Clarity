@@ -106,6 +106,9 @@ class Event(BaseModel):
     deadline: str = Field(description="Vendor deadline from the sources, or 'Not published'")
     fee: str = Field(description="Vendor or booth fee from the sources, or 'Not published'. A ticket price is not a booth fee")
     url: str = Field(description="Official source URL: the exact search result that shows this event's date")
+    fee_url: str = Field(default="", description='The page showing the fee, if not url; else ""')
+    deadline_url: str = Field(default="", description='The page showing the deadline, if not url; else ""')
+    how_to_apply_url: str = Field(default="", description='The page showing how to apply, if not url; else ""')
     start_date: str = Field(default="", description="Next confirmed date as YYYY-MM-DD, only if a source shows it; otherwise empty")
     fee_amount: float | None = Field(
         default=None,
@@ -164,7 +167,12 @@ def build_question(business, extra):
     return question
 
 
-NOT_A_PHOTO = ("logo", "icon", "favicon", "sprite", "avatar", "pixel", "badge", "button", "banner-ad", ".svg", ".gif")
+NOT_A_PHOTO = (
+    "logo", "icon", "favicon", "sprite", "avatar", "pixel", "badge", "button", "banner-ad", ".svg", ".gif",
+    # generated share cards (an image of text), maps, samples and thumbnails
+    "opengraph", "/og/", "/og?", "og-image", "og_image", "ogimage", "social-card", "share-card", "twitter-card",
+    "mapbox.com", "maps.googleapis", "staticmap", "sample", "placeholder", "thumbnail", "-100x100", "-150x150", "w=96",
+)
 
 
 def pick_photo(images):

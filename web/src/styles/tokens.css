@@ -1,0 +1,56 @@
+/* Design tokens: docs/design/README.md "Visual style". Use these variables, never raw hex values, in pages. */
+:root {
+  /* Page and surfaces */
+  --bg: #f7f6f2;
+  --surface: #ffffff;
+  --border: #e3e1da;
+  --rule: #efede7; /* row dividers inside cards and tables */
+  --border-strong: #d6d3ca; /* inputs, outline chips */
+  --hover: #efede7; /* nav hover */
+  --tile: #f1efe9; /* icon tiles, close button, neutral badges */
+
+  /* Text */
+  --ink: #1a1c1e; /* text, primary buttons */
+  --ink-2: #3a3e42; /* nav links */
+  --muted: #5c6066; /* secondary text; 4.5:1 on --bg and --surface */
+
+  /* Fact green: source chips, "same item", confirmed */
+  --fact: #1f6b4f;
+  --fact-dark: #174f3b;
+  --fact-bg: #e3f0ea;
+
+  /* Suggestion indigo: anything Clarity suggests or rates */
+  --suggest: #3b47a8;
+  --suggest-dark: #2f3a94;
+  --suggest-bg: #eef0fb;
+  --suggest-chip: #e6e9fa;
+  --suggest-ink: #1e2350; /* body text inside suggestion panels */
+
+  /* Warning amber: conflicts, placeholders, thin evidence */
+  --warn: #8a4b08;
+  --warn-bg: #fbf0e1;
+
+  /* Missing grey: "Not found", "Not published" */
+  --missing: #5c6066;
+  --missing-line: #8a8d91;
+
+  /* Accent from the logo */
+  --mint: #7fd1ae;
+
+  /* Type */
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Space Grotesk', Inter, system-ui, sans-serif;
+
+  /* Shape */
+  --r-card: 18px; /* cards: 14-22px */
+  --r-card-lg: 22px;
+  --r-btn: 12px; /* buttons and inputs: 10-14px */
+  --r-input: 14px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --sidebar: 260px;
+  --content: 1040px;
+  --target: 44px; /* minimum touch target */
+  --focus: 0 0 0 3px var(--bg), 0 0 0 5px var(--suggest);
+}

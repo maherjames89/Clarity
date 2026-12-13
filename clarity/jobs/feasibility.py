@@ -18,6 +18,7 @@ class Cost(BaseModel):
     item: str = Field(description="For example a permit, a kitchen rental or a market stall fee")
     estimate: str = Field(description='As the source gives it, or "not found"')
     url: str
+    frequency: str = Field(default="not found", description='How often it is paid, as the source says: "one-time", "monthly", "yearly", "per event"; or "not found"')
 
 
 class PricePoint(BaseModel):
@@ -36,12 +37,16 @@ class Report(base.Report):
     local_prices: list[PricePoint] = Field(description="Up to 6 nearby prices for the same unit, from sources only")
     costs: list[Cost] = Field(description="Up to 6 startup costs found")
     risks: list[str] = Field(description="Up to 3 biggest risks")
+    risk_urls: list[str] = Field(default_factory=list, description='The source page for each risk, in the same order; "" when a risk has no source')
     next_steps: list[str] = Field(description="Up to 3 cheap ways to test the idea before spending big")
     unknowns: list[str] = Field(description="Questions the sources couldn't answer")
 
 
 def build_question(business, extra):
-    return f"Is this a feasible business to start in {business.area}: {business.name}?"
+    question = f"Is this a feasible business to start in {business.area}: {business.name}?"
+    if (extra or "").strip():
+        question += f"\n\nWhat I most want to know, in my own words: {extra.strip()}"
+    return question
 
 
 JOB = Job(
@@ -51,4 +56,5 @@ JOB = Job(
     question=build_question,
     report=Report,
     tools=("web_search", "deep_research", "local_sentiment"),
+    input_label="What do you most want to know? (optional, e.g. could I start at farmers markets?)",
 )

@@ -1,7 +1,8 @@
 """Checks every report against the pages its tools actually returned, whatever the job.
 
-- A "url" Claude didn't see is replaced by the closest real one (a dropped "www.", a typo) or emptied.
-- A list of "sources" keeps only real links.
+- A "url" or "*_url" Claude didn't see is replaced by the closest real one (a dropped "www.", a typo) or emptied.
+- A list of "*sources" keeps only real links. A list of "*_urls" lines up with another list, so a bad link
+  there is emptied, not removed.
 - Stray tool-call markup at the end of a text is cut off.
 """
 import difflib
@@ -35,10 +36,12 @@ def check(report, searches):
             items = [walk(v, key) for v in value]
             if fix and key.endswith("sources"):
                 items = [u for u in map(fix, items) if u]
+            elif fix and key.endswith("_urls"):
+                items = [fix(u) for u in items]
             return items
         if isinstance(value, str):
             value = MARKUP.split(value)[0].strip()
-            if fix and key == "url":
+            if fix and (key == "url" or key.endswith("_url")):
                 value = fix(value)
         return value
 

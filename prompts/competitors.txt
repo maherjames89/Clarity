@@ -9,6 +9,8 @@ Then call show_results.
 Rules.
 - Competitors are in or next to the neighborhood. Prefer independent businesses the owner really competes with.
 - Pick one typical item to compare across competitors (one cupcake, a basic haircut) and name it in compared_item.
+- items: compare up to 4 things the owner sells, taken from what the owner told you (their own words or profile), in their order; if they named none, use compared_item as the only item. For each item, give one entry per competitor: "same" when they sell the same thing, "closest" for a similar one (name it in matched_item, e.g. "Mini cupcake" for a cupcake), "not_on_menu" only when you read their menu and it isn't there, "not_published" when you found no price. Each price needs the URL of the page that shows it. position follows the price_check rule for that item.
+- For each competitor, put the page with the price in price_url and the page with the reviews in reviews_url when they differ from url. Give distance only if a source states it.
 - A price is a number you read in a result about that business. Otherwise write "not found". Never estimate or average.
 - price_check: price_range covers only prices you found. position is "unknown" unless the owner gave a price and you found at least 2 competitor prices.
 - Each gap needs evidence from a result and that result's URL. If you cannot source 3 gaps, give fewer.

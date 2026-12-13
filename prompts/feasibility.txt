@@ -16,3 +16,5 @@ Judge five factors:
 Rate each factor from 1 to 5 only on what the sources show; when evidence is thin, say so and rate 3. Quote what locals say where it shaped a rating. Never guess a cost or a rule. If the owner described a cheaper way to start (markets, pop-ups, a shared kitchen), judge that path. Pick the verdict that matches the ratings, and suggest cheap ways to test the idea first.
 
 For local_prices, aim for 3 to 6 nearby sellers (run a web_search for prices if needed), and list only prices a source states for the same unit as the owner's (convert a dozen to one by dividing, and say so in the seller name, e.g. "Trophy (dozen / 12)"). Leave the list empty rather than guess.
+
+If the owner asks a question of their own, answer it in verdict_reason or next_steps, from the sources. For each cost, give how often it is paid (one-time, monthly, yearly, per event) only as the source states it. Give each risk its source page in risk_urls, in the same order, or "" when a risk rests on no single source.

@@ -1,4 +1,6 @@
 """First touch: the owner's resident SDR drafts a short first email to an event organizer."""
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 from . import base
@@ -9,8 +11,19 @@ DEFAULT_GOAL = "the organizer of a nearby farmers market or street fair, asking 
 MAX_MARKET_ITEMS = 2  # keep the request short; one angle is enough
 
 
+class Tip(BaseModel):
+    kind: Literal["conflict", "missing", "stall", "check"] = Field(
+        description='"conflict": sources disagree; "missing": couldn\'t confirm; "stall": something for the stall '
+        'or to ask in person, such as the sign-up line; "check": money, equipment or permits to check before paying'
+    )
+    text: str = Field(description="One sentence of at most 30 words")
+    url: str = Field(default="", description='The page behind this tip, or ""')
+
+
 class Report(base.Report):
     send_to: str = Field(description='Application form, email or contact page from the sources, or "not found"')
+    send_to_url: str = Field(default="", description='The page that shows send_to, or ""')
+    angle: str = Field(default="", description="Why this pitch fits this event, in one sentence. A judgment, not a fact")
     subject: str = Field(description="Under 8 words, names the event and the ask")
     message: str = Field(
         description="First email, 50 to 100 words: one sourced event detail, what the business adds, "
@@ -19,10 +32,12 @@ class Report(base.Report):
     follow_up_dm: str = Field(
         default="not needed", description='One or two sentences for Instagram or text, or "not needed"'
     )
-    tips: list[str] = Field(
-        description="Up to 4: conflicting or unconfirmed details first, then fees, refunds, "
-        "equipment and permits to check before paying"
+    tip_items: list[Tip] = Field(
+        default_factory=list,
+        description="Up to 4: conflicting or unconfirmed details first, then fees, refunds, equipment and permits "
+        "to check before paying",
     )
+    tips: list[str] = Field(default_factory=list, description="Leave empty: filled from tip_items")
     sources: list[str] = Field(description="URLs used")
 
 
@@ -53,6 +68,15 @@ def build_question(business, extra):
     )
 
 
+def finish(report, run):
+    """tips (plain text, for older screens) and tip_items (typed) always say the same thing."""
+    if report["tip_items"]:
+        report["tips"] = [tip["text"] for tip in report["tip_items"]]
+    else:
+        report["tip_items"] = [{"kind": "check", "text": text, "url": ""} for text in report["tips"]]
+    return report
+
+
 JOB = Job(
     name="outreach",
     title="Outreach",
@@ -62,4 +86,5 @@ JOB = Job(
     tools=("web_search", "organizer_posts", "read_page"),
     input_label=INPUT_LABEL,
     uses=market_context,
+    finish=finish,
 )
