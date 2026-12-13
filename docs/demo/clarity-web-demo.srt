@@ -1,0 +1,39 @@
+1
+00:00:00,250 --> 00:00:09,027
+Big companies have whole sales teams. A one-person cupcake shop has an eighteen-hour day. Meet Clarity: a sales rep for Main Street.
+
+2
+00:00:09,628 --> 00:00:13,343
+Paste your website, and Clarity reads what you sell and where you are.
+
+3
+00:00:13,969 --> 00:00:21,260
+Tell it what matters, like weekends only, under seventy-five dollars. Claude searches the live web with Tavily, many searches at once.
+
+4
+00:00:21,863 --> 00:00:31,244
+Real upcoming events, ranked for you, with the fee, the deadline and how to apply. Each one links to where it came from. No guessed dates.
+
+5
+00:00:31,845 --> 00:00:38,254
+One click writes the pitch to the organizer, using a hook from their own recent posts, plus what to check before you pay.
+
+6
+00:00:39,273 --> 00:00:46,564
+See who's nearby, what they charge, and how your prices compare, item by item. If a price isn't published, it says so.
+
+7
+00:00:49,193 --> 00:00:59,178
+Still deciding? Describe your idea, and Clarity runs a feasibility check, researching demand, competition, costs and permits across dozens of pages at once.
+
+8
+00:00:59,380 --> 00:01:05,510
+You get a straight verdict with the reasons, real fees from official pages, and what's still unknown.
+
+9
+00:01:06,111 --> 00:01:14,563
+Then one click turns it into a business plan: your price, where to sell first, and startup costs, each line linked to its source.
+
+10
+00:01:16,668 --> 00:01:20,523
+Every fact, sourced. Clarity, built with Claude and Tavily.

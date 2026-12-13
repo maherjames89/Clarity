@@ -1,5 +1,5 @@
 {
- "_note": "Recorded from real runs on 2026-12-13 (events, outreach, competitors, feasibility; streamed 'text' events dropped), for VITE_MOCK=1 only. Never shown in production.",
+ "_note": "Recorded from real runs on 2026-12-13 (events, outreach, competitors, feasibility and /api/plan; streamed 'text' events dropped), for VITE_MOCK=1 only. Never shown in production.",
  "events": [
   {
    "type": "round",
@@ -2046,8 +2046,8 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 4561,
-    "output_tokens": 206
+    "input_tokens": 4625,
+    "output_tokens": 296
    }
   },
   {
@@ -2056,47 +2056,42 @@
   },
   {
    "type": "search_start",
-   "data": "Bookish Bazaar Old Stove Gardens Ballard vendors"
+   "data": "Organizer posts: Tet in Seattle 2027 vendors Seattle Center"
   },
   {
    "type": "search_start",
-   "data": "Organizer posts: Bookish Bazaar Old Stove Gardens Ballard vendors"
+   "data": "Tet in Seattle 2027 vendor application Seattle Center Lunar New Year"
   },
   {
    "type": "search_done",
    "data": {
-    "query": "Organizer posts: Bookish Bazaar Old Stove Gardens Ballard vendors",
-    "cached": true,
+    "query": "Tet in Seattle 2027 vendor application Seattle Center Lunar New Year",
+    "cached": false,
     "results": [
      {
-      "title": "And Seattle folks come find me in Ballard at the Beers & Besties ...",
-      "url": "https://www.instagram.com/p/Dfh9qbwJHpj",
-      "snippet": "@oldstovegardens and @losttheplotbooks are bringing back the Bookish Bazaar this Sunday, October 4th, from 2-7pm. ... bookish vendors, and more!"
+      "title": "Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+      "url": "https://www.instagram.com/p/DdiDQY8G68Z",
+      "snippet": "# Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, a"
      },
      {
-      "title": "Old Stove Gardens on Instagram: \"The Bookish Bazaar returns this Sunday! Come hang out at Old Stove Gardens on October 4th from 2-7pm…\"",
-      "url": "https://www.instagram.com/p/DeA23nBmsf4",
-      "snippet": "# Old Stove Gardens on Instagram: \"The Bookish Bazaar returns this Sunday! Come hang out at Old Stove Gardens on October 4th from 2-7pm…\"\n\nThe Bookish Bazaar returns this Sunday! \n\nCome hang out at Old Stove Gardens on October 4th from 2-7pm for an evening dedicated to all things bookish! \n\nHere’s a glimpse at what you can expect:\n📚 @losttheplotbooks mobile bookstore with a curated selection of adult fiction\n🖋️ Flash tattoos from @princejohnnystudio with artists @victorialomonaco and @soaww_tattoo \n🍺 Food and drinks by @oldstovegardens \n✍️ Signings by local authors (full list on the “Featured "
+      "title": "Tet in Seattle",
+      "url": "https://www.facebook.com/TetInSeattle",
+      "snippet": "# Tet in Seattle\n## Posts\n### Tet in Seattle · 2026-11-02T05:34:12+00:00\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and t"
      },
      {
-      "title": "Here's where you can catch our mobile bookstore out on the road in ...",
-      "url": "https://www.instagram.com/p/Dd2T88ODdxE",
-      "snippet": "10/4- Bookish Bazaar at Old Stove Gardens in Ballard (12-5pm) 10/9 ... vendors to enjoying delicious food collaborations from some of"
+      "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.instagram.com/p/DfOkKV0x69I",
+      "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendo"
      },
      {
-      "title": "Had the best time at the Bookish Bazaar in Seattle last night! Next ...",
-      "url": "https://www.instagram.com/reel/DeI_U-cx2P_",
-      "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
+      "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
      },
      {
-      "title": "Seattle, it's almost that time again for your favorite quarterly bookish ...",
-      "url": "https://www.instagram.com/p/DdUvbB0EjZt",
-      "snippet": "Join us on Sunday, October 4 between 2-7pm at @oldstovegardens in Ballard for our third Bookish Bazaar, presented by Lost The Plot & Old Stove"
-     },
-     {
-      "title": "We're at it again! @oldstovegardens and @losttheplotbooks are ...",
-      "url": "https://www.instagram.com/reel/Dd1mMTONr4O",
-      "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
+      "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/-still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
      }
     ]
    }
@@ -2104,33 +2099,38 @@
   {
    "type": "search_done",
    "data": {
-    "query": "Bookish Bazaar Old Stove Gardens Ballard vendors",
+    "query": "Organizer posts: Tet in Seattle 2027 vendors Seattle Center",
     "cached": false,
     "results": [
      {
-      "title": "Bookish Bazaar at Old Stove Gardens in Seattle | MATO",
-      "url": "https://ma.to/event/bookish-bazaar-04-oct-2026",
-      "snippet": "When\n\nSunday, 4 October\n\n14:00–19:00 · America/Los\\_Angeles\n\nAlso on\n\nPrice\n\nFree\n\nAbout\n\nSeattle’s quarterly bookish market returns to Ballard with a dark and spooky twist. Presented by Lost The Plot and Old Stove Brewing, this edition features a curated lineup of vendors and local authors focusing"
+      "title": "Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+      "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices wil"
      },
      {
-      "title": "Old Stove Gardens on Instagram: \"Looking for a space to host your next club or work meetup? \n\nOld Stove Gardens in Ballard has got you covered! We offer indoor or outdoor seating with huge, spacious tables. Plus, our brewery has a full bar, delicious eats, we’re dog friendly and we have free parking!\n\nVisit the link in our bio to inquire about table and event reservations!\n\n📸 Featured Event: @seattlebakingclub \n\n#oldstovegardens #brewery #seattlevenue #seattleevents #ballard\"",
-      "url": "https://www.instagram.com/reel/DNyQ3zK0lJx",
-      "snippet": "In addition to our mobile bookstore, we’re bringing together an amazing collection of local vendors, including: 🖌️ Flash tattoos by @princejohnnystudio (artists to come) 🎨 Illustrations by @by.siece 📚 Bookish merch by @shoppalmcreative 🖼️ Paint & sip by @innersparklearts 🧁 Cupcakes by @baby__cakes__"
+      "title": "Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+      "url": "https://www.instagram.com/p/DdiDQY8G68Z",
+      "snippet": "# Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices "
      },
      {
-      "title": "Bookish Bazaar at Old Stove Gardens Tickets, Sunday, October 4  •  2 PM - 7 PM | Eventbrite",
-      "url": "https://www.eventbrite.com/e/bookish-bazaar-at-old-stove-gardens-tickets-2000245051795",
-      "snippet": "# Bookish Bazaar at Old Stove Gardens\nCalling all readers, shoppers, and cozy-night enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens—an evening dedicated to books, creativity, and community and this time the theme is Academia, Fantasy, Dark Romance, Horror, Mystery, and Thr"
+      "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/-still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the ap"
      },
      {
-      "title": "Bookish Bazaar at Old Stove Gardens",
-      "url": "https://fabulouswashington.com/event/bookish-bazaar-at-old-stove-gardens",
-      "snippet": "# Bookish Bazaar at Old Stove Gardens\nThe return of the book-themed market centers on books, creativity, and community, with a Cozy Reads and Contemporary Romance theme. The indoor event space fills with book-inspired vendors and local makers, giving readers a chance to browse curated titles, shop l"
+      "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.instagram.com/p/DfOkKV0x69I",
+      "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the"
      },
      {
-      "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-      "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-      "snippet": "# Bookish Bazaar @ Old Stove Gardens\nOur indoor event space will be filled with book-inspired vendors, local makers, and plenty of opportunities to discover something new. Browse curated reads, shop literary goods, and connect with fellow book lovers while enjoying a drink from the bar. [...] \n## Wh"
+      "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the ap"
+     },
+     {
+      "title": "Calling ALL Vendors!! Are you interested in joining 2027 UVSA Tet ...",
+      "url": "https://www.instagram.com/p/DdVP0NMRzuo",
+      "snippet": "Event Dates: January 30th-31st, 2027 Location: Seattle Center 🗓️ FINAL Application Deadline: December 1st, 2026 — all applications"
      }
     ]
    }
@@ -2145,8 +2145,8 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 7202,
-    "output_tokens": 258
+    "input_tokens": 8906,
+    "output_tokens": 545
    }
   },
   {
@@ -2155,22 +2155,26 @@
   },
   {
    "type": "search_start",
-   "data": "Bookish Bazaar Old Stove Gardens January 2027 vendor application"
+   "data": "Read page: https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073"
   },
   {
    "type": "search_start",
-   "data": "Read page: https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026"
+   "data": "Read page: https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904"
+  },
+  {
+   "type": "search_start",
+   "data": "Read page: https://www.instagram.com/p/DdVP0NMRzuo"
   },
   {
    "type": "search_done",
    "data": {
-    "query": "Read page: https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
+    "query": "Read page: https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
     "cached": false,
     "results": [
      {
-      "title": "bagpipe-sphere-8z29.squarespace.com",
-      "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-      "snippet": "Skip to Content \n\nLost The Plot Books\n\nShop Online\n\nLost The Plot Books\n\nShop Online\n\nBack to All Events\n\n# Bookish Bazaar @ Old Stove Gardens\n\n Old Stove Brewing - Gardens 1550 Northwest 49th Street Seattle, WA, 98107 United States (map)\n\n Google Calendar ICS\n\n\n\n  + 2:00-4:00 PM - Samantha Jon, J.A.W. McCarthy, Lily Cooke, Dana Evyn\n  + 4:30-6:30 PM - Runa Sato and Coral Moore\n Vendors include:\n\n  + Lost the Plot Mobile Bookstore\n  + Annasova Live Drawing\n  + Baby Cakes Bakery\n  + Circling Skies Ceramics\n  + Floranda Bakery\n  + Lovestruck in Seattle Bookstore\n  + Medusa's Hoard\n  + Moonstone Meadow Co\n  + Prince Johnny Tattoo Studio\n  + Savage Creative Works\n  + Talisman Jewelry\n  + The Pink Edit\n  + The Wandering Forge\n  + Local Authors (See Below) [...] #### Coral Moore (4:30p-6:30p)\n\nCoral Alejandra Moore writes fantasy & paranormal romance filled with found family and queer characters. All of her books are kissing books.\n\nShe lives with the love of her life in a forested glen filled with butterflies and birdsong where most days she pretends to be a princess.\n\nFind her online at: coralmoore.com\n\n Tagged: Seattle\n\nPrevious\n\nOctober 3\n\n## Pop-Up @ Paddywack  Next\n\nOctober 9\n\n## Books, Brews, & Tattoos @ Scuttlebutt Brewing Taproom [...] \\Lost The Plot is Seattle's only mobile bookstore that focuses on adult fiction by and about underrepresented voices. We'll be there with a carefully curated selection of new & used books, blind dates with a book, and bookish merch.\n\nRSVP Here\n\n### Featured Authors\n\n#### Samantha Jon (2:00p-4:00p)\n\nSamantha Jon is an upmarket romance & fiction author whose work reflects her distinct voice, marked by lyrical prose, dark humor, and deep emotional connections.\n\nHer stories explore self-exploration, bone-deep love, and finding peace in life’s imperfections. She aims to leave readers with a bittersweet ache and characters that linger in their minds long after the final page.\n\n#### Dana Evyn (2:00p-4:00p)"
+      "title": "facebook.com",
+      "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the application guidelines.\n\n📆 Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n🗓️ FINAL Application Deadline: December 1st, 2026 — all applications and required forms must be submitted by this date!\n\n🔗 Apply today: tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be a graphic of text]\n\n- **Author:** [Tet in Seattle](https://www.facebook.com/TetInSeattle)\n- **Posted:** 2026-11-02T05:34:12+00:00\n- **Shared link:** <https://www.facebook.com/photo.php?fbid=1575120414642074&set=a.548402723980520&type=3>\n- **Links:** <https://www.facebook.com/photo.php?fbid=1575120414642074&set=a.548402723980520&type=3>, <http://tetinseattle.org/vendors>\n- **Reactions:** 0\n- **Comment count:** 0\n- **Shares:** 0\n- **Privacy:** Public\n"
      }
     ]
    }
@@ -2178,33 +2182,27 @@
   {
    "type": "search_done",
    "data": {
-    "query": "Bookish Bazaar Old Stove Gardens January 2027 vendor application",
+    "query": "Read page: https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
     "cached": false,
     "results": [
      {
-      "title": "Bookish Bazaar at Old Stove Gardens: Jan 24, 2027 in Seattle, WA",
-      "url": "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-      "snippet": "# Bookish Bazaar at Old Stove Gardens\n📍 Old Stove Brewing Co - Gardens, 1550 Northwest 49th Street, Seattle, Washington\n\nClaim this listingto fix details, add your application link and deadline, and hear from vendors. Free.\n\n## About\n\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join"
-     },
+      "title": "facebook.com",
+      "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+      "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices will increase on November 1st, 2025. We will be collecting full deposit and booth payments upon application.\n\nApply today at tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be an image of text that says \"Tết In Seattle êtInSeattle2027 2027 Vendor Applications Open apply at tetinseattle.or/vendors or at the link in bio\"]\n\n[Image: May be an image of text]\n\n- **Author:** [Tet in Seattle](https://www.facebook.com/TetInSeattle)\n- **Posted:** 2026-09-21T02:07:50+00:00\n- **Links:** <http://tetinseattle.org/vendors>\n- **Reactions:** 2\n- **Comment count:** 0\n- **Shares:** 6\n- **Privacy:** Public\n"
+     }
+    ]
+   }
+  },
+  {
+   "type": "search_done",
+   "data": {
+    "query": "Read page: https://www.instagram.com/p/DdVP0NMRzuo",
+    "cached": false,
+    "results": [
      {
-      "title": "Bookish Bazaar at Old Stove Gardens",
-      "url": "https://fabulouswashington.com/event/bookish-bazaar-at-old-stove-gardens",
-      "snippet": "# Bookish Bazaar at Old Stove Gardens\nThe return of the book-themed market centers on books, creativity, and community, with a Cozy Reads and Contemporary Romance theme. The indoor event space fills with book-inspired vendors and local makers, giving readers a chance to browse curated titles, shop l"
-     },
-     {
-      "title": "Bookish Bazaar at Old Stove Gardens – Shiraki Press",
-      "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-      "snippet": "Yesterday, we participated in the Bookish Bazaar at Old Stove Gardens. I say \"we\" and well - that manifested as Josh staying home with the kiddos and me running the event solo. Happily a couple friends stopped by and provided some support and assistance throughout the day!\n\nApplying to be a Vendor  "
-     },
-     {
-      "title": "Lost The Plot Books on Instagram: \"Calling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaa…\"",
-      "url": "https://www.instagram.com/p/DdKHDGpPQcW",
-      "snippet": "We’ll have more information coming soon, but for now, here’s a quick glimpse at what to expect:\n• Lost The Plot’s mobile bookstore with a curated selection of adult fiction\n• Flash tattoos by local artists\n• Food & drinks by Old Stove Gardens\n• Signings by local authors\n• Book-inspired vendors & loc"
-     },
-     {
-      "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-      "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-      "snippet": "# Bookish Bazaar @ Old Stove Gardens\n* Old Stove Brewing - Gardens 1550 Northwest 49th Street Seattle, WA, 98107 United States (map)\n* Google Calendar ICS\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens!\n\nRSVP Here\n\nJoin us f"
+      "title": "instagram.com",
+      "url": "https://www.instagram.com/p/DdVP0NMRzuo",
+      "snippet": "[Log In](/accounts/login/?next=%2Fp%2FDdVP0NMRzuo&source=desktop_nav)\n\n[Sign Up](/accounts/emailsignup/)\n\nNever miss a post from tetfest\n\nSign up for Instagram to stay in the loop.\n\n[Sign up](/accounts/emailsignup/)\n\n[Log in](/accounts/login/?source=desktop_dynamic_landing_dialog)\n\n[tetfest](/tetfest/)\n\n•\n\nFollow\n\n---\n\n[tetfest](/tetfest/) Edited•\n\n🌟 Calling ALL Vendors!! 🌟  \n  \nAre you interested in joining 2027 UVSA Tet Festival as a Vendor?  \n  \nWe’re looking for food, drinks, dessert, prepackaged foods, non-handmade items, and handmade craft booths to come brighten up our 2027 Tet Festival!   \n  \nDon’t wait to apply!! Applications close on October 14, 2026. Feel free to reach out if you have any questions!   \n  \nhttps://tetfestival.org/vendors/  \n  \n\\*\\*Please note that applying does not guarantee a spot in the festival.\\*\\*  \n  \nCảm ơn 💌🐎🧧\n\n[mm07191955](/mm07191955/)\n\nHow much are tickets?\n\nReply\n\n[shailymohla](/shailymohla/)\n\nLocation\n\nReply\n\n[rodajas.llc](/rodajas.llc/)\n\n[@rodajas.llc](/rodajas.llc/)\n\nReply\n\n[biteville](/biteville/)\n\nDetails\n\nReply\n\n[mykee\\_de\\_leon](/mykee_de_leon/)\n\nCalifornia?\n\nReply\n\n[socializewithgracey](/socializewithgracey/)\n\nIs it in Huntington?\n\nReply\n\n[redchef305](/redchef305/)\n\nWhere is the event located\n\n1 like\n\nReply\n\n[conga1969](/conga1969/)\n\nHi , I would like to know where is located for this event ?\n\n1 like\n\nReply\n\n18\n\n[Log in](/accounts/login/?next=%2Fp%2FDdVP0NMRzuo&source=post_comment_input) to like or comment.\n\n---\n\nMore posts from [tetfest](/tetfest/)\n\n[See more posts](/tetfest/)\n\n---"
      }
     ]
    }
@@ -2219,92 +2217,13 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 9693,
-    "output_tokens": 401
+    "input_tokens": 12014,
+    "output_tokens": 339
    }
   },
   {
    "type": "note",
    "data": ""
-  },
-  {
-   "type": "search_start",
-   "data": "Read page: https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa"
-  },
-  {
-   "type": "search_start",
-   "data": "Read page: https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens"
-  },
-  {
-   "type": "search_start",
-   "data": "Organizer posts: Lost The Plot Books Bookish Bazaar January 2027 vendors"
-  },
-  {
-   "type": "search_done",
-   "data": {
-    "query": "Read page: https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-    "cached": false,
-    "results": [
-     {
-      "title": "thecraftmap.com",
-      "url": "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-      "snippet": "# Bookish Bazaar at Old Stove Gardens\n\n📍 Old Stove Brewing Co - Gardens, 1550 Northwest 49th Street, Seattle, Washington\n\n[Claim this listing](#claim-fair)to fix details, add your application link and deadline, and hear from vendors. Free.\n\n## About\n\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens!\n\n## 📞 Contact\n\n## 🗺️ Plan Your Trip\n\n📅 Event: Jan 24. Plan your travel accordingly!\n\n**💡 Pro Tip:** Book hotels early for popular events! Consider staying nearby the night before for early setup.\n\nSave this fair to your favorites and plan your season. Free account, takes a few seconds.\n\n[Create a free account](https://www.thecraftmap.com/register?callbackUrl=%2Ffair%2Fbookish-bazaar-at-old-stove-gardens-seattle-wa)\n\nSetting up a booth?\n\n### Free fast shipping on booth supplies\n\nCanopies, weights, tables and displays arrive in two days with Prime. New members can try it free.\n\n[Try Prime free →](https://www.amazon.com/amazonprime?&linkCode=ll2&tag=thecraftmap-20&linkId=f1f9d13d8049f76d0e34adb3c318dc9e&language=en_US&ref_=as_li_ss_tl)\n\nAffiliate links. TheCraftMap earns a referral fee when you sign up or buy, at no cost to you.\n\n## ⭐ Vendor Reviews\n\n[Log in to review](https://www.thecraftmap.com/login)\n\nNo reviews yet for this fair.\n\nBe the first to share your experience!\n\n## Similar Fairs You Might Like\n\n📅 Dec 11, 2026\n\n### Ballard Winter Craft & Yuletide Bazaar 2026\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### 12/11 Belltown Art Walk Feat. Olivia Cortez with Local Seattle DJ's\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### Belltown ArtWalk at the Crystal Lounge\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### Holiday Native Art Market at The Evergreen State College\n\n📍 Olympia, WA"
-     }
-    ]
-   }
-  },
-  {
-   "type": "search_done",
-   "data": {
-    "query": "Read page: https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-    "cached": false,
-    "results": [
-     {
-      "title": "shirakipress.com",
-      "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-      "snippet": "Applying to be a Vendor  \nI received an invitation on May 18th to participate from Ash at Lost the Plot Books. It was also a $0 tabling fee, which was very appreciated. Vendor EquipmentAfter the last event I purchased a 3 drawer Sterilite unit and a set of ankle weights (for the small 1 lb sandbags) to help streamline our event equipment. Both purchases were very useful this go round! Because Old Stove Gardens' event space is covered I didn't have to bring the canopy, canopy walls, or canopy weights, which made it much more feasible to load in alone. This time I took our two 5' seminar tables and all the table decor and 20 of each item that we have to sell. It was far more efficient and I don't feel like we over-prepared this time!\n\nGetting to Ballard [...] So here's the gritty details of the day:\n\nFull day 11:45 AM - 9:00 PM - event ran from 2 PM - 7 PM\n\nReused last time's equipment - $0\n\n3 wide drawer Sterilite tower - $20\n\nAnkle weights - $31\n\nTotal Booth & Equipment cost: $51 (still reusable!)\n\nWe didn't buy any new merchandise for this market and we went with what we already had in stock. Business cards, free bookmarks, paperback books, \"Bans off our Books\" bookmarks, mini totes, sharpies\n\nTotal Merchandise cost: $0 (sort of)\n\nBooth Fee - $0\n\nFood for 2 meals for 1 adult: $36\n\nI'd absolutely do this one again. It's nice to know that I can do a market alone (though it's definitely easier with help!) and I'm learning more and more about what we need to have to do this sustainably.\n\nFinal thoughts\n\nFinal thoughts [...] Final thoughts\n\nFinal thoughts\n\nBeing part of the book community here in the PNW has introduced me to so many incredible people and I really love being able to share our hopepunk stories with them. We're looking forward to lots more events to come!\n\nNext Up:  \nSaturday, June 27, 2026 10 AM - 3 PM Northwest Book Fair  \nSaturday, August 8, 2026 10 AM - 4 PM Stanwood BookFest  \nSunday, August 9, 2026 12 PM - 4 PM Puget Sound Book Festival  \nWe hope to see you there and happy reading!"
-     }
-    ]
-   }
-  },
-  {
-   "type": "search_done",
-   "data": {
-    "query": "Organizer posts: Lost The Plot Books Bookish Bazaar January 2027 vendors",
-    "cached": false,
-    "results": [
-     {
-      "title": "Nearly 600 People Attend Lost the Plot Book Fair in Seattle - Facebook",
-      "url": "https://www.facebook.com/losttheplotbookstore/videos/its-been-24-hours-and-were-still-not-over-the-fact-that-nearly-600-people-came-t/3604939829662169",
-      "snippet": "Save the date now for our next Bookish Bazaar happening on Sunday, January 24. ... Vendors display books and merchandise including tote bags."
-     },
-     {
-      "title": "Lost The Plot Books on Instagram: \"It's been 24 hours and we're still ...",
-      "url": "https://www.instagram.com/reel/DeIUcq9Pdlh",
-      "snippet": "Save the date now for our next Bookish Bazaar happening on Sunday, January 24. ... Book-inspired vendors & local small businesses to browse"
-     },
-     {
-      "title": "Calling all local authors, book lovers, and creative makers! We're ...",
-      "url": "https://www.instagram.com/reel/DgtV48-B2fX",
-      "snippet": "The Bookish Bazaar at The Liquid Garage Brewing Co. Sunday, January 31, 2027 | 12–4 PM 1306 Seven Springs Blvd., New Port Richey, FL We'd"
-     },
-     {
-      "title": "We're so insanely grateful for the incredible community we've ...",
-      "url": "https://www.instagram.com/p/DgNtQXYk7_i",
-      "snippet": "Photo by Lost The Plot Books on November 26, 2026. May be an image ... Save the date now for our next Bookish Bazaar happening on Sunday, January"
-     },
-     {
-      "title": "We're at it again! @oldstovegardens and @losttheplotbooks are ...",
-      "url": "https://www.instagram.com/reel/Dd1mMTONr4O",
-      "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
-     },
-     {
-      "title": "Old Stove Gardens on Instagram: \"Welcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens #bookishbazaar #seat…\"",
-      "url": "https://www.instagram.com/reel/DeFwpdoB7_Z",
-      "snippet": "# Old Stove Gardens on Instagram: \"Welcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens #bookishbazaar #seat…\"\n\nWelcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens\n\n#bookishbazaar #seattlebrewery #bookish @Lost The Plot Books\n\n[Image: Video by Old Stove Gardens on October 04, 2026. May be an image of crowd and text.]\n- Author: @oldstovegardens (Old Stove Gardens)\n- Co-author: @losttheplotbooks\n- Posted: 2026-10-04T22:58:16+00:00\n- Type: clips\n- Audio: oldstovegardens\n- Tagged: @losttheplotbooks\n- Mentions: @lost\n- Hashtags: #bookishbazaar "
-     }
-    ]
-   }
   },
   {
    "type": "round",
@@ -2316,8 +2235,8 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 13275,
-    "output_tokens": 366
+    "input_tokens": 12383,
+    "output_tokens": 65
    }
   },
   {
@@ -2326,56 +2245,38 @@
   },
   {
    "type": "search_start",
-   "data": "Lost The Plot Books Bookish Bazaar vendor application contact email"
-  },
-  {
-   "type": "search_start",
-   "data": "Read page: https://www.instagram.com/p/DgNtQXYk7_i"
+   "data": "tetinseattle.org vendors application booth fee deadline"
   },
   {
    "type": "search_done",
    "data": {
-    "query": "Lost The Plot Books Bookish Bazaar vendor application contact email",
+    "query": "tetinseattle.org vendors application booth fee deadline",
     "cached": false,
     "results": [
      {
-      "title": "Old Stove Gardens on Instagram: \"BOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN! The Bookish Bazaar returns to Old Stove Garden…\"",
-      "url": "https://www.instagram.com/p/Dcm8NVXG0mG",
-      "snippet": "# Old Stove Gardens on Instagram: \"BOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN! The Bookish Bazaar returns to Old Stove Garden…\"\n\nBOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN!\n\nThe Bookish Bazaar returns to Old Stove Gardens on Sunday, October 4th from 2–7pm and this time, we’re lea"
+      "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
      },
      {
-      "title": "Lost The Plot Books | Seattle's Adult Fiction Mobile Bookstore",
-      "url": "https://www.losttheplotbooks.com",
-      "snippet": "# Mobile Bookstore\nIn addition to selling books, we host bookish social events around the region, such as Book Swap & Sips; Books, Brews, & Tattoos; Bookish Bazaar; and so much more.\n\n## UPCOMING POP-UPS & EVENTS\n\n## Partner With Us\n\nAttract more bookish customers by hosting our mobile bookstore for"
+      "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+      "url": "https://www.instagram.com/p/DfOkKV0x69I",
+      "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendo"
      },
      {
-      "title": "Lost The Plot Books | Seattle's Adult Fiction Mobile Bookstore",
-      "url": "https://www.losttheplotbooks.com/home",
-      "snippet": "# Mobile Bookstore\nStep inside our truck to find it full of incredible stories, many of which are written by marginalized voices such as authors who are BIPOC, queer, disabled, or some intersection of these. You can find us popped up all around the Puget Sound area, ranging from Everett to Tacoma, a"
+      "title": "Tet in Seattle",
+      "url": "https://www.facebook.com/TetInSeattle",
+      "snippet": "# Tet in Seattle\n## Posts\n### Tet in Seattle · 2026-11-10T02:53:04+00:00\n📆 Event Dates: January 30th-31st, 2027\n 📍 Location: Seattle Center\n 🗓️ Application Deadline: December 7th, 2026 at 11:59 PM PST\n\n 🔗 Apply today: tetinseattle.org/sponsor or at the link in bio!\n\n[Image: May be a graphic of text]"
      },
      {
-      "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-      "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-      "snippet": "# Bookish Bazaar @ Old Stove Gardens\nOur indoor event space will be filled with book-inspired vendors, local makers, and plenty of opportunities to discover something new. Browse curated reads, shop literary goods, and connect with fellow book lovers while enjoying a drink from the bar. [...] \n## Wh"
+      "title": "Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+      "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+      "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, and "
      },
      {
-      "title": "About Us — Lost The Plot Books",
-      "url": "https://www.losttheplotbooks.com/about",
-      "snippet": "Back\n\nAbout\n\nPop-Up Schedule\n\nBecome a Member\n\nFolder: Shop\n\nBack\n\nShop Online\n\nLibro.fm\n\nBookshop.org\n\nFolder: Contact Us\n\nBack\n\nGeneral Inquiries\n\nAuthor Interest Form\n\nPartner With Us\n\nShop Online\n\n# ABOUT US\n\n# Who Is Lost The Plot?\n\nLost The Plot is an independent bookstore that focuses on buil"
-     }
-    ]
-   }
-  },
-  {
-   "type": "search_done",
-   "data": {
-    "query": "Read page: https://www.instagram.com/p/DgNtQXYk7_i",
-    "cached": false,
-    "results": [
-     {
-      "title": "instagram.com",
-      "url": "https://www.instagram.com/p/DgNtQXYk7_i",
-      "snippet": "[Log In](/accounts/login/?next=%2Fp%2FDgNtQXYk7_i&source=desktop_nav)\n\n[Sign Up](/accounts/emailsignup/)\n\nNever miss a post from losttheplotbooks\n\nSign up for Instagram to stay in the loop.\n\n[Sign up](/accounts/emailsignup/)\n\n[Log in](/accounts/login/?source=desktop_dynamic_landing_dialog)\n\n[losttheplotbooks](/losttheplotbooks/)\n\n•\n\nFollow\n\n[Everett, Washington](/explore/locations/105792912788161/everett-washington/)\n\n---\n\n[losttheplotbooks](/losttheplotbooks/)\n\nWe’re so insanely grateful for the incredible community we’ve cultivated over the past 1.5+ years.   \n  \nFor the people who continue to show up to our events and opt for supporting local small businesses, uplifting diverse voices, and building relationships with other book lovers.  \n  \nFrom the bottom of my heart, thank you. We wouldn’t be anywhere near this next chapter without each and every single one of you.  \n  \nAnd I don’t know about you, but I absolutely can’t wait for what’s next!  \n  \n- Ash 💕  \n  \n(PS I can’t find who sent me the first photo from the Puget Sound Book Festival, so if that’s you, please lmk so I can give you credit!)\n\n[writerbakerteachermaker](/writerbakerteachermaker/)\n\nI loved popping into your mobile bookshop last night at Wintertide. It's set up so well. I'm really looking forward to having your brick-and-mortar shop in north Everett!\n\nReply\n\n[tomincan](/tomincan/)\n\nIt's been so magical to watch your journey. You deserve all the happiness in the world. So excited to see what 2027 brings 🔥🔥🔥\n\n1 like\n\nReply\n\n[nelsonalyson](/nelsonalyson/)\n\nWhere will you be in small business Saturday???\n\nReply\n\n[lilycookesthebooks](/lilycookesthebooks/)\n\nYou're amazing! I'm so thankful one of my first events as an author was with you! You set the bar high!\n\n1 like\n\nReply\n\n1468\n\n[Log in](/accounts/login/?next=%2Fp%2FDgNtQXYk7_i&source=post_comment_input) to like or comment.\n\n---\n\nMore posts from [losttheplotbooks](/losttheplotbooks/)\n\n[See more posts](/losttheplotbooks/)\n\n---"
+      "title": "2026 Vendor Application — Tết in Seattle",
+      "url": "https://www.tetinseattle.org/vendors",
+      "snippet": "0\n\nSkip to Content\n\nTết in Seattle\n\nTết in Seattle\n\n2027 Festival Page\n\nYear of the Goat 2027\n\nMC Application\n\nVendor Application\n\nSponsors\n\nSponsor Us\n\nMake a Donation\n\n2026 Sponsors\n\nVisitor Information\n\nMap, Direction & Parking\n\nFAQs\n\nFeedback\n\nAccessibility\n\nAbout\n\nMeet the Team\n\nAbout Us\n\nConta"
      }
     ]
    }
@@ -2390,8 +2291,8 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 15872,
-    "output_tokens": 303
+    "input_tokens": 13955,
+    "output_tokens": 230
    }
   },
   {
@@ -2400,22 +2301,22 @@
   },
   {
    "type": "search_start",
-   "data": "Read page: https://www.losttheplotbooks.com/about"
+   "data": "Read page: https://www.tetinseattle.org/vendors"
   },
   {
    "type": "search_start",
-   "data": "Read page: https://www.losttheplotbooks.com"
+   "data": "Read page: https://www.facebook.com/TetInSeattle"
   },
   {
    "type": "search_done",
    "data": {
-    "query": "Read page: https://www.losttheplotbooks.com",
+    "query": "Read page: https://www.facebook.com/TetInSeattle",
     "cached": false,
     "results": [
      {
-      "title": "losttheplotbooks.com",
-      "url": "https://www.losttheplotbooks.com",
-      "snippet": "In addition to selling books, we host bookish social events around the region, such as Book Swap & Sips; Books, Brews, & Tattoos; Bookish Bazaar; and so much more.\n\n## UPCOMING POP-UPS & EVENTS\n\n## Partner With Us\n\nAttract more bookish customers by hosting our mobile bookstore for a bookish event or pop-up!\n\nBusinesses we typically work with include:\n\n- Breweries\n- Wineries\n- Coffee shops\n- Vendor markets\n- Local retailers\n- Studios, creative spaces, & workshops\n\nWe are also open to private event inquiries, including weddings, large book clubs, and more. Reach out to inquire about our process and pricing!\n\nRequest our truck for a future pop-up or event today!\n\n### Don’t Miss Out On Book Events, Pop-Ups, New Releases, & more [...] From cozy book swap & sips at local breweries to author signings and book pop-ups, we host tons of bookish events in our Everett storefront and around the Greater Seattle area. Don’t miss out. Sign up to be among the first to know about our upcoming events.\n\nWe will never sell or give away your personal information. Privacy policy.\n\n## Join Our community\n\n“Lost the Plot is an incredibly inclusive bookstore that I want to see succeed in my community.” — Catherine C.  \n(Member since February 2026)\n\nGet exclusive merch • Early access to RSVPs • Discounts on purchases & events • Members-only Discord channels & events • Book subscriptions • Sponsor a shelf • And more!\n\nThank you to our members for helping us build a community of book lovers in the Greater Seattle area: [...] Want to contribute toward building up our physical storefront? Become a member today and unlock member-exclusive benefits once we open (plus, free shipping & pop-up discounts now)!\n\n## Mobile Bookstore\n\nOur mobile bookstore sells new fiction, prioritizing stories by and about underrepresented voices.\n\nStep inside our truck to find it full of incredible stories, many of which are written by marginalized voices such as authors who are BIPOC, queer, disabled, or some intersection of these. You can find us popped up all around the Puget Sound area, focusing primarily in the North King County & South Snohomish County areas, and as far out East as Issaquah."
+      "title": "facebook.com",
+      "url": "https://www.facebook.com/TetInSeattle",
+      "snippet": "### Tet in Seattle · 2026-11-02T05:34:12+00:00\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the application guidelines.\n\n📆 Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n🗓️ FINAL Application Deadline: December 1st, 2026 — all applications and required forms must be submitted by this date!\n\n🔗 Apply today: tetinseattle.org/vendors or at the link in bio! [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices will increase on November 1st, 2025. We will be collecting full deposit and booth payments upon application.\n\nApply today at tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be an image of text that says \"Tết In Seattle êtInSeattle2027 2027 Vendor Applications Open apply at tetinseattle.or/vendors or at the link in bio\"]\n\n[Image: May be an image of text] [...] Sponsorship applications for Tết in Seattle are open! 📢\n\nAre you a business, brand, or organization looking for a meaningful way to connect with our community? We’d love to have you be part of Tết in Seattle 2027! 🤝\n\nJoin us for a 2-day celebration of Vietnamese culture and traditions while showcasing your business to our attendees. Your sponsorship helps bring this special celebration to life!\n\nLet’s celebrate Tết together! 🧧✨\n\n📆 Event Dates: January 30th-31st, 2027\n 📍 Location: Seattle Center\n 🗓️ Application Deadline: December 7th, 2026 at 11:59 PM PST\n\n 🔗 Apply today: tetinseattle.org/sponsor or at the link in bio!\n\n[Image: May be a graphic of text]\n\n- Author: Tet in Seattle\n- Posted: 2026-11-10T02:53:04+00:00\n- Shared link: \n- Links: , \n- Reactions: 0\n- Comment count: 0\n- Shares: 0"
      }
     ]
    }
@@ -2423,15 +2324,9 @@
   {
    "type": "search_done",
    "data": {
-    "query": "Read page: https://www.losttheplotbooks.com/about",
+    "query": "Read page: https://www.tetinseattle.org/vendors",
     "cached": false,
-    "results": [
-     {
-      "title": "losttheplotbooks.com",
-      "url": "https://www.losttheplotbooks.com/about",
-      "snippet": "Due to the number of requests we get, we unfortunately just don’t have the time to answer every single message. But, if you’d like to book some time with the owner, Ash, we charge $200 for an hour-long session to answer most\\ questions you may have based on my own experience. Send me an email at ash@losttheplotbooks.com if you’re interested in booking some time!\n\n\\For legal reasons, I am not a legal or tax professional, and cannot provide advice related to those issues. Also, I cannot talk about specific dollar amounts or financials.\n\nGet in Touch:\n\nLost The Plot LLC  \ne: hello@losttheplotbooks.com\n\nGeneral Inquiries  \nAuthor Interest Form  \nPartner With Us/Host a Pop-Up\n\nHome  \nAbout Us  \nShop For Books  \nShop For Bookish Merch  \nSpecial Order Books  \nSubscribe to Emails  \nFind a Pop-Up [...] We host quarterly author signing events around the Greater Seattle area. Check our events schedule to see when the next one is!\n\n### Author Signings\n\n### Crafting Events\n\nCome together to work on a craft while spending time with the bookish community.\n\nWe will always have our mobile bookstore set up for shopping, plus a bookish craft station so you can make something to take home!\n\nWhether it’s books & goat yoga, books & tattoos, or a smut & seduction salon at a pole studio, we’re always looking to plan fun, unique events around the Greater Seattle area.\n\nHave something you’d like to do or a business you’d like to offer as a fun unique combo? Reach out to discuss a possible collab here!\n\n### Unique Experiences\n\n## The Story Behind Lost The Plot [...] Have an upcoming event you’d like to have us at?Get in touch with Ash here!\n\n#### BREWERIES & COFFEE SHOPS\n\nWatch our schedule to find out which breweries & coffee shops we partner with and when!\n\nAre you the owner of a brewery or cafe that would like to partner with us?Get in touch with Ash here!\n\n#### SHOP ONLINE\n\nWant to support our shop before (and after) opening? Browse and buy from a large selection of books through our Bookshop.org site.\n\nClick here to shop now.\n\n## FAQs\n\n#### How do you curate your books?\n\nCurating books to sell at Lost The Plot is one of our favorite parts of the job, and one we don’t take lightly. There are a few ways I find books to bring in stock:"
-     }
-    ]
+    "results": []
    }
   },
   {
@@ -2444,8 +2339,8 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 18079,
-    "output_tokens": 4214
+    "input_tokens": 15430,
+    "output_tokens": 3846
    }
   },
   {
@@ -2455,41 +2350,40 @@
   {
    "type": "report",
    "data": {
-    "send_to": "hello@losttheplotbooks.com",
-    "send_to_url": "https://www.losttheplotbooks.com/about",
-    "angle": "Two bakery vendors were listed for the October Bookish Bazaar, so a gluten-free cupcake maker may be a different offer; this is my judgment, not a proven gap.",
-    "subject": "Bakery stall at Bookish Bazaar, January 24?",
-    "message": "Hi Lost The Plot team,\n\nYou said to save the date for the next Bookish Bazaar on Sunday, January 24. Ballard Cupcake Co. would bring something new to the bake table: gluten-free cupcakes, including [two or three flavors you would bring]. Guests who need gluten-free options would have a sweet pick at the market, and we keep [how you keep your kitchen gluten-free]. Is there a vendor spot for a bakery on January 24?\n\n[your name]\nBallard Cupcake Co.\n[phone or email]",
+    "send_to": "https://www.tetinseattle.org/vendors",
+    "send_to_url": "https://www.tetinseattle.org/vendors",
+    "angle": "Tết in Seattle is publicly seeking food vendors for its Jan 30-31, 2027 festival, and a gluten-free cupcake shop adds a dessert option you describe as your own; the fit is my judgment, not a confirmed gap.",
+    "subject": "Cupcake stall at Tết in Seattle 2027?",
+    "message": "Hi Tết in Seattle team,\n\nYour September post said you're looking for food vendors for the January 30 and 31, 2027 festival at Seattle Center. Ballard Cupcake Co. bakes gluten-free cupcakes in Ballard, and we'd like to offer a dessert option to your attendees. [what makes your products different] Is there a spot for a dessert vendor this season?\n\nThank you,\n[your name]\nBallard Cupcake Co.\n[phone or email]",
     "follow_up_dm": "not needed",
     "tip_items": [
      {
-      "kind": "missing",
-      "text": "Ask the organizer: are January 24 hours and an indoor setup the same as October's 2 to 7 PM? No January hours were found.",
-      "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026"
-     },
-     {
-      "kind": "missing",
-      "text": "No January vendor application link, deadline or fee was found. Ask if vendors apply through hello@losttheplotbooks.com, the general contact.",
-      "url": "https://www.losttheplotbooks.com/about"
+      "kind": "conflict",
+      "text": "Ask the organizer: vendor deadline was Oct 31 in one post and Dec 1, 2026 in another. Both have passed. Is a late vendor spot still open?",
+      "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073"
      },
      {
       "kind": "check",
-      "text": "A vendor's blog reported a $0 tabling fee and covered space for October, not January. Confirm fee, tables and refund rules before paying.",
-      "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens"
+      "text": "Booth fees, late-price rules, refund policy and equipment were not readable. A September post says full deposit and booth payment are due at application, so check before paying.",
+      "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904"
+     },
+     {
+      "kind": "missing",
+      "text": "The vendor page is titled '2026 Vendor Application'. Confirm the form is for the 2027 festival before you apply.",
+      "url": "https://www.tetinseattle.org/vendors"
      },
      {
       "kind": "stall",
-      "text": "Sign-up line for the stall: Want a text when we're at the next market? Sign up here. Reply STOP anytime.",
+      "text": "Sign line for the stall: Want a text when we're at Tết in Seattle? Sign up here. Reply STOP anytime.",
       "url": ""
      }
     ],
     "tips": [],
     "sources": [
-     "https://www.instagram.com/reel/DeIUcq9Pdlh",
-     "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-     "https://www.losttheplotbooks.com/about",
-     "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-     "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens"
+     "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+     "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+     "https://www.tetinseattle.org/vendors",
+     "https://www.facebook.com/TetInSeattle"
     ]
    }
   },
@@ -2503,299 +2397,214 @@
   {
    "type": "usage",
    "data": {
-    "input_tokens": 22321,
-    "output_tokens": 62
+    "input_tokens": 19308,
+    "output_tokens": 239
    }
   },
   {
    "type": "result",
    "data": {
-    "answer": "I drafted the first-touch email to hello@losttheplotbooks.com, the general contact on the organizer's About page; the January vendor application route is unconfirmed, so check that before sending.",
+    "answer": "The draft is ready, but the vendor deadline has likely passed (December 1, 2026, per the organizer's November post), so the email asks whether a late spot is still open.\n\nSources:\n- https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904\n- https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073\n- https://www.tetinseattle.org/vendors\n- https://www.facebook.com/TetInSeattle",
     "report": {
-     "send_to": "hello@losttheplotbooks.com",
-     "send_to_url": "https://www.losttheplotbooks.com/about",
-     "angle": "Two bakery vendors were listed for the October Bookish Bazaar, so a gluten-free cupcake maker may be a different offer; this is my judgment, not a proven gap.",
-     "subject": "Bakery stall at Bookish Bazaar, January 24?",
-     "message": "Hi Lost The Plot team,\n\nYou said to save the date for the next Bookish Bazaar on Sunday, January 24. Ballard Cupcake Co. would bring something new to the bake table: gluten-free cupcakes, including [two or three flavors you would bring]. Guests who need gluten-free options would have a sweet pick at the market, and we keep [how you keep your kitchen gluten-free]. Is there a vendor spot for a bakery on January 24?\n\n[your name]\nBallard Cupcake Co.\n[phone or email]",
+     "send_to": "https://www.tetinseattle.org/vendors",
+     "send_to_url": "https://www.tetinseattle.org/vendors",
+     "angle": "Tết in Seattle is publicly seeking food vendors for its Jan 30-31, 2027 festival, and a gluten-free cupcake shop adds a dessert option you describe as your own; the fit is my judgment, not a confirmed gap.",
+     "subject": "Cupcake stall at Tết in Seattle 2027?",
+     "message": "Hi Tết in Seattle team,\n\nYour September post said you're looking for food vendors for the January 30 and 31, 2027 festival at Seattle Center. Ballard Cupcake Co. bakes gluten-free cupcakes in Ballard, and we'd like to offer a dessert option to your attendees. [what makes your products different] Is there a spot for a dessert vendor this season?\n\nThank you,\n[your name]\nBallard Cupcake Co.\n[phone or email]",
      "follow_up_dm": "not needed",
      "tip_items": [
       {
-       "kind": "missing",
-       "text": "Ask the organizer: are January 24 hours and an indoor setup the same as October's 2 to 7 PM? No January hours were found.",
-       "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026"
-      },
-      {
-       "kind": "missing",
-       "text": "No January vendor application link, deadline or fee was found. Ask if vendors apply through hello@losttheplotbooks.com, the general contact.",
-       "url": "https://www.losttheplotbooks.com/about"
+       "kind": "conflict",
+       "text": "Ask the organizer: vendor deadline was Oct 31 in one post and Dec 1, 2026 in another. Both have passed. Is a late vendor spot still open?",
+       "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073"
       },
       {
        "kind": "check",
-       "text": "A vendor's blog reported a $0 tabling fee and covered space for October, not January. Confirm fee, tables and refund rules before paying.",
-       "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens"
+       "text": "Booth fees, late-price rules, refund policy and equipment were not readable. A September post says full deposit and booth payment are due at application, so check before paying.",
+       "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904"
+      },
+      {
+       "kind": "missing",
+       "text": "The vendor page is titled '2026 Vendor Application'. Confirm the form is for the 2027 festival before you apply.",
+       "url": "https://www.tetinseattle.org/vendors"
       },
       {
        "kind": "stall",
-       "text": "Sign-up line for the stall: Want a text when we're at the next market? Sign up here. Reply STOP anytime.",
+       "text": "Sign line for the stall: Want a text when we're at Tết in Seattle? Sign up here. Reply STOP anytime.",
        "url": ""
       }
      ],
      "tips": [
-      "Ask the organizer: are January 24 hours and an indoor setup the same as October's 2 to 7 PM? No January hours were found.",
-      "No January vendor application link, deadline or fee was found. Ask if vendors apply through hello@losttheplotbooks.com, the general contact.",
-      "A vendor's blog reported a $0 tabling fee and covered space for October, not January. Confirm fee, tables and refund rules before paying.",
-      "Sign-up line for the stall: Want a text when we're at the next market? Sign up here. Reply STOP anytime."
+      "Ask the organizer: vendor deadline was Oct 31 in one post and Dec 1, 2026 in another. Both have passed. Is a late vendor spot still open?",
+      "Booth fees, late-price rules, refund policy and equipment were not readable. A September post says full deposit and booth payment are due at application, so check before paying.",
+      "The vendor page is titled '2026 Vendor Application'. Confirm the form is for the 2027 festival before you apply.",
+      "Sign line for the stall: Want a text when we're at Tết in Seattle? Sign up here. Reply STOP anytime."
      ],
      "sources": [
-      "https://www.instagram.com/reel/DeIUcq9Pdlh",
-      "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-      "https://www.losttheplotbooks.com/about",
-      "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-      "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens"
+      "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+      "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+      "https://www.tetinseattle.org/vendors",
+      "https://www.facebook.com/TetInSeattle"
      ]
     },
     "searches": [
      {
-      "query": "Organizer posts: Bookish Bazaar Old Stove Gardens Ballard vendors",
-      "cached": true,
-      "results": [
-       {
-        "title": "And Seattle folks come find me in Ballard at the Beers & Besties ...",
-        "url": "https://www.instagram.com/p/Dfh9qbwJHpj",
-        "snippet": "@oldstovegardens and @losttheplotbooks are bringing back the Bookish Bazaar this Sunday, October 4th, from 2-7pm. ... bookish vendors, and more!"
-       },
-       {
-        "title": "Old Stove Gardens on Instagram: \"The Bookish Bazaar returns this Sunday! Come hang out at Old Stove Gardens on October 4th from 2-7pm…\"",
-        "url": "https://www.instagram.com/p/DeA23nBmsf4",
-        "snippet": "# Old Stove Gardens on Instagram: \"The Bookish Bazaar returns this Sunday! Come hang out at Old Stove Gardens on October 4th from 2-7pm…\"\n\nThe Bookish Bazaar returns this Sunday! \n\nCome hang out at Old Stove Gardens on October 4th from 2-7pm for an evening dedicated to all things bookish! \n\nHere’s a glimpse at what you can expect:\n📚 @losttheplotbooks mobile bookstore with a curated selection of adult fiction\n🖋️ Flash tattoos from @princejohnnystudio with artists @victorialomonaco and @soaww_tattoo \n🍺 Food and drinks by @oldstovegardens \n✍️ Signings by local authors (full list on the “Featured "
-       },
-       {
-        "title": "Here's where you can catch our mobile bookstore out on the road in ...",
-        "url": "https://www.instagram.com/p/Dd2T88ODdxE",
-        "snippet": "10/4- Bookish Bazaar at Old Stove Gardens in Ballard (12-5pm) 10/9 ... vendors to enjoying delicious food collaborations from some of"
-       },
-       {
-        "title": "Had the best time at the Bookish Bazaar in Seattle last night! Next ...",
-        "url": "https://www.instagram.com/reel/DeI_U-cx2P_",
-        "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
-       },
-       {
-        "title": "Seattle, it's almost that time again for your favorite quarterly bookish ...",
-        "url": "https://www.instagram.com/p/DdUvbB0EjZt",
-        "snippet": "Join us on Sunday, October 4 between 2-7pm at @oldstovegardens in Ballard for our third Bookish Bazaar, presented by Lost The Plot & Old Stove"
-       },
-       {
-        "title": "We're at it again! @oldstovegardens and @losttheplotbooks are ...",
-        "url": "https://www.instagram.com/reel/Dd1mMTONr4O",
-        "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
-       }
-      ]
-     },
-     {
-      "query": "Bookish Bazaar Old Stove Gardens Ballard vendors",
+      "query": "Tet in Seattle 2027 vendor application Seattle Center Lunar New Year",
       "cached": false,
       "results": [
        {
-        "title": "Bookish Bazaar at Old Stove Gardens in Seattle | MATO",
-        "url": "https://ma.to/event/bookish-bazaar-04-oct-2026",
-        "snippet": "When\n\nSunday, 4 October\n\n14:00–19:00 · America/Los\\_Angeles\n\nAlso on\n\nPrice\n\nFree\n\nAbout\n\nSeattle’s quarterly bookish market returns to Ballard with a dark and spooky twist. Presented by Lost The Plot and Old Stove Brewing, this edition features a curated lineup of vendors and local authors focusing"
+        "title": "Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+        "url": "https://www.instagram.com/p/DdiDQY8G68Z",
+        "snippet": "# Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, a"
        },
        {
-        "title": "Old Stove Gardens on Instagram: \"Looking for a space to host your next club or work meetup? \n\nOld Stove Gardens in Ballard has got you covered! We offer indoor or outdoor seating with huge, spacious tables. Plus, our brewery has a full bar, delicious eats, we’re dog friendly and we have free parking!\n\nVisit the link in our bio to inquire about table and event reservations!\n\n📸 Featured Event: @seattlebakingclub \n\n#oldstovegardens #brewery #seattlevenue #seattleevents #ballard\"",
-        "url": "https://www.instagram.com/reel/DNyQ3zK0lJx",
-        "snippet": "In addition to our mobile bookstore, we’re bringing together an amazing collection of local vendors, including: 🖌️ Flash tattoos by @princejohnnystudio (artists to come) 🎨 Illustrations by @by.siece 📚 Bookish merch by @shoppalmcreative 🖼️ Paint & sip by @innersparklearts 🧁 Cupcakes by @baby__cakes__"
+        "title": "Tet in Seattle",
+        "url": "https://www.facebook.com/TetInSeattle",
+        "snippet": "# Tet in Seattle\n## Posts\n### Tet in Seattle · 2026-11-02T05:34:12+00:00\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and t"
        },
        {
-        "title": "Bookish Bazaar at Old Stove Gardens Tickets, Sunday, October 4  •  2 PM - 7 PM | Eventbrite",
-        "url": "https://www.eventbrite.com/e/bookish-bazaar-at-old-stove-gardens-tickets-2000245051795",
-        "snippet": "# Bookish Bazaar at Old Stove Gardens\nCalling all readers, shoppers, and cozy-night enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens—an evening dedicated to books, creativity, and community and this time the theme is Academia, Fantasy, Dark Romance, Horror, Mystery, and Thr"
+        "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.instagram.com/p/DfOkKV0x69I",
+        "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendo"
        },
        {
-        "title": "Bookish Bazaar at Old Stove Gardens",
-        "url": "https://fabulouswashington.com/event/bookish-bazaar-at-old-stove-gardens",
-        "snippet": "# Bookish Bazaar at Old Stove Gardens\nThe return of the book-themed market centers on books, creativity, and community, with a Cozy Reads and Contemporary Romance theme. The indoor event space fills with book-inspired vendors and local makers, giving readers a chance to browse curated titles, shop l"
+        "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
        },
        {
-        "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-        "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-        "snippet": "# Bookish Bazaar @ Old Stove Gardens\nOur indoor event space will be filled with book-inspired vendors, local makers, and plenty of opportunities to discover something new. Browse curated reads, shop literary goods, and connect with fellow book lovers while enjoying a drink from the bar. [...] \n## Wh"
+        "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/-still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
        }
       ]
      },
      {
-      "query": "Read page: https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
+      "query": "Organizer posts: Tet in Seattle 2027 vendors Seattle Center",
       "cached": false,
       "results": [
        {
-        "title": "bagpipe-sphere-8z29.squarespace.com",
-        "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-        "snippet": "Skip to Content \n\nLost The Plot Books\n\nShop Online\n\nLost The Plot Books\n\nShop Online\n\nBack to All Events\n\n# Bookish Bazaar @ Old Stove Gardens\n\n Old Stove Brewing - Gardens 1550 Northwest 49th Street Seattle, WA, 98107 United States (map)\n\n Google Calendar ICS\n\n\n\n  + 2:00-4:00 PM - Samantha Jon, J.A.W. McCarthy, Lily Cooke, Dana Evyn\n  + 4:30-6:30 PM - Runa Sato and Coral Moore\n Vendors include:\n\n  + Lost the Plot Mobile Bookstore\n  + Annasova Live Drawing\n  + Baby Cakes Bakery\n  + Circling Skies Ceramics\n  + Floranda Bakery\n  + Lovestruck in Seattle Bookstore\n  + Medusa's Hoard\n  + Moonstone Meadow Co\n  + Prince Johnny Tattoo Studio\n  + Savage Creative Works\n  + Talisman Jewelry\n  + The Pink Edit\n  + The Wandering Forge\n  + Local Authors (See Below) [...] #### Coral Moore (4:30p-6:30p)\n\nCoral Alejandra Moore writes fantasy & paranormal romance filled with found family and queer characters. All of her books are kissing books.\n\nShe lives with the love of her life in a forested glen filled with butterflies and birdsong where most days she pretends to be a princess.\n\nFind her online at: coralmoore.com\n\n Tagged: Seattle\n\nPrevious\n\nOctober 3\n\n## Pop-Up @ Paddywack  Next\n\nOctober 9\n\n## Books, Brews, & Tattoos @ Scuttlebutt Brewing Taproom [...] \\Lost The Plot is Seattle's only mobile bookstore that focuses on adult fiction by and about underrepresented voices. We'll be there with a carefully curated selection of new & used books, blind dates with a book, and bookish merch.\n\nRSVP Here\n\n### Featured Authors\n\n#### Samantha Jon (2:00p-4:00p)\n\nSamantha Jon is an upmarket romance & fiction author whose work reflects her distinct voice, marked by lyrical prose, dark humor, and deep emotional connections.\n\nHer stories explore self-exploration, bone-deep love, and finding peace in life’s imperfections. She aims to leave readers with a bittersweet ache and characters that linger in their minds long after the final page.\n\n#### Dana Evyn (2:00p-4:00p)"
+        "title": "Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+        "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices wil"
+       },
+       {
+        "title": "Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+        "url": "https://www.instagram.com/p/DdiDQY8G68Z",
+        "snippet": "# Tết In Seattle on Instagram: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices "
+       },
+       {
+        "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/-still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the ap"
+       },
+       {
+        "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.instagram.com/p/DfOkKV0x69I",
+        "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the"
+       },
+       {
+        "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the ap"
+       },
+       {
+        "title": "Calling ALL Vendors!! Are you interested in joining 2027 UVSA Tet ...",
+        "url": "https://www.instagram.com/p/DdVP0NMRzuo",
+        "snippet": "Event Dates: January 30th-31st, 2027 Location: Seattle Center 🗓️ FINAL Application Deadline: December 1st, 2026 — all applications"
        }
       ]
      },
      {
-      "query": "Bookish Bazaar Old Stove Gardens January 2027 vendor application",
+      "query": "Read page: https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
       "cached": false,
       "results": [
        {
-        "title": "Bookish Bazaar at Old Stove Gardens: Jan 24, 2027 in Seattle, WA",
-        "url": "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-        "snippet": "# Bookish Bazaar at Old Stove Gardens\n📍 Old Stove Brewing Co - Gardens, 1550 Northwest 49th Street, Seattle, Washington\n\nClaim this listingto fix details, add your application link and deadline, and hear from vendors. Free.\n\n## About\n\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join"
-       },
-       {
-        "title": "Bookish Bazaar at Old Stove Gardens",
-        "url": "https://fabulouswashington.com/event/bookish-bazaar-at-old-stove-gardens",
-        "snippet": "# Bookish Bazaar at Old Stove Gardens\nThe return of the book-themed market centers on books, creativity, and community, with a Cozy Reads and Contemporary Romance theme. The indoor event space fills with book-inspired vendors and local makers, giving readers a chance to browse curated titles, shop l"
-       },
-       {
-        "title": "Bookish Bazaar at Old Stove Gardens – Shiraki Press",
-        "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-        "snippet": "Yesterday, we participated in the Bookish Bazaar at Old Stove Gardens. I say \"we\" and well - that manifested as Josh staying home with the kiddos and me running the event solo. Happily a couple friends stopped by and provided some support and assistance throughout the day!\n\nApplying to be a Vendor  "
-       },
-       {
-        "title": "Lost The Plot Books on Instagram: \"Calling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaa…\"",
-        "url": "https://www.instagram.com/p/DdKHDGpPQcW",
-        "snippet": "We’ll have more information coming soon, but for now, here’s a quick glimpse at what to expect:\n• Lost The Plot’s mobile bookstore with a curated selection of adult fiction\n• Flash tattoos by local artists\n• Food & drinks by Old Stove Gardens\n• Signings by local authors\n• Book-inspired vendors & loc"
-       },
-       {
-        "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-        "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-        "snippet": "# Bookish Bazaar @ Old Stove Gardens\n* Old Stove Brewing - Gardens 1550 Northwest 49th Street Seattle, WA, 98107 United States (map)\n* Google Calendar ICS\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens!\n\nRSVP Here\n\nJoin us f"
+        "title": "facebook.com",
+        "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the application guidelines.\n\n📆 Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n🗓️ FINAL Application Deadline: December 1st, 2026 — all applications and required forms must be submitted by this date!\n\n🔗 Apply today: tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be a graphic of text]\n\n- **Author:** [Tet in Seattle](https://www.facebook.com/TetInSeattle)\n- **Posted:** 2026-11-02T05:34:12+00:00\n- **Shared link:** <https://www.facebook.com/photo.php?fbid=1575120414642074&set=a.548402723980520&type=3>\n- **Links:** <https://www.facebook.com/photo.php?fbid=1575120414642074&set=a.548402723980520&type=3>, <http://tetinseattle.org/vendors>\n- **Reactions:** 0\n- **Comment count:** 0\n- **Shares:** 0\n- **Privacy:** Public\n"
        }
       ]
      },
      {
-      "query": "Read page: https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
+      "query": "Read page: https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
       "cached": false,
       "results": [
        {
-        "title": "thecraftmap.com",
-        "url": "https://www.thecraftmap.com/fair/bookish-bazaar-at-old-stove-gardens-seattle-wa",
-        "snippet": "# Bookish Bazaar at Old Stove Gardens\n\n📍 Old Stove Brewing Co - Gardens, 1550 Northwest 49th Street, Seattle, Washington\n\n[Claim this listing](#claim-fair)to fix details, add your application link and deadline, and hear from vendors. Free.\n\n## About\n\nCalling all readers, shoppers, and cozy-evening enthusiasts. Join us for the return of Bookish Bazaar at Old Stove Gardens!\n\n## 📞 Contact\n\n## 🗺️ Plan Your Trip\n\n📅 Event: Jan 24. Plan your travel accordingly!\n\n**💡 Pro Tip:** Book hotels early for popular events! Consider staying nearby the night before for early setup.\n\nSave this fair to your favorites and plan your season. Free account, takes a few seconds.\n\n[Create a free account](https://www.thecraftmap.com/register?callbackUrl=%2Ffair%2Fbookish-bazaar-at-old-stove-gardens-seattle-wa)\n\nSetting up a booth?\n\n### Free fast shipping on booth supplies\n\nCanopies, weights, tables and displays arrive in two days with Prime. New members can try it free.\n\n[Try Prime free →](https://www.amazon.com/amazonprime?&linkCode=ll2&tag=thecraftmap-20&linkId=f1f9d13d8049f76d0e34adb3c318dc9e&language=en_US&ref_=as_li_ss_tl)\n\nAffiliate links. TheCraftMap earns a referral fee when you sign up or buy, at no cost to you.\n\n## ⭐ Vendor Reviews\n\n[Log in to review](https://www.thecraftmap.com/login)\n\nNo reviews yet for this fair.\n\nBe the first to share your experience!\n\n## Similar Fairs You Might Like\n\n📅 Dec 11, 2026\n\n### Ballard Winter Craft & Yuletide Bazaar 2026\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### 12/11 Belltown Art Walk Feat. Olivia Cortez with Local Seattle DJ's\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### Belltown ArtWalk at the Crystal Lounge\n\n📍 Seattle, WA\n\n📅 Dec 11, 2026\n\n### Holiday Native Art Market at The Evergreen State College\n\n📍 Olympia, WA"
+        "title": "facebook.com",
+        "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+        "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐\n\nIt’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices will increase on November 1st, 2025. We will be collecting full deposit and booth payments upon application.\n\nApply today at tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be an image of text that says \"Tết In Seattle êtInSeattle2027 2027 Vendor Applications Open apply at tetinseattle.or/vendors or at the link in bio\"]\n\n[Image: May be an image of text]\n\n- **Author:** [Tet in Seattle](https://www.facebook.com/TetInSeattle)\n- **Posted:** 2026-09-21T02:07:50+00:00\n- **Links:** <http://tetinseattle.org/vendors>\n- **Reactions:** 2\n- **Comment count:** 0\n- **Shares:** 6\n- **Privacy:** Public\n"
        }
       ]
      },
      {
-      "query": "Read page: https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-      "cached": false,
-      "results": [
-       {
-        "title": "shirakipress.com",
-        "url": "https://shirakipress.com/blogs/news/bookish-bazaar-at-old-stove-gardens",
-        "snippet": "Applying to be a Vendor  \nI received an invitation on May 18th to participate from Ash at Lost the Plot Books. It was also a $0 tabling fee, which was very appreciated. Vendor EquipmentAfter the last event I purchased a 3 drawer Sterilite unit and a set of ankle weights (for the small 1 lb sandbags) to help streamline our event equipment. Both purchases were very useful this go round! Because Old Stove Gardens' event space is covered I didn't have to bring the canopy, canopy walls, or canopy weights, which made it much more feasible to load in alone. This time I took our two 5' seminar tables and all the table decor and 20 of each item that we have to sell. It was far more efficient and I don't feel like we over-prepared this time!\n\nGetting to Ballard [...] So here's the gritty details of the day:\n\nFull day 11:45 AM - 9:00 PM - event ran from 2 PM - 7 PM\n\nReused last time's equipment - $0\n\n3 wide drawer Sterilite tower - $20\n\nAnkle weights - $31\n\nTotal Booth & Equipment cost: $51 (still reusable!)\n\nWe didn't buy any new merchandise for this market and we went with what we already had in stock. Business cards, free bookmarks, paperback books, \"Bans off our Books\" bookmarks, mini totes, sharpies\n\nTotal Merchandise cost: $0 (sort of)\n\nBooth Fee - $0\n\nFood for 2 meals for 1 adult: $36\n\nI'd absolutely do this one again. It's nice to know that I can do a market alone (though it's definitely easier with help!) and I'm learning more and more about what we need to have to do this sustainably.\n\nFinal thoughts\n\nFinal thoughts [...] Final thoughts\n\nFinal thoughts\n\nBeing part of the book community here in the PNW has introduced me to so many incredible people and I really love being able to share our hopepunk stories with them. We're looking forward to lots more events to come!\n\nNext Up:  \nSaturday, June 27, 2026 10 AM - 3 PM Northwest Book Fair  \nSaturday, August 8, 2026 10 AM - 4 PM Stanwood BookFest  \nSunday, August 9, 2026 12 PM - 4 PM Puget Sound Book Festival  \nWe hope to see you there and happy reading!"
-       }
-      ]
-     },
-     {
-      "query": "Organizer posts: Lost The Plot Books Bookish Bazaar January 2027 vendors",
-      "cached": false,
-      "results": [
-       {
-        "title": "Nearly 600 People Attend Lost the Plot Book Fair in Seattle - Facebook",
-        "url": "https://www.facebook.com/losttheplotbookstore/videos/its-been-24-hours-and-were-still-not-over-the-fact-that-nearly-600-people-came-t/3604939829662169",
-        "snippet": "Save the date now for our next Bookish Bazaar happening on Sunday, January 24. ... Vendors display books and merchandise including tote bags."
-       },
-       {
-        "title": "Lost The Plot Books on Instagram: \"It's been 24 hours and we're still ...",
-        "url": "https://www.instagram.com/reel/DeIUcq9Pdlh",
-        "snippet": "Save the date now for our next Bookish Bazaar happening on Sunday, January 24. ... Book-inspired vendors & local small businesses to browse"
-       },
-       {
-        "title": "Calling all local authors, book lovers, and creative makers! We're ...",
-        "url": "https://www.instagram.com/reel/DgtV48-B2fX",
-        "snippet": "The Bookish Bazaar at The Liquid Garage Brewing Co. Sunday, January 31, 2027 | 12–4 PM 1306 Seven Springs Blvd., New Port Richey, FL We'd"
-       },
-       {
-        "title": "We're so insanely grateful for the incredible community we've ...",
-        "url": "https://www.instagram.com/p/DgNtQXYk7_i",
-        "snippet": "Photo by Lost The Plot Books on November 26, 2026. May be an image ... Save the date now for our next Bookish Bazaar happening on Sunday, January"
-       },
-       {
-        "title": "We're at it again! @oldstovegardens and @losttheplotbooks are ...",
-        "url": "https://www.instagram.com/reel/Dd1mMTONr4O",
-        "snippet": "This indoor bookish market takes place at Old Stove Gardens in Ballard and features bookstores, local authors, bookish vendors, flash tattoos, a"
-       },
-       {
-        "title": "Old Stove Gardens on Instagram: \"Welcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens #bookishbazaar #seat…\"",
-        "url": "https://www.instagram.com/reel/DeFwpdoB7_Z",
-        "snippet": "# Old Stove Gardens on Instagram: \"Welcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens #bookishbazaar #seat…\"\n\nWelcome to the Bookish Bazaar! Happening Oct 4th until 7pm at Old Stove Gardens\n\n#bookishbazaar #seattlebrewery #bookish @Lost The Plot Books\n\n[Image: Video by Old Stove Gardens on October 04, 2026. May be an image of crowd and text.]\n- Author: @oldstovegardens (Old Stove Gardens)\n- Co-author: @losttheplotbooks\n- Posted: 2026-10-04T22:58:16+00:00\n- Type: clips\n- Audio: oldstovegardens\n- Tagged: @losttheplotbooks\n- Mentions: @lost\n- Hashtags: #bookishbazaar "
-       }
-      ]
-     },
-     {
-      "query": "Lost The Plot Books Bookish Bazaar vendor application contact email",
-      "cached": false,
-      "results": [
-       {
-        "title": "Old Stove Gardens on Instagram: \"BOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN! The Bookish Bazaar returns to Old Stove Garden…\"",
-        "url": "https://www.instagram.com/p/Dcm8NVXG0mG",
-        "snippet": "# Old Stove Gardens on Instagram: \"BOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN! The Bookish Bazaar returns to Old Stove Garden…\"\n\nBOOKISH BAZAAR AUTHOR & VENDOR APPLICATIONS ARE OPEN!\n\nThe Bookish Bazaar returns to Old Stove Gardens on Sunday, October 4th from 2–7pm and this time, we’re lea"
-       },
-       {
-        "title": "Lost The Plot Books | Seattle's Adult Fiction Mobile Bookstore",
-        "url": "https://www.losttheplotbooks.com",
-        "snippet": "# Mobile Bookstore\nIn addition to selling books, we host bookish social events around the region, such as Book Swap & Sips; Books, Brews, & Tattoos; Bookish Bazaar; and so much more.\n\n## UPCOMING POP-UPS & EVENTS\n\n## Partner With Us\n\nAttract more bookish customers by hosting our mobile bookstore for"
-       },
-       {
-        "title": "Lost The Plot Books | Seattle's Adult Fiction Mobile Bookstore",
-        "url": "https://www.losttheplotbooks.com/home",
-        "snippet": "# Mobile Bookstore\nStep inside our truck to find it full of incredible stories, many of which are written by marginalized voices such as authors who are BIPOC, queer, disabled, or some intersection of these. You can find us popped up all around the Puget Sound area, ranging from Everett to Tacoma, a"
-       },
-       {
-        "title": "Bookish Bazaar @ Old Stove Gardens — Lost The Plot Books",
-        "url": "https://bagpipe-sphere-8z29.squarespace.com/mobile-schedule/bookish-bazaar-old-stove-october-2026",
-        "snippet": "# Bookish Bazaar @ Old Stove Gardens\nOur indoor event space will be filled with book-inspired vendors, local makers, and plenty of opportunities to discover something new. Browse curated reads, shop literary goods, and connect with fellow book lovers while enjoying a drink from the bar. [...] \n## Wh"
-       },
-       {
-        "title": "About Us — Lost The Plot Books",
-        "url": "https://www.losttheplotbooks.com/about",
-        "snippet": "Back\n\nAbout\n\nPop-Up Schedule\n\nBecome a Member\n\nFolder: Shop\n\nBack\n\nShop Online\n\nLibro.fm\n\nBookshop.org\n\nFolder: Contact Us\n\nBack\n\nGeneral Inquiries\n\nAuthor Interest Form\n\nPartner With Us\n\nShop Online\n\n# ABOUT US\n\n# Who Is Lost The Plot?\n\nLost The Plot is an independent bookstore that focuses on buil"
-       }
-      ]
-     },
-     {
-      "query": "Read page: https://www.instagram.com/p/DgNtQXYk7_i",
+      "query": "Read page: https://www.instagram.com/p/DdVP0NMRzuo",
       "cached": false,
       "results": [
        {
         "title": "instagram.com",
-        "url": "https://www.instagram.com/p/DgNtQXYk7_i",
-        "snippet": "[Log In](/accounts/login/?next=%2Fp%2FDgNtQXYk7_i&source=desktop_nav)\n\n[Sign Up](/accounts/emailsignup/)\n\nNever miss a post from losttheplotbooks\n\nSign up for Instagram to stay in the loop.\n\n[Sign up](/accounts/emailsignup/)\n\n[Log in](/accounts/login/?source=desktop_dynamic_landing_dialog)\n\n[losttheplotbooks](/losttheplotbooks/)\n\n•\n\nFollow\n\n[Everett, Washington](/explore/locations/105792912788161/everett-washington/)\n\n---\n\n[losttheplotbooks](/losttheplotbooks/)\n\nWe’re so insanely grateful for the incredible community we’ve cultivated over the past 1.5+ years.   \n  \nFor the people who continue to show up to our events and opt for supporting local small businesses, uplifting diverse voices, and building relationships with other book lovers.  \n  \nFrom the bottom of my heart, thank you. We wouldn’t be anywhere near this next chapter without each and every single one of you.  \n  \nAnd I don’t know about you, but I absolutely can’t wait for what’s next!  \n  \n- Ash 💕  \n  \n(PS I can’t find who sent me the first photo from the Puget Sound Book Festival, so if that’s you, please lmk so I can give you credit!)\n\n[writerbakerteachermaker](/writerbakerteachermaker/)\n\nI loved popping into your mobile bookshop last night at Wintertide. It's set up so well. I'm really looking forward to having your brick-and-mortar shop in north Everett!\n\nReply\n\n[tomincan](/tomincan/)\n\nIt's been so magical to watch your journey. You deserve all the happiness in the world. So excited to see what 2027 brings 🔥🔥🔥\n\n1 like\n\nReply\n\n[nelsonalyson](/nelsonalyson/)\n\nWhere will you be in small business Saturday???\n\nReply\n\n[lilycookesthebooks](/lilycookesthebooks/)\n\nYou're amazing! I'm so thankful one of my first events as an author was with you! You set the bar high!\n\n1 like\n\nReply\n\n1468\n\n[Log in](/accounts/login/?next=%2Fp%2FDgNtQXYk7_i&source=post_comment_input) to like or comment.\n\n---\n\nMore posts from [losttheplotbooks](/losttheplotbooks/)\n\n[See more posts](/losttheplotbooks/)\n\n---"
+        "url": "https://www.instagram.com/p/DdVP0NMRzuo",
+        "snippet": "[Log In](/accounts/login/?next=%2Fp%2FDdVP0NMRzuo&source=desktop_nav)\n\n[Sign Up](/accounts/emailsignup/)\n\nNever miss a post from tetfest\n\nSign up for Instagram to stay in the loop.\n\n[Sign up](/accounts/emailsignup/)\n\n[Log in](/accounts/login/?source=desktop_dynamic_landing_dialog)\n\n[tetfest](/tetfest/)\n\n•\n\nFollow\n\n---\n\n[tetfest](/tetfest/) Edited•\n\n🌟 Calling ALL Vendors!! 🌟  \n  \nAre you interested in joining 2027 UVSA Tet Festival as a Vendor?  \n  \nWe’re looking for food, drinks, dessert, prepackaged foods, non-handmade items, and handmade craft booths to come brighten up our 2027 Tet Festival!   \n  \nDon’t wait to apply!! Applications close on October 14, 2026. Feel free to reach out if you have any questions!   \n  \nhttps://tetfestival.org/vendors/  \n  \n\\*\\*Please note that applying does not guarantee a spot in the festival.\\*\\*  \n  \nCảm ơn 💌🐎🧧\n\n[mm07191955](/mm07191955/)\n\nHow much are tickets?\n\nReply\n\n[shailymohla](/shailymohla/)\n\nLocation\n\nReply\n\n[rodajas.llc](/rodajas.llc/)\n\n[@rodajas.llc](/rodajas.llc/)\n\nReply\n\n[biteville](/biteville/)\n\nDetails\n\nReply\n\n[mykee\\_de\\_leon](/mykee_de_leon/)\n\nCalifornia?\n\nReply\n\n[socializewithgracey](/socializewithgracey/)\n\nIs it in Huntington?\n\nReply\n\n[redchef305](/redchef305/)\n\nWhere is the event located\n\n1 like\n\nReply\n\n[conga1969](/conga1969/)\n\nHi , I would like to know where is located for this event ?\n\n1 like\n\nReply\n\n18\n\n[Log in](/accounts/login/?next=%2Fp%2FDdVP0NMRzuo&source=post_comment_input) to like or comment.\n\n---\n\nMore posts from [tetfest](/tetfest/)\n\n[See more posts](/tetfest/)\n\n---"
        }
       ]
      },
      {
-      "query": "Read page: https://www.losttheplotbooks.com",
+      "query": "tetinseattle.org vendors application booth fee deadline",
       "cached": false,
       "results": [
        {
-        "title": "losttheplotbooks.com",
-        "url": "https://www.losttheplotbooks.com",
-        "snippet": "In addition to selling books, we host bookish social events around the region, such as Book Swap & Sips; Books, Brews, & Tattoos; Bookish Bazaar; and so much more.\n\n## UPCOMING POP-UPS & EVENTS\n\n## Partner With Us\n\nAttract more bookish customers by hosting our mobile bookstore for a bookish event or pop-up!\n\nBusinesses we typically work with include:\n\n- Breweries\n- Wineries\n- Coffee shops\n- Vendor markets\n- Local retailers\n- Studios, creative spaces, & workshops\n\nWe are also open to private event inquiries, including weddings, large book clubs, and more. Reach out to inquire about our process and pricing!\n\nRequest our truck for a future pop-up or event today!\n\n### Don’t Miss Out On Book Events, Pop-Ups, New Releases, & more [...] From cozy book swap & sips at local breweries to author signings and book pop-ups, we host tons of bookish events in our Everett storefront and around the Greater Seattle area. Don’t miss out. Sign up to be among the first to know about our upcoming events.\n\nWe will never sell or give away your personal information. Privacy policy.\n\n## Join Our community\n\n“Lost the Plot is an incredibly inclusive bookstore that I want to see succeed in my community.” — Catherine C.  \n(Member since February 2026)\n\nGet exclusive merch • Early access to RSVPs • Discounts on purchases & events • Members-only Discord channels & events • Book subscriptions • Sponsor a shelf • And more!\n\nThank you to our members for helping us build a community of book lovers in the Greater Seattle area: [...] Want to contribute toward building up our physical storefront? Become a member today and unlock member-exclusive benefits once we open (plus, free shipping & pop-up discounts now)!\n\n## Mobile Bookstore\n\nOur mobile bookstore sells new fiction, prioritizing stories by and about underrepresented voices.\n\nStep inside our truck to find it full of incredible stories, many of which are written by marginalized voices such as authors who are BIPOC, queer, disabled, or some intersection of these. You can find us popped up all around the Puget Sound area, focusing primarily in the North King County & South Snohomish County areas, and as far out East as Issaquah."
+        "title": "Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/still-hoping-to-be-part-of-t%E1%BA%BFt-in-seattle-2027-were-accepting-additional-vendor/1575120424642073",
+        "snippet": "# Tet in Seattle on Facebook: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors "
+       },
+       {
+        "title": "Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"",
+        "url": "https://www.instagram.com/p/DfOkKV0x69I",
+        "snippet": "# Tết In Seattle on Instagram: \"👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for…\"\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendo"
+       },
+       {
+        "title": "Tet in Seattle",
+        "url": "https://www.facebook.com/TetInSeattle",
+        "snippet": "# Tet in Seattle\n## Posts\n### Tet in Seattle · 2026-11-10T02:53:04+00:00\n📆 Event Dates: January 30th-31st, 2027\n 📍 Location: Seattle Center\n 🗓️ Application Deadline: December 7th, 2026 at 11:59 PM PST\n\n 🔗 Apply today: tetinseattle.org/sponsor or at the link in bio!\n\n[Image: May be a graphic of text]"
+       },
+       {
+        "title": "Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"",
+        "url": "https://www.facebook.com/TetInSeattle/posts/vendor-applications-for-tet-in-seattle-2027-are-officially-open-its-that-time-of/1532692118884904",
+        "snippet": "# Tet in Seattle on Facebook: \"🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 It’s that time of year! Tet i…\"\n\n🐐🎊 Vendor applications for Tet in Seattle 2027 are officially open! 🎊🐐 [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, and "
+       },
+       {
+        "title": "2026 Vendor Application — Tết in Seattle",
+        "url": "https://www.tetinseattle.org/vendors",
+        "snippet": "0\n\nSkip to Content\n\nTết in Seattle\n\nTết in Seattle\n\n2027 Festival Page\n\nYear of the Goat 2027\n\nMC Application\n\nVendor Application\n\nSponsors\n\nSponsor Us\n\nMake a Donation\n\n2026 Sponsors\n\nVisitor Information\n\nMap, Direction & Parking\n\nFAQs\n\nFeedback\n\nAccessibility\n\nAbout\n\nMeet the Team\n\nAbout Us\n\nConta"
        }
       ]
      },
      {
-      "query": "Read page: https://www.losttheplotbooks.com/about",
+      "query": "Read page: https://www.facebook.com/TetInSeattle",
       "cached": false,
       "results": [
        {
-        "title": "losttheplotbooks.com",
-        "url": "https://www.losttheplotbooks.com/about",
-        "snippet": "Due to the number of requests we get, we unfortunately just don’t have the time to answer every single message. But, if you’d like to book some time with the owner, Ash, we charge $200 for an hour-long session to answer most\\ questions you may have based on my own experience. Send me an email at ash@losttheplotbooks.com if you’re interested in booking some time!\n\n\\For legal reasons, I am not a legal or tax professional, and cannot provide advice related to those issues. Also, I cannot talk about specific dollar amounts or financials.\n\nGet in Touch:\n\nLost The Plot LLC  \ne: hello@losttheplotbooks.com\n\nGeneral Inquiries  \nAuthor Interest Form  \nPartner With Us/Host a Pop-Up\n\nHome  \nAbout Us  \nShop For Books  \nShop For Bookish Merch  \nSpecial Order Books  \nSubscribe to Emails  \nFind a Pop-Up [...] We host quarterly author signing events around the Greater Seattle area. Check our events schedule to see when the next one is!\n\n### Author Signings\n\n### Crafting Events\n\nCome together to work on a craft while spending time with the bookish community.\n\nWe will always have our mobile bookstore set up for shopping, plus a bookish craft station so you can make something to take home!\n\nWhether it’s books & goat yoga, books & tattoos, or a smut & seduction salon at a pole studio, we’re always looking to plan fun, unique events around the Greater Seattle area.\n\nHave something you’d like to do or a business you’d like to offer as a fun unique combo? Reach out to discuss a possible collab here!\n\n### Unique Experiences\n\n## The Story Behind Lost The Plot [...] Have an upcoming event you’d like to have us at?Get in touch with Ash here!\n\n#### BREWERIES & COFFEE SHOPS\n\nWatch our schedule to find out which breweries & coffee shops we partner with and when!\n\nAre you the owner of a brewery or cafe that would like to partner with us?Get in touch with Ash here!\n\n#### SHOP ONLINE\n\nWant to support our shop before (and after) opening? Browse and buy from a large selection of books through our Bookshop.org site.\n\nClick here to shop now.\n\n## FAQs\n\n#### How do you curate your books?\n\nCurating books to sell at Lost The Plot is one of our favorite parts of the job, and one we don’t take lightly. There are a few ways I find books to bring in stock:"
+        "title": "facebook.com",
+        "url": "https://www.facebook.com/TetInSeattle",
+        "snippet": "### Tet in Seattle · 2026-11-02T05:34:12+00:00\n\n👀 Still hoping to be part of Tết in Seattle 2027? We’re accepting additional vendor applications for a limited time and invite local businesses, makers, and vendors to join us in celebrating Vietnamese culture, community, and the Lunar New Year.\n\nWhether you’re sharing delicious food, unique products, handmade creations, or something special of your own, we’d love to have you be part of the festivities!\n\nRead more about late vendor booth price details in the application guidelines.\n\n📆 Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n🗓️ FINAL Application Deadline: December 1st, 2026 — all applications and required forms must be submitted by this date!\n\n🔗 Apply today: tetinseattle.org/vendors or at the link in bio! [...] It’s that time of year! Tet in Seattle is searching for local businesses, artisans, and food vendors for our annual Lunar New Year festival! Join us in creating an unforgettable experience for our attendees and celebrating the Year of the Goat with our vibrant community! Applications close on October 31st.\n\n🗓️ Event Dates: January 30th-31st, 2027\n📍 Location: Seattle Center\n\nBooth prices will increase on November 1st, 2025. We will be collecting full deposit and booth payments upon application.\n\nApply today at tetinseattle.org/vendors or at the link in bio!\n\n[Image: May be an image of text that says \"Tết In Seattle êtInSeattle2027 2027 Vendor Applications Open apply at tetinseattle.or/vendors or at the link in bio\"]\n\n[Image: May be an image of text] [...] Sponsorship applications for Tết in Seattle are open! 📢\n\nAre you a business, brand, or organization looking for a meaningful way to connect with our community? We’d love to have you be part of Tết in Seattle 2027! 🤝\n\nJoin us for a 2-day celebration of Vietnamese culture and traditions while showcasing your business to our attendees. Your sponsorship helps bring this special celebration to life!\n\nLet’s celebrate Tết together! 🧧✨\n\n📆 Event Dates: January 30th-31st, 2027\n 📍 Location: Seattle Center\n 🗓️ Application Deadline: December 7th, 2026 at 11:59 PM PST\n\n 🔗 Apply today: tetinseattle.org/sponsor or at the link in bio!\n\n[Image: May be a graphic of text]\n\n- Author: Tet in Seattle\n- Posted: 2026-11-10T02:53:04+00:00\n- Shared link: \n- Links: , \n- Reactions: 0\n- Comment count: 0\n- Shares: 0"
        }
       ]
+     },
+     {
+      "query": "Read page: https://www.tetinseattle.org/vendors",
+      "cached": false,
+      "results": []
      }
     ],
     "usage": {
-     "input_tokens": 91003,
-     "output_tokens": 5810
+     "input_tokens": 86621,
+     "output_tokens": 5560
     },
-    "pages_read": 23
+    "pages_read": 8
    }
   }
  ],
- "_note_handmade": "/api/profile, /api/plan and /api/chat below are HAND-MADE sample data (fake businesses, example.com links), not recorded runs. For VITE_MOCK=1 only; never shown in production.",
+ "_note_handmade": "/api/profile (a made-up shop at an unregistered domain) and /api/chat below are HAND-MADE sample data, not recorded runs. For VITE_MOCK=1 only; never shown in production.",
  "competitors": [
   {
    "type": "round",
@@ -5996,18 +5805,18 @@
  "/api/profile": [
   {
    "type": "search_start",
-   "data": "Sample Bakery Ballard Seattle"
+   "data": "Reading ballardcupcake.com"
   },
   {
    "type": "search_done",
    "data": {
-    "query": "Sample Bakery Ballard Seattle",
+    "query": "ballardcupcake.com",
     "cached": false,
     "results": [
      {
-      "title": "example.com/sample-bakery",
-      "url": "https://example.com/sample-bakery",
-      "snippet": "Sample page"
+      "title": "Ballard Cupcake Co.",
+      "url": "https://ballardcupcake.com",
+      "snippet": "Gluten-free cupcakes, baked daily in Ballard."
      }
     ]
    }
@@ -6016,11 +5825,11 @@
    "type": "result",
    "data": {
     "profile": {
-     "name": "Sample Bakery",
-     "kind": "cupcake bakery",
+     "name": "Ballard Cupcake Co.",
+     "kind": "cupcake shop",
      "area": "Ballard, Seattle",
-     "summary": "Sells cupcakes at about $5 each, in a shop and at weekend markets.",
-     "website": "https://example.com/sample-bakery"
+     "summary": "Gluten-free cupcakes at $5 each, boxes of 6 for $27, and custom birthday cakes from $60.",
+     "website": "https://ballardcupcake.com"
     },
     "searches": []
    }
@@ -6028,13 +5837,23 @@
  ],
  "/api/plan": [
   {
-   "type": "note",
-   "data": ""
+   "type": "round",
+   "data": {
+    "n": 1,
+    "max": 5
+   }
+  },
+  {
+   "type": "usage",
+   "data": {
+    "input_tokens": 3812,
+    "output_tokens": 5334
+   }
   },
   {
    "type": "result",
    "data": {
-    "plan": "# Gluten-free cupcakes, Ballard\n\n## The idea\nFresh gluten-free cupcakes for Ballard, sold first at weekend markets, then from a shop if sales hold up.\n\n## Price\nNearby cupcakes cost $3.75 to $6.25 [source](https://example.com/nordic/menu). Your price: [your price per cupcake].\n\n## Startup costs\n| Item | Cost | Source |\n|---|---|---|\n| Home baking permit | $230 a year | [source](https://example.com/permits) |\n| Food handler card | $10 | [source](https://example.com/permits/card) |\n| Liability insurance | [insurance quote] | |\n\n## First 90 days\n1. Apply for the permit and the food handler card.\n2. Apply to two markets, then count sales.\n\n## Assumptions to replace with real numbers\n- [cupcakes sold per market day]: count at your first two markets.\n"
+    "plan": "# One-Page Business Plan: Gluten-Free Cupcakes, Ballard, Seattle\n\n**Status:** Feasibility verdict is \"Possible with changes.\" Start at farmers markets and test before committing to Ballard or a shop. The owner's own description was not provided, so the product details below are placeholders.\n\n## The idea\n- **What:** Gluten-free cupcakes. Whether the product is dedicated gluten-free or celiac-safe is still open: [dedicated GF or celiac-safe kitchen process].\n- **For whom:** Seattle celiac-safe eaters. One 2026 post in a celiac-safe group asks for gluten-free dessert places in Seattle ([source](https://www.facebook.com/groups/SeattleCeliacSafeEats/posts/2871790953165611)). That is one post, not market data, so demand is unproven.\n- **Why here:** Ballard already has gluten-free sellers, including Dough Joy and Sophia's Gluten Free Bakery, whose current status is unverified. Shambala sells gluten-free shortbread at Ballard Farmers Market on Sundays ([source](https://www.facebook.com/ShambalaBakery/posts/are-you-vegan-andor-gf-and-miss-soft-and-flaky-shortbread-we-got-you-please-come/1825060472958227)). The Ballard market is a real venue, but competition is significant.\n\n## Price\n- **Your price:** [your price per cupcake]. None was given.\n- **Nearby benchmarks:** Cupcake Royale sells one gluten-free cupcake for $3.65 ([source](http://places.singleplatform.com/cupcake-royale/menu)). Its gluten-free chocolate assorted dozen is $5.95 each ([source](https://cupcakeroyale.com)).\n- **Test range:** The feasibility report suggests pre-selling at about $4 to $6 per cupcake to see what buyers will pay. That range is a hypothesis, not a verified figure.\n\n## Where to sell first, then how to grow\n1. **First:** A seasonal farmers market other than Ballard. The Seattle-area market vendor guidance advises new businesses to start at a seasonal market, and Ballard Farmers Market usually does not accept brand-new businesses ([source](https://www.sfmamarkets.com/vendors)).\n2. **Test:** Run 4 to 6 market days, then decide next steps. Pre-sell to celiac-safe groups alongside this.\n3. **Grow:** Add Ballard Farmers Market or a shop only after test-day data supports it. Wildflour's Ballard gluten-free bakery closed in January 2024 ([source](https://myballard.com/2024/01/17/wildflour-gluten-free-baking-co-closes-ballard-location)), so a gluten-free-only shop needs strong proof first.\n\n## Startup costs\n\n| Item | Cost | Source |\n|---|---|---|\n| Seattle business license (2026, lowest tier; renews yearly by Dec. 31) | $73 | [seattle.gov](https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-licenses) |\n| King County bakery permit, no seating (yearly; first year prorated) | $567 | [King County fee schedule](https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf) |\n| Food worker card | $10 | [King County fee schedule](https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf) |\n| Seattle Commissary Kitchen, 1 day/week morning shift | $720 | [Seattle Commissary](https://www.seattlecommissary.com/membership) |\n| WSDA cottage food permit (third-party figure, unconfirmed; every 2 years) | $355 | [CottageFoodMap](https://cottagefoodmap.com/states/washington) |\n| King County plan review (only if you build out a space) | $756 to $1,008 base, plus hourly (unconfirmed) | [King County plan guide](https://kingcounty.gov/en/-/media/king-county/depts/dph/documents/certificates-permits-licenses/food-worker-business-permits/plan-guide-food-service-plan-review.pdf) |\n\nThese items overlap, since you need either a cottage food permit or a kitchen permit depending on how you produce. No total is shown for that reason.\n\n## First 90 days\n1. Write down your product, including whether it is dedicated gluten-free or celiac-safe, and your planned price: [your price per cupcake].\n2. Confirm your production path (home cottage license or commercial kitchen) and verify the WSDA fee and sales cap.\n3. Get the Seattle business license ($73).\n4. Ask Seattle Commissary whether a per-day rate exists before paying the $720 membership.\n5. Pre-sell to celiac-safe groups at $4 to $6 and record [pre-orders collected].\n6. Apply to a seasonal market. Ask Ballard Farmers Market directly whether it accepts new vendors and what its stall fee is: [market stall fee].\n7. Run test market days and log [cupcakes sold per market day] and [ingredient cost per cupcake].\n8. Check whether Sophia's Gluten Free Bakery is still open, and ask King County for plan review timing.\n9. Day 90: review the numbers with a mentor or lender before deciding on a shop.\n\n## Risks and how to handle each\n- **Ballard market won't take a new business:** Start at a seasonal market and reapply later with sales history.\n- **Price anchor at $3.65:** Differentiate on a dedicated gluten-free or celiac-safe process, and test whether buyers pay more for it.\n- **Existing Ballard competitors:** Focus on celiac-safe buyers who want a dedicated process, not general gluten-free shoppers.\n- **Shop failure history (Wildflour):** Do not sign a lease until market tests prove demand.\n- **Permit rules and timing:** Permits required include a Seattle business license, a WSDA cottage food permit or processor license, a food worker card, and a King County kitchen permit ([source](https://www.seattle.gov/economic-development/start-a-business/selling-at-farmers-markets-and-events)). WSDA processing takes 6 to 8 weeks, per a third-party guide with no link in the feasibility results. Start applications early.\n- **Sales cap conflict:** Seattle's cottage food cap is listed as $25,000 gross ([source](https://www.seattle.gov/economic-development/start-a-business/selling-at-farmers-markets-and-events)). Other sources cite $35,000. Confirm with WSDA before planning revenue.\n\n## Assumptions to replace with real numbers\n- **Your price per cupcake:** [your price]. Get it by asking 10 celiac-safe buyers what they would pay in a pre-sale.\n- **Cupcakes sold per market day:** [cupcakes sold per market day]. Get it from 4 to 6 test market days.\n- **Pre-sale demand:** [pre-orders collected]. Get it from a pre-sale in celiac-safe groups.\n- **Ingredient and packaging cost per cupcake:** [ingredient cost per cupcake]. Get it from your own recipe costing.\n- **Market stall fee:** [market stall fee]. Get it from the market office.\n- **Commissary per-day rate:** [commissary cost]. Get it from Seattle Commissary.\n- **Plan review cost and timing:** [plan review cost]. Get it from King County.\n- **Current status of Sophia's Gluten Free Bakery:** [open or closed]. Check directly.\n- **Monthly fixed costs and breakeven:** [monthly fixed costs]. Build from your real quotes above.\n\n## Sources\n- https://www.facebook.com/groups/SeattleCeliacSafeEats/posts/2871790953165611\n- https://www.facebook.com/ShambalaBakery/posts/are-you-vegan-andor-gf-and-miss-soft-and-flaky-shortbread-we-got-you-please-come/1825060472958227\n- http://places.singleplatform.com/cupcake-royale/menu\n- https://cupcakeroyale.com\n- https://www.sfmamarkets.com/vendors\n- https://myballard.com/2024/01/17/wildflour-gluten-free-baking-co-closes-ballard-location\n- https://www.seattle.gov/city-finance/business-taxes-and-licenses/business-licenses\n- https://cdn.kingcounty.gov/-/media/king-county/depts/dph/documents/health-safety/environmental-health/fees/food-establishment-fees-through-2026.pdf\n- https://www.seattlecommissary.com/membership\n- https://cottagefoodmap.com/states/washington\n- https://kingcounty.gov/en/-/media/king-county/depts/dph/documents/certificates-permits-licenses/food-worker-business-permits/plan-guide-food-service-plan-review.pdf\n- https://www.seattle.gov/economic-development/start-a-business/selling-at-farmers-markets-and-events"
    }
   }
  ],

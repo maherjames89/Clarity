@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>How Clarity works</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2; --ink: #1a1c1e; --muted: #5b5f66; --line: #e3e1da; --card: #ffffff;
+    --claude: #c96442; --claude-soft: #f6e3da; --tavily: #3e5add; --tavily-soft: #e3e8fb;
+    --good: #1f7a55; --good-soft: #dcefe5; --bad: #b3261e; --bad-soft: #f8dedb; --warn: #a15c00; --warn-soft: #fbecd2;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: Inter, -apple-system, system-ui, sans-serif; }
+  .head { position: absolute; left: 96px; top: 64px; }
+  .kicker { font: 600 22px Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .title { font: 700 64px/1.1 'Space Grotesk', sans-serif; margin-top: 10px; }
+  .logo { position: absolute; right: 96px; top: 72px; height: 56px; }
+
+  .node { position: absolute; top: 300px; width: 360px; border-radius: 28px; background: var(--card);
+    border: 2px solid var(--line); padding: 28px 30px; box-shadow: 0 18px 40px rgba(0,0,0,.06); }
+  .node h2 { margin: 0 0 6px; font: 700 40px 'Space Grotesk', sans-serif; display: flex; align-items: center; gap: 14px; }
+  .node p { margin: 0; color: var(--muted); font-size: 21px; line-height: 1.4; }
+  .dot { width: 22px; height: 22px; border-radius: 50%; display: inline-block; }
+  #claude { left: 96px; border-color: var(--claude); }
+  #claude .dot { background: var(--claude); }
+  #tavily { right: 96px; border-color: var(--tavily); }
+  #tavily .dot { background: var(--tavily); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .chip { padding: 8px 14px; border-radius: 999px; font: 600 19px Inter; background: #f1f0ec; color: #9a9ea6;
+    transition: all .35s ease; }
+  .chip.on { background: var(--tavily); color: #fff; transform: scale(1.06); }
+  .think { margin-top: 16px; font: 500 20px/1.4 Inter; color: var(--claude); min-height: 56px; }
+
+  #web { position: absolute; right: 96px; top: 640px; width: 360px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .site { padding: 6px 12px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font: 500 17px Inter; color: var(--muted); }
+  .weblabel { width: 100%; font: 600 16px Inter; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+
+  #lane { position: absolute; left: 500px; right: 500px; top: 280px; height: 560px; }
+  .pill { position: absolute; left: 0; padding: 12px 20px; border-radius: 14px; font: 600 21px Inter; white-space: nowrap;
+    background: var(--claude-soft); color: #7a3a22; border: 2px solid var(--claude); box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+  .pill.back { background: var(--tavily-soft); color: #23367f; border-color: var(--tavily); }
+  .pill.cache { background: #fff7d6; color: #6b5500; border-color: #d8b400; }
+  .pill small { font-weight: 500; opacity: .75; margin-left: 8px; }
+  .round { position: absolute; left: 50%; top: 216px; transform: translateX(-50%); font: 700 26px 'Space Grotesk';
+    padding: 8px 22px; border-radius: 999px; background: var(--ink); color: #fff; opacity: 0; transition: opacity .3s; }
+  .tag { position: absolute; left: 50%; top: 800px; transform: translateX(-50%); font: 600 22px Inter; color: var(--muted); opacity: 0; transition: opacity .3s; }
+
+  .panel { position: absolute; background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 26px 30px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.07); opacity: 0; transform: translateY(24px); transition: all .5s ease; }
+  .panel.show { opacity: 1; transform: none; }
+  .panel h3 { margin: 0 0 14px; font: 700 28px 'Space Grotesk'; }
+  .row { display: flex; align-items: center; gap: 14px; font-size: 22px; padding: 9px 0; border-top: 1px solid #f0efea;
+    opacity: 0; transform: translateX(-12px); transition: all .4s ease; }
+  .row.show { opacity: 1; transform: none; }
+  .row b { min-width: 170px; color: var(--muted); font-weight: 600; }
+  .src { font: 600 15px Inter; padding: 3px 9px; border-radius: 7px; background: var(--good-soft); color: var(--good); }
+  .mark { margin-left: auto; font: 700 18px Inter; padding: 4px 12px; border-radius: 8px; opacity: 0; transition: opacity .3s; }
+  .mark.ok { background: var(--good-soft); color: var(--good); }
+  .mark.no { background: var(--bad-soft); color: var(--bad); }
+  .strike { text-decoration: line-through; color: var(--bad); }
+  .bar { height: 16px; border-radius: 8px; background: #eeede8; flex: 1; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--tavily); border-radius: 8px; transition: width 1.2s ease; }
+  .badge { display: inline-block; padding: 8px 16px; border-radius: 10px; font: 700 24px 'Space Grotesk'; }
+  .verdict { background: var(--warn-soft); color: var(--warn); }
+  .bubble { position: absolute; left: 96px; top: 230px; padding: 14px 22px; border-radius: 18px 18px 18px 4px; background: var(--ink);
+    color: #fff; font: 500 23px Inter; opacity: 0; transition: all .4s ease; transform: translateY(10px); max-width: 760px; }
+  .bubble.show { opacity: 1; transform: none; }
+  .mini { display: inline-block; padding: 6px 14px; border-radius: 999px; font: 600 19px Inter; margin: 4px 6px 0 0; }
+  .must { background: var(--ink); color: #fff; }
+  .nice { background: #ecebe6; color: var(--ink); }
+  .imgs { display: flex; gap: 16px; margin-top: 6px; }
+  .img { width: 150px; height: 104px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font: 600 16px Inter; text-align: center; position: relative; border: 2px solid var(--line); }
+  .img .x { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 56px Inter;
+    color: var(--bad); background: rgba(255,255,255,.65); border-radius: 10px; opacity: 0; transition: opacity .3s; }
+  .img.keep { border-color: var(--good); box-shadow: 0 0 0 4px var(--good-soft); transition: box-shadow .3s; }
+  table { border-collapse: collapse; font-size: 21px; width: 100%; }
+  td, th { padding: 10px 12px; text-align: left; border-top: 1px solid #f0efea; }
+  th { color: var(--muted); font: 600 17px Inter; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+  .email { font: 400 22px/1.55 Inter; }
+  .email .hl { background: var(--claude-soft); border-radius: 6px; padding: 1px 4px; }
+  .email .fill { background: var(--warn-soft); color: var(--warn); border-radius: 6px; padding: 1px 4px; }
+  .tip { display: flex; gap: 12px; align-items: baseline; font-size: 20px; padding: 8px 0; opacity: 0; transition: opacity .4s; }
+  .tip.show { opacity: 1; }
+  .tip span { font: 700 15px Inter; padding: 3px 10px; border-radius: 6px; background: #ecebe6; white-space: nowrap; }
+  .tip span.stall { background: var(--good-soft); color: var(--good); }
+
+  #cap { position: absolute; left: 50%; bottom: 44px; transform: translateX(-50%); max-width: 1500px; padding: 14px 28px;
+    border-radius: 14px; background: rgba(20,22,26,.86); color: #fff; font: 500 30px/1.38 Inter; text-align: center; }
+  #cap:empty { display: none; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  .fade { opacity: 0; transition: opacity .6s ease, transform .6s ease; transform: translateY(14px); }
+  .fade.show { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="cap"></div>
+<script>
+const LOGO = 'file:///Users/mahershoby/Documents/Projects/Claude%20Build%20Event%20Dec2026/web/public/clarity-logo.png'
+const stage = document.getElementById('stage')
+const cap = document.getElementById('cap')
+const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+const $ = (sel) => stage.querySelector(sel)
+const show = (el) => el && el.classList.add('show')
+
+function base({ kicker, title, tools = [], think = '', sites = [] }) {
+  stage.innerHTML = `
+    <div class="head"><div class="kicker">${kicker}</div><div class="title">${title}</div></div>
+    <img class="logo" src="${LOGO}">
+    <div class="node" id="claude"><h2><span class="dot"></span>Claude</h2>
+      <p>Plans the searches, reads what comes back, writes the report</p><div class="think">${think}</div></div>
+    <div class="node" id="tavily"><h2><span class="dot"></span>Tavily</h2>
+      <p>Searches and reads the live web</p>
+      <div class="chips">${['Search', 'Extract', 'Map', 'Crawl', 'Research'].map((t) => `<span class="chip" data-t="${t}">${t}</span>`).join('')}</div></div>
+    <div id="web"><div class="weblabel">The live web</div>${sites.map((s) => `<span class="site">${s}</span>`).join('')}</div>
+    <div id="lane"></div><div class="round"></div><div class="tag"></div>`
+  light(tools)
+}
+function light(tools) { stage.querySelectorAll('.chip').forEach((c) => c.classList.toggle('on', tools.includes(c.dataset.t))) }
+function think(text) { const t = $('.think'); if (t) t.textContent = text }
+function round(text) { const r = $('.round'); r.textContent = text; r.style.opacity = text ? 1 : 0 }
+function tag(text) { const t = $('.tag'); t.textContent = text; t.style.opacity = text ? 1 : 0 }
+
+// A call flies from Claude to Tavily (or a result flies back).
+function fly(html, { y = 0, back = false, cls = '', ms = 1300, stop = 1 } = {}) {
+  const lane = $('#lane'); const el = document.createElement('div')
+  el.className = 'pill ' + (back ? 'back ' : '') + cls; el.innerHTML = html; el.style.top = y + 'px'
+  lane.appendChild(el)
+  const w = lane.clientWidth - el.offsetWidth
+  const from = back ? w : 0, to = back ? w * (1 - stop) : w * stop
+  el.animate([{ transform: `translateX(${from}px)`, opacity: 0 }, { opacity: 1, offset: .12 },
+              { opacity: 1, offset: .82 }, { transform: `translateX(${to}px)`, opacity: 0 }],
+             { duration: ms, easing: 'cubic-bezier(.45,.05,.35,1)', fill: 'forwards' })
+  setTimeout(() => el.remove(), ms + 50)
+  return el
+}
+async function burst(calls, { back = [], gap = 0, ms = 1300, pause = 300 } = {}) {
+  calls.forEach((c, i) => setTimeout(() => fly(c, { y: 20 + i * 74, ms }), i * gap))
+  await wait(ms + calls.length * gap + pause)
+  back.forEach((c, i) => fly(c, { y: 20 + i * 74, back: true, ms }))
+  if (back.length) await wait(ms + pause)
+}
+function panel(html, style) {
+  const p = document.createElement('div'); p.className = 'panel'; p.innerHTML = html; Object.assign(p.style, style)
+  stage.appendChild(p); requestAnimationFrame(() => requestAnimationFrame(() => show(p))); return p
+}
+async function rows(p, gap = 350) { for (const r of p.querySelectorAll('.row, .tip')) { show(r); await wait(gap) } }
+function clearLane() { const l = $('#lane'); if (l) l.innerHTML = '' }
+function hideNodes() { ['#lane', '.round', '.tag'].forEach((s) => { const e = $(s); if (e) e.style.display = 'none' }) }
+
+const scenes = {
+  // 1. Intro
+  async 1(ms) {
+    base({ kicker: 'Behind the screens', title: 'How Clarity works', sites: ['reddit.com', 'seattle.gov', 'eventbrite.com', 'yelp.com', 'instagram.com', 'menus'] })
+    stage.querySelectorAll('.node, #web').forEach((n) => { n.classList.add('fade') })
+    await wait(300); show($('#claude')); await wait(900); show($('#tavily')); await wait(700); show($('#web'))
+    await wait(500)
+    for (let i = 0; i < 3; i++) { fly('question', { y: 200, ms: 1200 }); await wait(700); fly('answer', { y: 280, back: true, ms: 1200 }); await wait(700) }
+  },
+
+  // 2. The loop
+  async 2(ms) {
+    base({ kicker: 'The loop every module shares', title: 'Plan, search at once, repeat', sites: ['markets', 'vendor calls', 'event pages', 'blogs', 'city pages'] })
+    const b = document.createElement('div'); b.className = 'bubble'; b.textContent = '"Where can my cupcake shop sell in Ballard?"'; stage.appendChild(b)
+    await wait(200); show(b); think('Reading the question…'); await wait(1200)
+    think('Picking tools: 4 searches'); round('Round 1 of 5'); light(['Search']); tag('All the calls in a round run at once')
+    await burst(['search <small>farmers markets Ballard 2027</small>', 'search <small>craft fair vendor application Seattle</small>',
+                 'search <small>holiday bazaar Ballard</small>', 'search <small>Ballard events calendar January</small>'],
+                { back: ['24 pages', '19 pages', '12 pages', '9 pages'], ms: 1150, pause: 150 })
+    think('Some fees are missing. Read those pages.'); round('Round 2 of 5'); light(['Search', 'Extract']); tag('')
+    await burst(['extract <small>vendor page: fees, deadline</small>', 'extract <small>market rules</small>', 'search <small>Lunar New Year festival vendors</small>'],
+                { back: ['fee: $80 booth', 'deadline found', '6 pages'], ms: 1050, pause: 120 })
+    round('Round 3 of 5'); think('Enough to rank them.')
+    await burst(['search <small>pop-up market Fremont</small>', 'extract <small>application form</small>'], { back: ['4 pages', 'how to apply'], ms: 950, pause: 100 })
+    round(''); think('Handing in the report'); light([])
+    const p = panel(`<h3>Structured report</h3>
+      <div class="row"><b>Event</b>Seattle Craft Market</div><div class="row"><b>Date</b>Jan 15–17, 2027 <span class="src">1</span></div>
+      <div class="row"><b>Fee</b>Not published <span class="src">1</span></div><div class="row"><b>Apply</b>Vendor form <span class="src">2</span></div>`,
+      { left: '640px', top: '330px', width: '640px' })
+    await rows(p, 300)
+  },
+
+  // 3. Checks and cache
+  async 3(ms) {
+    base({ kicker: 'Before you see it', title: 'Every link is checked', tools: [] })
+    const p = panel(`<h3>Links in the report</h3>
+      <div class="row"><b>Fee</b>vendorsmap.com/seattle <span class="mark ok">✓ Tavily returned it</span></div>
+      <div class="row"><b>Deadline</b>facebook.com/TetInSeattle <span class="mark ok">✓ Tavily returned it</span></div>
+      <div class="row"><b>Apply</b><span class="u">seattle-vendors-apply.com</span> <span class="mark no">✗ never seen: removed</span></div>
+      <div class="row"><b>Photo</b>visitballard.com/artwalk <span class="mark ok">✓ Tavily returned it</span></div>`,
+      { left: '560px', top: '300px', width: '800px' })
+    for (const r of p.querySelectorAll('.row')) { show(r); await wait(450); const m = r.querySelector('.mark'); m.style.opacity = 1
+      if (m.classList.contains('no')) r.querySelector('.u').classList.add('strike'); await wait(500) }
+    await wait(900)
+    p.style.opacity = 0
+    tag('Same search again? It comes from the cache, no new web call')
+    const c = document.createElement('div'); c.className = 'panel show'; c.innerHTML = '<h3>⚡ Cache</h3><p style="margin:0;font-size:20px;color:#5b5f66">Saved answers, kept for a day</p>'
+    Object.assign(c.style, { left: '820px', top: '520px', width: '300px', opacity: 1 }); stage.appendChild(c)
+    for (let i = 0; i < 2; i++) { fly('search <small>farmers markets Ballard</small>', { y: 40, ms: 1100, stop: .55 }); await wait(1000)
+      fly('cached result', { y: 120, back: true, cls: 'cache', ms: 900, stop: .45 }); await wait(1000) }
+  },
+
+  // 4. Feasibility
+  async 4(ms) {
+    const t0 = performance.now()
+    base({ kicker: 'Module 1', title: 'Test an idea', sites: ['reddit.com', 'nextdoor.com', 'yelp.com', 'seattle.gov', 'kingcounty.gov'] })
+    const b = document.createElement('div'); b.className = 'bubble'; b.textContent = '"Gluten-free cupcakes in Ballard. Could I start at farmers markets?"'; stage.appendChild(b)
+    await wait(200); show(b); think('Round 1: three kinds of calls together'); round('Round 1'); light(['Research', 'Search'])
+    fly('Research <small>demand, costs, permits: a cited report</small>', { y: 10, ms: 2600 })
+    await wait(250); fly('locals <small>reddit · nextdoor · yelp, since Dec 2024</small>', { y: 90, ms: 1700 })
+    await wait(250); fly('locals <small>gluten-free bakery Ballard</small>', { y: 170, ms: 1700 })
+    await wait(250); fly('official <small>seattle.gov food business permits</small>', { y: 250, ms: 1700 })
+    await wait(1700)
+    fly('what locals say', { y: 90, back: true, ms: 1200 }); fly('$73 business license', { y: 170, back: true, ms: 1200 })
+    fly('$567 county food permit', { y: 250, back: true, ms: 1200 }); await wait(900)
+    fly('cited research report', { y: 10, back: true, ms: 1300 }); await wait(1300)
+    await wait(Math.max(0, ms * 0.66 - (performance.now() - t0)))  // the voice reaches "weighs five factors" here
+    round(''); light([]); think('Weighing five factors'); $('.bubble').classList.remove('show')
+    const p = panel(`<h3>Five factors</h3>
+      ${[['Demand', 60], ['Competition', 40], ['Startup costs', 60], ['Rules and permits', 60], ['Pricing', 60]]
+        .map(([n, v]) => `<div class="row"><b>${n}</b><div class="bar"><i data-w="${v}"></i></div></div>`).join('')}
+      <div class="row" style="border:0;padding-top:16px"><span class="badge verdict">Possible with changes</span>
+        <span style="font-size:20px;color:#5b5f66">start at a seasonal market first</span></div>`,
+      { left: '560px', top: '300px', width: '800px' })
+    for (const r of p.querySelectorAll('.row')) { show(r); const i = r.querySelector('i'); if (i) setTimeout(() => i.style.width = i.dataset.w + '%', 80); await wait(450) }
+  },
+
+  // 5. Business plan
+  async 5(ms) {
+    stage.innerHTML = `<div class="head"><div class="kicker">Module 1, next step</div><div class="title">The business plan</div></div><img class="logo" src="${LOGO}">`
+    const a = panel(`<h3>Checked results</h3><div class="row show"><b>Verdict</b>Possible with changes</div>
+      <div class="row show"><b>License</b>$73 <span class="src">3</span></div><div class="row show"><b>Permit</b>$567 <span class="src">6</span></div>`,
+      { left: '180px', top: '360px', width: '560px' })
+    await wait(700)
+    const arrow = document.createElement('div'); arrow.textContent = 'Claude writes →'; Object.assign(arrow.style, { position: 'absolute', left: '790px', top: '470px', font: "700 30px 'Space Grotesk'", color: 'var(--claude)' })
+    stage.appendChild(arrow)
+    const p = panel(`<h3>One-page plan</h3>
+      <div class="row"><b>Price</b>test $4 to $6 a cupcake <span class="src">5</span></div>
+      <div class="row"><b>Sell first</b>a seasonal market <span class="src">2</span></div>
+      <div class="row"><b>Costs</b>$73 license, $567 permit <span class="src">3</span><span class="src">6</span></div>`,
+      { left: '1110px', top: '360px', width: '640px' })
+    await wait(400); await rows(p, 500)
+  },
+
+  // 6. Events
+  async 6(ms) {
+    base({ kicker: 'Module 2', title: 'Find events', sites: ['eventbrite.com', 'vendorsmap.com', 'facebook.com', 'visitballard.com', 'city calendars'] })
+    const b = document.createElement('div'); b.className = 'bubble'; b.innerHTML = '"Weekends only, under $75, ideally indoors"'; stage.appendChild(b)
+    await wait(200); show(b); await wait(900)
+    b.innerHTML = '<span class="mini must">must: weekends</span><span class="mini must">must: under $75</span><span class="mini nice">nice: indoors</span>'
+    think('Search wide, then rank'); round('Rounds 1–3'); light(['Search'])
+    await burst(['search <small>craft fair Ballard January 2027</small>', 'search <small>"call for vendors" Seattle</small>',
+                 'search <small>school holiday bazaar Ballard</small>', 'search <small>site: eventbrite.com markets</small>',
+                 'search <small>Lunar New Year festival vendors</small>'],
+                { back: ['Seattle Craft Market', 'Tet in Seattle', 'Eastside Alchemy Market', 'Handmade Market', 'Fox Island Fair'], ms: 1150, pause: 150 })
+    round(''); light(['Extract']); think('One Extract call for every event page: find a real photo'); $('.bubble').classList.remove('show')
+    const p = panel(`<h3>Photo from the event page</h3><div class="imgs">
+      <div class="img" style="background:#f3f2ee">LOGO<div class="x">✗</div></div>
+      <div class="img" style="background:#e9edfb">share card<br>(text image)<div class="x">✗</div></div>
+      <div class="img" style="background:#eef3ea">map tile<div class="x">✗</div></div>
+      <div class="img ph" style="background:linear-gradient(135deg,#f6c27a,#d86f5c 60%,#7a5cc8);color:#fff">market<br>photo</div></div>
+      <div class="row show" style="margin-top:14px"><b>Ranked</b>fit 6/10 · 5/10 · 5/10 · 4/10</div>`,
+      { left: '560px', top: '330px', width: '800px' })
+    await wait(600)
+    for (const x of p.querySelectorAll('.x')) { x.style.opacity = 1; await wait(500) }
+    p.querySelector('.ph').classList.add('keep')
+  },
+
+  // 7. Competitors
+  async 7(ms) {
+    base({ kicker: 'Module 3', title: 'Size up competitors', sites: ['cupcakeroyale.com', 'eatspiltmilk.com', 'findmeglutenfree.com', 'yelp.com', 'myballard.com'] })
+    think('Who is nearby?'); round('Round 1'); light(['Search'])
+    await burst(['search <small>best cupcakes Ballard</small>', 'search <small>gluten-free bakery Ballard reviews</small>'],
+                { back: ['Cupcake Royale, Spilt Milk', 'Cafe Razzi\'s, Dough Joy'], ms: 1100, pause: 120 })
+    think('Read each menu for prices'); round('Round 2'); light(['Extract', 'Map', 'Crawl'])
+    await burst(['extract <small>cupcakeroyale.com/menu</small>', 'map <small>eatspiltmilk.com: find the menu page</small>', 'crawl <small>a whole site, several pages</small>'],
+                { back: ['$5.95 a cupcake', '/menu found', 'prices: not published'], ms: 1100, pause: 120 })
+    round(''); light([]); think('Match prices item by item')
+    const p = panel(`<h3>Your items vs. theirs</h3><table>
+      <tr><th>Item</th><th>You</th><th>Cupcake Royale</th><th>Spilt Milk</th></tr>
+      <tr class="row"><td>Vanilla cupcake</td><td>$5</td><td>$5.95 <span class="src">closest</span></td><td style="color:#5b5f66">not published</td></tr>
+      <tr class="row"><td>Box of 6</td><td>$27</td><td>$71.40 / 12 <span class="src">closest</span></td><td style="color:#5b5f66">not published</td></tr></table>
+      <div class="row" style="margin-top:10px"><b>Price watch</b>Cupcake Royale: price changed since the last run <span class="mark no" style="opacity:1">changed</span></div>`,
+      { left: '540px', top: '330px', width: '840px' })
+    await wait(300); await rows(p, 900)
+  },
+
+  // 8. Outreach
+  async 8(ms) {
+    base({ kicker: 'Module 4', title: 'Outreach', sites: ['tetinseattle.org', 'facebook.com/TetInSeattle', 'instagram.com'] })
+    think('Find where to apply, and a hook'); round('Round 1'); light(['Search', 'Extract'])
+    await burst(['search <small>Tet in Seattle vendor application</small>', 'posts <small>organization\'s own, last 90 days</small>', 'extract <small>tetinseattle.org/vendors</small>'],
+                { back: ['apply at tetinseattle.org', '"looking for food vendors"', 'deadline: Dec 1'], ms: 1100, pause: 120 })
+    round(''); light([]); think('Writing one short email')
+    const p = panel(`<div class="email">Hi Tết in Seattle team,<br><br>
+      <span class="hl">Your September post said you're looking for food vendors</span> for January 30 and 31 at Seattle Center.
+      Ballard Cupcake Co. bakes gluten-free cupcakes… <span class="fill">[what makes you different]</span><br>
+      Is there a spot for a dessert vendor this season?</div>
+      <div style="margin-top:14px"><div class="tip"><span>Check</span>Two posts give different deadlines. Ask which holds.</div>
+      <div class="tip"><span>Check</span>Booth fees weren't readable. Confirm before paying.</div></div>`,
+      { left: '540px', top: '300px', width: '840px' })
+    await wait(1200); await rows(p, 900)
+  },
+
+  // 9. Close
+  async 9(ms) {
+    stage.innerHTML = `<div class="center">
+      <img src="${LOGO}" style="height:130px" class="fade">
+      <div class="fade" style="display:flex;gap:28px;font:600 34px 'Space Grotesk'">
+        <span style="color:var(--claude)">Claude: judgment</span><span style="color:#9a9ea6">·</span>
+        <span style="color:var(--tavily)">Tavily: the live web</span></div>
+      <div class="fade" style="font:500 28px Inter;color:#5b5f66">A source for every fact</div></div>`
+    for (const f of stage.querySelectorAll('.fade')) { await wait(500); show(f) }
+  },
+}
+
+// Captions follow the voice one sentence at a time, timed by length.
+async function captions(line, ms, lead) {
+  const parts = line.split(/(?<=[.?!;])\s+/).filter(Boolean)
+  const total = parts.reduce((n, p) => n + p.length, 0)
+  await wait(lead)
+  for (const p of parts) { cap.textContent = (p[0].toUpperCase() + p.slice(1)).replace(/;$/, '.'); await wait(ms * p.length / total) }
+}
+window.play = (k, ms, line, lead = 400) => { cap.textContent = ''; captions(line || '', ms, lead); scenes[k](ms) }
+window.clearCap = () => { cap.textContent = '' }
+</script>
+</body>
+</html>

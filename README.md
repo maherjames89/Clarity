@@ -22,21 +22,11 @@ Small business owners work 18-hour days with nobody doing sales or marketing. Th
 - React, TypeScript and Vite for the web app
 
 ## Demo
-[Watch the 90-second demo](docs/demo/Clarity_demo.mp4): checking an idea, finding events, sizing up competitors and drafting outreach. It was recorded on the first app, built at the event; the web app has since replaced it.
-
-
-https://github.com/user-attachments/assets/c579467f-6663-4c85-b1a7-7c028cc1e25c
-
-
+[Watch the 80-second demo](docs/demo/clarity-web-demo.mp4), with voice-over: setting up a shop from its link, finding events, drafting the organizer email, sizing up competitors, testing a new idea and turning it into a business plan. Captions: [clarity-web-demo.srt](docs/demo/clarity-web-demo.srt).
 
 ## How the backend works
-- **One-minute video:** [docs/explainers/video/clarity-in-one-minute.mp4](docs/explainers/video/clarity-in-one-minute.mp4) walks through all four tools.
-
-
-https://github.com/user-attachments/assets/a418a912-cf06-4a8a-84ae-3d3a16571ca7
-
-
-- **Step-by-step animations:** open these in a browser: [Feasibility](docs/explainers/feasibility.html), [Events](docs/explainers/events.html), [Competitors](docs/explainers/competitors.html), [Outreach](docs/explainers/outreach.html).
+- **Two-minute explainer:** [how-clarity-works.mp4](docs/explainers/video/how-clarity-works.mp4), with voice-over and [captions](docs/explainers/video/how-clarity-works.srt), shows how Claude and Tavily work together: the shared tool loop, the link checks, and what each job searches and reads. The animation it was rendered from is [how-clarity-works-scenes.html](docs/explainers/video/how-clarity-works-scenes.html).
+- **Step-by-step animations from the event day:** open these in a browser: [Feasibility](docs/explainers/feasibility.html), [Events](docs/explainers/events.html), [Competitors](docs/explainers/competitors.html), [Outreach](docs/explainers/outreach.html). They show the first version, built on December 12.
 
 ## Run it
     git clone https://github.com/maherjames89/Claude-Build-Event-Dec-2026

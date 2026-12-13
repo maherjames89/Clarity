@@ -1,0 +1,35 @@
+1
+00:00:00,400 --> 00:00:07,226
+How does Clarity work? Claude does the thinking. Tavily reads the live web. Every module runs on the same loop.
+
+2
+00:00:08,527 --> 00:00:23,295
+Claude reads the question and picks its tools. All the calls in a round run at once. Tavily searches and reads pages, the results come back, and Claude decides what to look for next, for up to five rounds. Then it hands in a structured report.
+
+3
+00:00:24,597 --> 00:00:35,046
+Before you see anything, every link is checked against the pages Tavily really returned. A link Claude never saw is removed. And repeat searches come straight from a cache.
+
+4
+00:00:36,349 --> 00:00:54,553
+Test an idea. In the first round, Claude sends three kinds of calls together: Tavily Research for a deep, cited report; searches of Reddit, Nextdoor and Yelp for what locals said in the last two years; and the official permit pages. Claude weighs five factors and gives a verdict, with real fees.
+
+5
+00:00:55,855 --> 00:01:00,592
+The business plan builds on those checked results, so every number in it keeps its source.
+
+6
+00:01:01,894 --> 00:01:17,777
+Find events. Claude turns the owner's words into must-haves, then searches wide: fairs, markets, vendor calls and organizer sites. It ranks what fits, and Tavily Extract pulls a real photo from each event page, skipping logos and share cards.
+
+7
+00:01:19,079 --> 00:01:35,797
+Size up competitors. Searches find who is nearby, and Tavily Extract reads each competitor's own menu for prices. Map and Crawl can explore a whole site. Prices are matched item by item, and a price watch flags what changed since last time.
+
+8
+00:01:37,100 --> 00:01:47,874
+Outreach. Claude finds the organizer's application page, reads the organization's recent public posts for a hook, and drafts one short email, plus what to check before you pay.
+
+9
+00:01:49,176 --> 00:01:54,424
+Claude for judgment. Tavily for the live web. And a source for every fact.

@@ -1,6 +1,6 @@
 // Dev-only stand-in for the API, on when VITE_MOCK=1 (npm run dev:mock). It replays recorded runs from
 // mock-data.json with short delays, so screens can be built without API keys or credits.
-// Only the events and outreach jobs are recorded; add more by saving a real stream (see web/README.md).
+// The four jobs and the plan are recorded runs; profile and chat are hand-made (see the notes in mock-data.json).
 import type { StreamOptions } from './client'
 import type { StreamLine } from './types'
 

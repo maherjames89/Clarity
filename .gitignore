@@ -1,13 +1,8 @@
 .env
 .venv/
 __pycache__/
-tavily_cache.json
-tavily_cache_market.json
-market_watch.json
-trash/
-*.tmp
-evals/results/
-tavily_cache_market.json
-market_watch.json
 .cache/
+market_watch.json
+evals/results/
+*.tmp
 .DS_Store
