@@ -53,4 +53,4 @@ Test cases are in evals/cases.jsonl, with at least one per feature. They check t
 - Connect the shop's sales system for follow-ups and coupons to past customers
 
 ## Team
-Seattle Build Day, Main Street track: Maher James (lead), Ruthika (events), Joe (market), Satish ChamyVelumani (demo and quality).
+Seattle Build Day, Main Street track: Maher James (lead), Ruthika (events), Joe (market), Satish ChamyVelumani (demo and quality), Erika (outreach).
