@@ -37,8 +37,8 @@ https://github.com/user-attachments/assets/85fe48a3-e93d-4eca-b8d2-4b2deefe9782
 
 
 ## Run it
-    git clone https://github.com/maherjames89/Claude-Build-Event-Dec-2026
-    cd Claude-Build-Event-Dec-2026
+    git clone https://github.com/maherjames89/Clarity
+    cd Clarity
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # tested on Python 3.12
     cp .env.example .env   # add TAVILY_API_KEY and ANTHROPIC_API_KEY
     .venv/bin/uvicorn clarity.api:app --port 8000   # the API
