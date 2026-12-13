@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarity: idea test result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B4F}a:hover{color:#174F3B}
+input,textarea,button{font:inherit}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;background:#E3F0EA;color:#1F6B4F;font-size:11px;font-weight:600;text-decoration:none;vertical-align:1px;margin-left:4px}
+.src:hover{background:#1F6B4F;color:#fff}
+.fill{background:#FBF0E1;color:#8A4B08;border-radius:4px;padding:0 3px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#3A3E42;text-decoration:none;font-size:14px;font-weight:500;min-height:44px;box-sizing:border-box}
+.nav a:hover{background:#EFEDE7}
+.card{transition:border-color .15s}.card:hover{border-color:#1A1C1E}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E3E1DA;border-radius:16px;background:#fff}
+.t th,.t td{border-bottom:1px solid #EFEDE7;padding:14px 16px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+.pc{display:flex;flex-direction:column;gap:2px}.pc .tag{font-size:12px;color:#5C6066}
+.m-same,.m-close{font-weight:600;font-variant-numeric:tabular-nums}.m-close{color:#2F3A94}
+.m-same::before,.m-close::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-sizing:border-box;background:#1F6B4F}
+.m-close::before{background:#fff;border:2px solid #3B47A8}
+.m-none,.m-np{color:#5C6066;border-bottom:1px dashed #8A8D91}
+.ch-up{font-size:12px;font-weight:600;color:#8A4B08;background:#FBF0E1;padding:3px 8px;border-radius:999px}.ch-none{color:#5C6066}
+.tip{align-self:flex-start;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}.tip-conflict{color:#8A4B08;background:#FBF0E1}.tip-missing{color:#5C6066;border:1px dashed #8A8D91;padding:1px 6px}.tip-stall{color:#1F6B4F;background:#E3F0EA}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #F7F6F2; color: #1A1C1E; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1A1C1E"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#F7F6F2" stroke-width="2.2"></circle><circle cx="14" cy="14" r="1.8" fill="#7FD1AE"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Clarity</span>
+    </div>
+    <a href="MainIdea.dc.html" style="padding: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; color: #1A1C1E; text-decoration: none">
+      <span style="font-size: 14px; font-weight: 600">Your idea</span>
+      <span style="font-size: 12px; color: #5C6066">Cupcake business · Ballard, Seattle</span>
+    </a>
+    <nav class="nav" aria-label="Jobs" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="HomeIdea.dc.html">Home</a>
+      <a href="IdeaResult.dc.html" aria-current="page" style="background: #1A1C1E; color: #FFFFFF">Test my idea</a>
+      <a href="Competitors.dc.html">Size up competitors</a>
+      <a href="Events.dc.html">Find events</a>
+      <a href="#">Saved results</a>
+    </nav>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 56px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em">A cupcake business in Ballard</h1>
+          <p style="margin: 0; font-size: 15px; color: #5C6066">Idea test · 31 pages read · today, Dec 13</p>
+        </div>
+        <button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D6D3CA; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Change the idea</button>
+      </header>
+
+      <section style="background: #EEF0FB; border-radius: 22px; padding: 26px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; color: #1E2350">
+        <div style="flex: 1 1 460px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #3B47A8">Clarity's verdict</span>
+          <p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; line-height: 1.15">Promising. Test it at markets before you commit to a shop.</p>
+          <p style="margin: 0; font-size: 15px; line-height: 1.5">Locals ask for gluten-free cupcakes and nobody nearby sells them. A shop lease is the big unknown, and markets let you prove demand for under $1,000.</p>
+        </div>
+        <div style="flex: 0 1 280px; display: flex; flex-direction: column; gap: 10px">
+          <a href="Plan.dc.html" style="height: 52px; border-radius: 14px; background: #1A1C1E; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; text-decoration: none">Turn this into a business plan</a>
+          <a href="Events.dc.html" style="height: 48px; box-sizing: border-box; border-radius: 14px; border: 1.5px solid #1A1C1E; color: #1A1C1E; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; text-decoration: none">Find a market to test it</a>
+        </div>
+      </section>
+
+      <section style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline; justify-content: space-between">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Five factors</h2>
+          <span style="font-size: 13px; color: #5C6066">Ratings are Clarity's judgement; the reasons link to sources</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">Demand</span>
+            <span aria-label="4 out of 5" style="display: flex; gap: 4px"><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #3A3E42"><b>4 of 5.</b> Repeated Nextdoor and Reddit asks for gluten-free treats<a href="#" class="src">1</a><a href="#" class="src">2</a></span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">Competition</span>
+            <span aria-label="3 out of 5" style="display: flex; gap: 4px"><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #3A3E42"><b>3 of 5.</b> 5 bakeries within 2 miles, none gluten-free<a href="#" class="src">3</a></span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">Startup costs</span>
+            <span aria-label="3 out of 5" style="display: flex; gap: 4px"><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #3A3E42"><b>3 of 5.</b> Low to start at markets; a shop lease wasn't found</span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">Rules and permits</span>
+            <span aria-label="4 out of 5" style="display: flex; gap: 4px"><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #3B47A8"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #DCDFF2"></span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #3A3E42"><b>4 of 5.</b> Clear official steps for selling baked goods<a href="#" class="src">4</a></span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px dashed #8A8D91; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-weight: 600; font-size: 15px">Pricing</span>
+            <span aria-label="3 out of 5, thin evidence" style="display: flex; gap: 4px"><span style="width: 18px; height: 8px; border-radius: 4px; background: #8A8D91"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #8A8D91"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #8A8D91"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #E3E1DA"></span><span style="width: 18px; height: 8px; border-radius: 4px; background: #E3E1DA"></span></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #3A3E42"><b>3 of 5, thin evidence.</b> No local gluten-free prices to compare with</span>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section style="flex: 3 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Startup costs found</h2>
+          <div style="overflow-x: auto">
+            <table class="t" style="width: 100%; min-width: 420px; font-size: 14px; line-height: 1.45">
+              <thead>
+                <tr style="background: #FAF9F6; font-size: 12px; color: #5C6066">
+                  <th scope="col" style="width: 55%; font-weight: 600">Item</th>
+                  <th scope="col" style="width: 25%; font-weight: 600; text-align: right">Cost</th>
+                  <th scope="col" style="width: 20%; font-weight: 600">How often</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" style="font-weight: 500">Home baking permit (state)</th><td style="text-align: right; font-variant-numeric: tabular-nums">$230<a href="#" class="src">4</a></td><td style="color: #5C6066">Yearly</td></tr>
+                <tr><th scope="row" style="font-weight: 500">Food handler card</th><td style="text-align: right; font-variant-numeric: tabular-nums">$10<a href="#" class="src">5</a></td><td style="color: #5C6066">Every 2 years</td></tr>
+                <tr><th scope="row" style="font-weight: 500">Shared kitchen rental</th><td style="text-align: right; font-variant-numeric: tabular-nums">$25 / hour<a href="#" class="src">6</a></td><td style="color: #5C6066">As used</td></tr>
+                <tr><th scope="row" style="font-weight: 500">Market table</th><td style="text-align: right; font-variant-numeric: tabular-nums">$45–$150<a href="#" class="src">7</a></td><td style="color: #5C6066">Per market</td></tr>
+                <tr><th scope="row" style="font-weight: 500">Liability insurance</th><td style="text-align: right"><span style="color: #5C6066; border-bottom: 1px dashed #8A8D91">Not found</span></td><td style="color: #5C6066">Get a quote</td></tr>
+                <tr><th scope="row" style="font-weight: 500">Shop lease in Ballard</th><td style="text-align: right"><span style="color: #5C6066; border-bottom: 1px dashed #8A8D91">Not published</span></td><td style="color: #5C6066">Ask a broker</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Nearby prices · 1 cupcake</h2>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600">$3.75 – $6.25<a href="#" class="src">3</a></span>
+            <span style="font-size: 13px; line-height: 1.5; color: #5C6066">From 5 bakeries within 2 miles. <a href="Competitors.dc.html">See who they are</a></span>
+          </div>
+          <div style="background: #FFFFFF; border: 1px dashed #8A8D91; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.5">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Still unknown</h2>
+            <span>How many cupcakes sell on a market day</span>
+            <span>Shop rents on Ballard Ave and Market St</span>
+            <span>Your ingredient cost per gluten-free cupcake</span>
+          </div>
+        </aside>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">Risks</h2>
+          <span>Gluten-free baking needs a separate prep area, which some shared kitchens don't offer<a href="#" class="src">6</a>.</span>
+          <span>Winter markets are fewer and busier to get into<a href="#" class="src">7</a>.</span>
+        </section>
+        <section style="background: #EEF0FB; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; line-height: 1.5; color: #1E2350">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">Cheap ways to test it <span style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #3B47A8">· Clarity suggests</span></h2>
+          <span><b>Two market days.</b> Count what sells and at what price.</span>
+          <span><b>Pre-orders for 20 people.</b> Post on Nextdoor and see who pays ahead.</span>
+          <span><b>One café wholesale order.</b> Ask a coffee shop to stock a dozen for a week.</span>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

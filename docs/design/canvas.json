@@ -1,0 +1,140 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-13T12:00:00Z"
+ },
+ "title": "Clarity redesign",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 1260,
+   "title": "1 · Welcome",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Home.dc.html": {
+   "x": 1360,
+   "y": 0,
+   "w": 1280,
+   "h": 800,
+   "title": "2 · Home",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Running.dc.html": {
+   "x": 2720,
+   "y": 0,
+   "w": 1280,
+   "h": 700,
+   "title": "3 · Live run",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Events.dc.html": {
+   "x": 4080,
+   "y": 0,
+   "w": 1280,
+   "h": 960,
+   "title": "4 · Events result",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Competitors.dc.html": {
+   "x": 6800,
+   "y": 0,
+   "w": 1280,
+   "h": 1600,
+   "title": "5 · Competitors",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "EventsEmail.dc.html": {
+   "x": 5440,
+   "y": 0,
+   "w": 1280,
+   "h": 960,
+   "title": "4b · Events: email popup",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "MainIdea.dc.html": {
+   "x": 0,
+   "y": 2020,
+   "w": 1280,
+   "h": 1260,
+   "title": "1 · Welcome: new idea",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HomeIdea.dc.html": {
+   "x": 1360,
+   "y": 2020,
+   "w": 1280,
+   "h": 800,
+   "title": "2 · Home: new idea",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IdeaResult.dc.html": {
+   "x": 2720,
+   "y": 2020,
+   "w": 1280,
+   "h": 1240,
+   "title": "3 · Idea test result",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Plan.dc.html": {
+   "x": 4080,
+   "y": 2020,
+   "w": 1280,
+   "h": 1300,
+   "title": "4 · One-page business plan",
+   "expand": "fill",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Home.dc.html",
+  "Running.dc.html",
+  "Events.dc.html",
+  "EventsEmail.dc.html",
+  "Competitors.dc.html",
+  "MainIdea.dc.html",
+  "HomeIdea.dc.html",
+  "IdeaResult.dc.html",
+  "Plan.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Path 1: running a business",
+   "kind": "title1",
+   "maxW": 8080
+  },
+  "legend": {
+   "x": 8240,
+   "y": 0,
+   "w": 340,
+   "fill": "teal",
+   "text": "Design language\n\nFACT (ink + green source chip): what a page states. Tap the chip to see the source.\n\nSUGGESTION (indigo panel, labelled \"Clarity suggests\"): fit scores, pros/cons, pitches, next steps.\n\nNOT FOUND (grey dashed): never guessed.\n\nAll names, prices and dates here are sample content, not research results."
+  },
+  "t2": {
+   "x": 0,
+   "y": 1720,
+   "text": "Path 2: starting from an idea",
+   "kind": "title1",
+   "maxW": 5360
+  }
+ },
+ "designSystems": []
+}

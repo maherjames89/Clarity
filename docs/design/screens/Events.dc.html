@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarity: events result</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B4F}a:hover{color:#174F3B}
+input,textarea,button{font:inherit}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;background:#E3F0EA;color:#1F6B4F;font-size:11px;font-weight:600;text-decoration:none;vertical-align:1px;margin-left:4px}
+.src:hover{background:#1F6B4F;color:#fff}
+.fill{background:#FBF0E1;color:#8A4B08;border-radius:4px;padding:0 3px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#3A3E42;text-decoration:none;font-size:14px;font-weight:500;min-height:44px;box-sizing:border-box}
+.nav a:hover{background:#EFEDE7}
+.card{transition:border-color .15s}.card:hover{border-color:#1A1C1E}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E3E1DA;border-radius:16px;background:#fff}
+.t th,.t td{border-bottom:1px solid #EFEDE7;padding:14px 16px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+.pc{display:flex;flex-direction:column;gap:2px}.pc .tag{font-size:12px;color:#5C6066}
+.m-same,.m-close{font-weight:600;font-variant-numeric:tabular-nums}.m-close{color:#2F3A94}
+.m-same::before,.m-close::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-sizing:border-box;background:#1F6B4F}
+.m-close::before{background:#fff;border:2px solid #3B47A8}
+.m-none,.m-np{color:#5C6066;border-bottom:1px dashed #8A8D91}
+.ch-up{font-size:12px;font-weight:600;color:#8A4B08;background:#FBF0E1;padding:3px 8px;border-radius:999px}.ch-none{color:#5C6066}
+.tip{align-self:flex-start;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}.tip-conflict{color:#8A4B08;background:#FBF0E1}.tip-missing{color:#5C6066;border:1px dashed #8A8D91;padding:1px 6px}.tip-stall{color:#1F6B4F;background:#E3F0EA}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #F7F6F2; color: #1A1C1E; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1A1C1E"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#F7F6F2" stroke-width="2.2"></circle><circle cx="14" cy="14" r="1.8" fill="#7FD1AE"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Clarity</span>
+    </div>
+    <a href="Main.dc.html" style="padding: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; color: #1A1C1E; text-decoration: none">
+      <span style="font-size: 14px; font-weight: 600">Ballard Cupcake Co.</span>
+      <span style="font-size: 12px; color: #5C6066">Cupcake shop · Ballard, Seattle</span>
+    </a>
+    <nav class="nav" aria-label="Jobs" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="Home.dc.html">Home</a>
+      <a href="Events.dc.html" aria-current="page" style="background: #1A1C1E; color: #FFFFFF">Find events</a>
+      <a href="Competitors.dc.html">Size up competitors</a>
+      <a href="#">Test an idea</a>
+      <a href="#">Saved results</a>
+    </nav>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 56px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em">6 events in the next 90 days</h1>
+          <p style="margin: 0; font-size: 15px; color: #5C6066">Weekends · indoor · 3+ weeks to prepare · <a href="#">change what matters</a></p>
+        </div>
+        <div style="display: flex; gap: 16px; align-items: center; font-size: 12px; color: #5C6066; flex-wrap: wrap">
+          <span style="display: flex; align-items: center; gap: 6px"><span class="src" style="margin: 0">1</span>Fact, click for source</span>
+          <span style="display: flex; align-items: center; gap: 6px"><span style="width: 14px; height: 14px; border-radius: 4px; background: #E6E9FA; border: 1px solid #3B47A8; box-sizing: border-box"></span>Clarity's suggestion</span>
+        </div>
+      </header>
+
+      <div role="group" aria-label="Filter results" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 500; align-items: center">
+        <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: none; background: #1A1C1E; color: #FFFFFF; font-weight: 600">All 6</button>
+        <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #1A1C1E">Open to apply</button>
+        <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #1A1C1E">Under $75</button>
+        <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #1A1C1E">Within 3 miles</button>
+        <button style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; color: #1A1C1E">Markets only</button>
+        <span style="margin-left: auto; font-size: 12px; color: #5C6066">Filters don't search again</span>
+      </div>
+
+      <article style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 22px; overflow: hidden; display: flex; flex-wrap: wrap">
+        <div style="flex: 1 1 260px; min-height: 240px; position: relative; background: #23324A; display: flex; align-items: flex-end">
+          <svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%" role="img" aria-label="Illustration: a market hall under string lights">
+            <path d="M0 50 Q 75 95 150 50 T 300 50" fill="none" stroke="#5C6E8C" stroke-width="1.5"></path>
+            <g fill="#F6C66B"><circle cx="25" cy="60" r="4"></circle><circle cx="60" cy="74" r="4"></circle><circle cx="100" cy="74" r="4"></circle><circle cx="135" cy="58" r="4"></circle><circle cx="170" cy="58" r="4"></circle><circle cx="205" cy="74" r="4"></circle><circle cx="245" cy="74" r="4"></circle><circle cx="280" cy="60" r="4"></circle></g>
+            <g fill="#344867"><rect x="15" y="190" width="70" height="70"></rect><rect x="95" y="175" width="110" height="85"></rect><rect x="215" y="190" width="70" height="70"></rect></g>
+            <g fill="#E8795A"><path d="M15 190 L50 172 L85 190z"></path><path d="M215 190 L250 172 L285 190z"></path></g>
+            <path d="M95 175 L150 150 L205 175z" fill="#7FD1AE"></path>
+          </svg>
+          <span style="position: absolute; left: 16px; top: 16px; background: #E6E9FA; color: #2F3A94; font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px">Top pick · fit 9/10</span>
+          <span style="position: relative; margin: 14px 16px; font-size: 11px; color: #C9D2E0">Illustration · no photo on the event page</span>
+        </div>
+
+        <div style="flex: 2 1 340px; padding: 24px; display: flex; flex-direction: column; gap: 16px; box-sizing: border-box">
+          <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Ballard Winter Night Market</h2>
+          <dl style="margin: 0; display: grid; grid-template-columns: 76px minmax(0, 1fr); row-gap: 8px; column-gap: 10px; font-size: 14px; line-height: 1.35">
+            <dt style="color: #5C6066">Date</dt><dd style="margin: 0">Sat, Jan 24 · 4–9 pm<a href="#" class="src" aria-label="Source 1">1</a></dd>
+            <dt style="color: #5C6066">Place</dt><dd style="margin: 0">Ballard Commons Hall<a href="#" class="src" aria-label="Source 1">1</a></dd>
+            <dt style="color: #5C6066">Fee</dt><dd style="margin: 0">$45 per table<a href="#" class="src" aria-label="Source 1">1</a></dd>
+            <dt style="color: #5C6066">Apply by</dt><dd style="margin: 0; font-weight: 600">Jan 5, online form<a href="#" class="src" aria-label="Source 2">2</a></dd>
+            <dt style="color: #5C6066">Status</dt><dd style="margin: 0"><span style="color: #1F6B4F; font-weight: 600">Applications open</span><a href="#" class="src" aria-label="Source 2">2</a></dd>
+          </dl>
+          <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 500">
+            <span style="padding: 5px 9px; border-radius: 8px; background: #E3F0EA; color: #174F3B">✓ Weekend</span>
+            <span style="padding: 5px 9px; border-radius: 8px; background: #E3F0EA; color: #174F3B">✓ Indoor</span>
+            <span style="padding: 5px 9px; border-radius: 8px; background: #E3F0EA; color: #174F3B">✓ 6 weeks to prep</span>
+            <span style="padding: 5px 9px; border-radius: 8px; border: 1px dashed #8A8D91; color: #5C6066">? Tables: not confirmed</span>
+          </div>
+          <div style="font-size: 12px; color: #5C6066; line-height: 1.5">Sources: <a href="#">1 ballardnightmarket.org/winter</a> · <a href="#">2 ballardnightmarket.org/vendors</a></div>
+        </div>
+
+        <div style="flex: 2 1 300px; padding: 24px; background: #EEF0FB; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45; color: #1E2350; box-sizing: border-box">
+          <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #3B47A8">Clarity suggests</span>
+          <p style="margin: 0">Close to your shop, indoor and on a Saturday evening, when dessert sells well. The fee is low for a first try.</p>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 13px">
+            <div><b>Pros</b><br>Walkable for regulars<br>Low fee</div>
+            <div><b>Cons</b><br>Tables unconfirmed<br>Evening only</div>
+          </div>
+          <p style="margin: 0"><b>Ask the organizer:</b> are tables provided, and is there a dessert vendor already?</p>
+          <p style="margin: 0"><b>Next step:</b> email by Dec 20 to hear back before Jan 5.</p>
+          <button onClick="{{ draft0 }}" style="margin-top: auto; height: 48px; border-radius: 12px; border: none; background: #1A1C1E; color: #FFFFFF; font-weight: 600; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Draft an email to the organizer</button>
+        </div>
+      </article>
+
+      <section style="display: flex; flex-direction: column; gap: 12px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Also worth a look</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+          <div class="card" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; color: #1A1C1E; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 15px">Fremont Makers Hall</span><span style="font-size: 12px; font-weight: 600; color: #2F3A94; background: #E6E9FA; padding: 4px 8px; border-radius: 999px">8/10</span></span>
+            <span style="font-size: 13px; color: #5C6066">Sat, Feb 7 · $60 · apply by Jan 16</span>
+            <span style="font-size: 12px; color: #174F3B; font-weight: 500">Open · all must-haves confirmed</span>
+            <button onClick="{{ draft1 }}" style="align-self: flex-start; margin-top: 2px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1A1C1E; background: #FFFFFF; color: #1A1C1E; font-size: 13px; font-weight: 600; cursor: pointer">Draft email</button>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; color: #1A1C1E; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 15px">Phinney Indoor Craft Fair</span><span style="font-size: 12px; font-weight: 600; color: #2F3A94; background: #E6E9FA; padding: 4px 8px; border-radius: 999px">7/10</span></span>
+            <span style="font-size: 13px; color: #5C6066">Sun, Feb 22 · <span style="border-bottom: 1px dashed #8A8D91">fee not published</span> · rolling</span>
+            <span style="font-size: 12px; color: #8A4B08; font-weight: 500">Indoor not confirmed</span>
+            <button onClick="{{ draft2 }}" style="align-self: flex-start; margin-top: 2px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1A1C1E; background: #FFFFFF; color: #1A1C1E; font-size: 13px; font-weight: 600; cursor: pointer">Draft email</button>
+          </div>
+          <div class="card" style="display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; color: #1A1C1E; text-decoration: none">
+            <span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span style="font-weight: 600; font-size: 15px">Seattle Center Winterfest</span><span style="font-size: 12px; font-weight: 600; color: #5C6066; background: #F1EFE9; padding: 4px 8px; border-radius: 999px">5/10</span></span>
+            <span style="font-size: 13px; color: #5C6066">Sat, Jan 10 · $150 · waitlist only</span>
+            <span style="font-size: 12px; color: #8A4B08; font-weight: 500">Does not meet: 3+ weeks to prepare</span>
+            <button onClick="{{ draft3 }}" style="align-self: flex-start; margin-top: 2px; height: 40px; padding: 0 14px; border-radius: 10px; border: 1.5px solid #1A1C1E; background: #FFFFFF; color: #1A1C1E; font-size: 13px; font-weight: 600; cursor: pointer">Draft email</button>
+          </div>
+        </div>
+        <button style="align-self: flex-start; height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #D6D3CA; background: transparent; font-size: 14px; font-weight: 600; color: #1A1C1E; cursor: pointer">Show 2 more</button>
+      </section>
+    </div>
+    <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+      <div style="position: fixed; inset: 0; z-index: 10; background: rgba(26,28,30,.45); display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box">
+        <div role="dialog" aria-modal="true" aria-labelledby="draft-title" style="width: 100%; max-width: 920px; max-height: calc(100vh - 48px); overflow: auto; background: #F7F6F2; border-radius: 22px; box-shadow: 0 24px 64px rgba(26,28,30,.25); display: flex; flex-direction: column">
+          <div style="display: flex; align-items: flex-start; gap: 16px; padding: 22px 24px 18px; border-bottom: 1px solid #E3E1DA; background: #FFFFFF; position: sticky; top: 0; z-index: 1">
+            <div style="display: flex; flex-direction: column; gap: 4px; flex: 1">
+              <span style="font-size: 12px; font-weight: 600; color: #5C6066">{{ ev.name }} · {{ ev.date }}</span>
+              <h2 id="draft-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.2">Your first email, ready to edit</h2>
+              <span style="font-size: 13px; color: #5C6066">Clarity never sends anything. Fill in the orange bits, then send it yourself.</span>
+            </div>
+            <button onClick="{{ closeDraft }}" aria-label="Close" style="width: 44px; height: 44px; flex: none; border: none; border-radius: 12px; background: #F1EFE9; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+          </div>
+
+          <div style="padding: 20px 24px 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+            <section style="flex: 3 1 400px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; overflow: hidden">
+              <div style="display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; padding: 12px 18px; border-bottom: 1px solid #EFEDE7; font-size: 14px">
+                <span style="width: 60px; flex: none; color: #5C6066">{{ ev.toLabel }}</span>
+                <span style="font-weight: 500">{{ ev.to }}<a href="#" class="src" aria-label="Source: organizer's page">{{ ev.toSrc }}</a></span>
+              </div>
+              <div style="display: flex; gap: 12px; align-items: baseline; padding: 12px 18px; border-bottom: 1px solid #EFEDE7; font-size: 14px">
+                <label for="subj" style="width: 60px; flex: none; color: #5C6066">Subject</label>
+                <input id="subj" value="{{ ev.subject }}" style="flex: 1; min-width: 0; border: none; padding: 0; font-size: 14px; font-weight: 500; color: #1A1C1E; background: transparent; outline: none">
+              </div>
+              <div style="padding: 16px 18px; font-size: 15px; line-height: 1.6; display: flex; flex-direction: column; gap: 10px">
+                <p style="margin: 0">Hi <span class="fill">[organizer's name]</span>,</p>
+                <p style="margin: 0">{{ ev.hook }}</p>
+                <p style="margin: 0">Could we book one table? We'd bring <span class="fill">[how many]</span> cupcakes and can be set up an hour before opening.</p>
+                <p style="margin: 0">Thanks,<br><span class="fill">[your name]</span> · <span class="fill">[phone]</span></p>
+              </div>
+              <div style="padding: 12px 18px; border-top: 1px solid #EFEDE7; background: #FAF9F6; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+                <span style="font-size: 12px; color: #5C6066">{{ ev.words }} words · one hook, one ask</span>
+                <a href="#" style="margin-left: auto; height: 44px; padding: 0 16px; box-sizing: border-box; border-radius: 12px; border: 1.5px solid #1A1C1E; color: #1A1C1E; font-weight: 600; font-size: 14px; display: flex; align-items: center; text-decoration: none">{{ ev.openLabel }}</a>
+                <button onClick="{{ copy }}" style="height: 44px; padding: 0 18px; border-radius: 12px; border: none; background: #1A1C1E; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">{{ copyLabel }}</button>
+              </div>
+            </section>
+
+            <aside style="flex: 2 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="background: #EEF0FB; border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; color: #1E2350">
+                <span style="font-size: 11px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #3B47A8">Clarity suggests · why this angle</span>
+                <span>Your biggest gap from <a href="Competitors.dc.html" style="color: #2F3A94">Size up competitors</a>: no nearby stall sells gluten-free cupcakes.</span>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Before you pay anything</span>
+                <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 14px; padding: 2px 14px; font-size: 13px; line-height: 1.45">
+                  <sc-for list="{{ ev.tips }}" as="tip" hint-placeholder-count="3">
+                    <div style="display: flex; flex-direction: column; gap: 5px; padding: 11px 0; border-bottom: {{ tip.rule }}">
+                      <span class="{{ tip.cls }}">{{ tip.label }}</span>
+                      <span>{{ tip.text }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+              <span style="font-size: 12px; line-height: 1.6; color: #5C6066">Sources: <a href="#">{{ ev.sources }}</a></span>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":960}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { draft: (p.draftOpen ?? false) ? 0 : -1, copied: false }; }
+  renderVals() {
+    const tip = (kind, label, text) => ({ cls: 'tip tip-' + kind, label, text, rule: '1px solid #EFEDE7' });
+    // Sample content for the mockup.
+    const events = [
+      { name: 'Ballard Winter Night Market', date: 'Sat, Jan 24', toLabel: 'To', to: 'vendors@ballardnightmarket.org', toSrc: '3', openLabel: 'Open in Mail',
+        subject: 'Jan 24 market: dessert vendor application', words: 64,
+        hook: 'I run Ballard Cupcake Co., a few blocks from the Commons. Your Jan 24 vendor list has no gluten-free desserts yet, and that is what our regulars ask us for most.',
+        sources: '2 ballardnightmarket.org/vendors · 3 /contact · 4 instagram.com/ballardnightmarket',
+        tips: [tip('conflict', 'Conflict', 'Fee is $45 on the vendor page but $50 on Instagram. Ask which is right.'),
+               tip('missing', 'Not found', "Refund policy isn't published. Get it in writing first."),
+               tip('stall', 'At the stall', 'Put out a sign-up card: "Want first dibs on new flavors? Leave your email."')] },
+      { name: 'Fremont Makers Hall', date: 'Sat, Feb 7', toLabel: 'Apply at', to: 'fremontmakershall.org/apply (form)', toSrc: '5', openLabel: 'Open the form',
+        subject: 'Feb 7: gluten-free cupcake vendor', words: 58,
+        hook: "I run Ballard Cupcake Co. I saw you're booking food vendors for Feb 7 and didn't see a gluten-free bakery on last year's list.",
+        sources: '5 fremontmakershall.org/vendors',
+        tips: [tip('missing', 'Not found', 'Whether food vendors need their own health permit for this venue. Ask before you apply.'),
+               tip('stall', 'At the stall', 'Put out a sign-up card: "Want first dibs on new flavors? Leave your email."')] },
+      { name: 'Phinney Indoor Craft Fair', date: 'Sun, Feb 22', toLabel: 'To', to: 'hello@phinneycraftfair.org', toSrc: '6', openLabel: 'Open in Mail',
+        subject: 'Feb 22 fair: food vendor question', words: 61,
+        hook: "I run Ballard Cupcake Co. and would love to sell gluten-free cupcakes at your Feb 22 fair, if you're taking food vendors.",
+        sources: '6 phinneycraftfair.org',
+        tips: [tip('missing', 'Not found', "The table fee isn't published. Ask before you commit."),
+               tip('missing', 'Not confirmed', 'Whether the fair is fully indoors. One of your must-haves.')] },
+      { name: 'Seattle Center Winterfest', date: 'Sat, Jan 10', toLabel: 'Apply at', to: 'seattlecenter.com/winterfest-vendors (waitlist)', toSrc: '7', openLabel: 'Open the form',
+        subject: 'Winterfest waitlist: gluten-free cupcakes', words: 55,
+        hook: "I run Ballard Cupcake Co. I'd like to join the Winterfest vendor waitlist for gluten-free cupcakes in case a spot opens.",
+        sources: '7 seattlecenter.com/winterfest',
+        tips: [tip('conflict', 'Heads up', 'Less than 3 weeks to prepare, which breaks one of your must-haves.'),
+               tip('missing', 'Not found', 'The waitlist refund terms for the $150 fee.')] }
+    ];
+    const i = this.state.draft;
+    const ev = events[i < 0 ? 0 : i];
+    ev.tips[ev.tips.length - 1].rule = 'none';
+    const open = (n) => () => this.setState({ draft: n, copied: false });
+    return {
+      open: i >= 0, ev,
+      draft0: open(0), draft1: open(1), draft2: open(2), draft3: open(3),
+      closeDraft: () => this.setState({ draft: -1 }),
+      copy: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Copied ✓' : 'Copy email'
+    };
+  }
+}
+</script>
+</body>
+</html>

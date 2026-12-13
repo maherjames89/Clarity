@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarity: home, new idea</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B4F}a:hover{color:#174F3B}
+input,textarea,button{font:inherit}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;background:#E3F0EA;color:#1F6B4F;font-size:11px;font-weight:600;text-decoration:none;vertical-align:1px;margin-left:4px}
+.src:hover{background:#1F6B4F;color:#fff}
+.fill{background:#FBF0E1;color:#8A4B08;border-radius:4px;padding:0 3px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#3A3E42;text-decoration:none;font-size:14px;font-weight:500;min-height:44px;box-sizing:border-box}
+.nav a:hover{background:#EFEDE7}
+.card{transition:border-color .15s}.card:hover{border-color:#1A1C1E}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E3E1DA;border-radius:16px;background:#fff}
+.t th,.t td{border-bottom:1px solid #EFEDE7;padding:14px 16px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+.pc{display:flex;flex-direction:column;gap:2px}.pc .tag{font-size:12px;color:#5C6066}
+.m-same,.m-close{font-weight:600;font-variant-numeric:tabular-nums}.m-close{color:#2F3A94}
+.m-same::before,.m-close::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-sizing:border-box;background:#1F6B4F}
+.m-close::before{background:#fff;border:2px solid #3B47A8}
+.m-none,.m-np{color:#5C6066;border-bottom:1px dashed #8A8D91}
+.ch-up{font-size:12px;font-weight:600;color:#8A4B08;background:#FBF0E1;padding:3px 8px;border-radius:999px}.ch-none{color:#5C6066}
+.tip{align-self:flex-start;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}.tip-conflict{color:#8A4B08;background:#FBF0E1}.tip-missing{color:#5C6066;border:1px dashed #8A8D91;padding:1px 6px}.tip-stall{color:#1F6B4F;background:#E3F0EA}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #F7F6F2; color: #1A1C1E; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1A1C1E"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#F7F6F2" stroke-width="2.2"></circle><circle cx="14" cy="14" r="1.8" fill="#7FD1AE"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Clarity</span>
+    </div>
+    <a href="MainIdea.dc.html" style="padding: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; color: #1A1C1E; text-decoration: none">
+      <span style="font-size: 14px; font-weight: 600">Your idea</span>
+      <span style="font-size: 12px; color: #5C6066">Cupcake business · Ballard, Seattle</span>
+    </a>
+    <nav class="nav" aria-label="Jobs" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="HomeIdea.dc.html" aria-current="page" style="background: #1A1C1E; color: #FFFFFF">Home</a>
+      <a href="IdeaResult.dc.html">Test my idea</a>
+      <a href="Competitors.dc.html">Size up competitors</a>
+      <a href="Events.dc.html">Find events</a>
+      <a href="#">Saved results</a>
+    </nav>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 56px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+      <section style="display: flex; flex-direction: column; gap: 16px">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 38px; line-height: 1.1; letter-spacing: -0.01em">Let's see if your idea can work</h1>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <label for="ask" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Clarity</label>
+          <input id="ask" placeholder="Ask anything, e.g. what permits does a home bakery need in Seattle?" style="flex: 1 1 360px; min-width: 0; height: 56px; box-sizing: border-box; padding: 0 18px; border: 1.5px solid #D6D3CA; border-radius: 14px; background: #FFFFFF; font-size: 16px">
+          <button aria-label="Speak instead" style="width: 56px; height: 56px; border: 1.5px solid #D6D3CA; border-radius: 14px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+          <a href="IdeaResult.dc.html" style="height: 56px; padding: 0 24px; border-radius: 14px; background: #1A1C1E; color: #FFFFFF; font-weight: 600; font-size: 15px; display: flex; align-items: center; text-decoration: none">Go</a>
+        </div>
+        <span style="font-size: 13px; color: #5C6066">Start with the idea test. The other two are most useful once you have a verdict.</span>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+        <a href="IdeaResult.dc.html" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #1A1C1E; color: #FFFFFF; border: 1.5px solid #1A1C1E; border-radius: 18px; text-decoration: none">
+          <span style="display: flex; align-items: center; justify-content: space-between">
+            <span style="width: 44px; height: 44px; border-radius: 12px; background: #2C3034; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7FD1AE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"></path></svg></span>
+            <span style="font-size: 11px; font-weight: 600; color: #1A1C1E; background: #7FD1AE; padding: 4px 9px; border-radius: 999px">Start here</span>
+          </span>
+          <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 17px">Test my idea</span><span style="font-size: 14px; color: #C9CCCF">"Is this worth my money?"</span></span>
+        </a>
+        <a href="Competitors.dc.html" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FFFFFF; color: #1A1C1E; border: 1.5px solid #E3E1DA; border-radius: 18px; text-decoration: none">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: #F1EFE9; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 17px">Size up competitors</span><span style="font-size: 14px; color: #5C6066">"Who would I be up against, and what do they charge?"</span></span>
+        </a>
+        <a href="Running.dc.html" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 20px; background: #FFFFFF; color: #1A1C1E; border: 1.5px solid #E3E1DA; border-radius: 18px; text-decoration: none">
+          <span style="width: 44px; height: 44px; border-radius: 12px; background: #F1EFE9; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg></span>
+          <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-weight: 600; font-size: 17px">Find a market to test it</span><span style="font-size: 14px; color: #5C6066">"Where could I try it for a weekend first?"</span></span>
+        </a>
+      </div>
+
+      <section style="display: flex; flex-direction: column; gap: 14px">
+        <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">What the idea test gives you</h2>
+        <div style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 24px; font-size: 14px; line-height: 1.5">
+          <div style="display: flex; flex-direction: column; gap: 2px"><b>A plain verdict</b><span style="color: #5C6066">Go, test it first, or rethink, with the reasons.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b>Five factors, rated 1 to 5</b><span style="color: #5C6066">Demand, competition, startup costs, permits and pricing.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b>Real costs and permit rules</b><span style="color: #5C6066">From official Seattle and King County pages, with links.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 2px"><b>Cheap ways to test it</b><span style="color: #5C6066">Then a one-page plan built only on real numbers.</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

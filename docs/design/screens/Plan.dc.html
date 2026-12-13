@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clarity: business plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1F6B4F}a:hover{color:#174F3B}
+input,textarea,button{font:inherit}
+.src{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:5px;background:#E3F0EA;color:#1F6B4F;font-size:11px;font-weight:600;text-decoration:none;vertical-align:1px;margin-left:4px}
+.src:hover{background:#1F6B4F;color:#fff}
+.fill{background:#FBF0E1;color:#8A4B08;border-radius:4px;padding:0 3px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#3A3E42;text-decoration:none;font-size:14px;font-weight:500;min-height:44px;box-sizing:border-box}
+.nav a:hover{background:#EFEDE7}
+.card{transition:border-color .15s}.card:hover{border-color:#1A1C1E}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E3E1DA;border-radius:16px;background:#fff}
+.t th,.t td{border-bottom:1px solid #EFEDE7;padding:14px 16px;text-align:left;vertical-align:top}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+.pc{display:flex;flex-direction:column;gap:2px}.pc .tag{font-size:12px;color:#5C6066}
+.m-same,.m-close{font-weight:600;font-variant-numeric:tabular-nums}.m-close{color:#2F3A94}
+.m-same::before,.m-close::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;box-sizing:border-box;background:#1F6B4F}
+.m-close::before{background:#fff;border:2px solid #3B47A8}
+.m-none,.m-np{color:#5C6066;border-bottom:1px dashed #8A8D91}
+.ch-up{font-size:12px;font-weight:600;color:#8A4B08;background:#FBF0E1;padding:3px 8px;border-radius:999px}.ch-none{color:#5C6066}
+.tip{align-self:flex-start;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}.tip-conflict{color:#8A4B08;background:#FBF0E1}.tip-missing{color:#5C6066;border:1px dashed #8A8D91;padding:1px 6px}.tip-stall{color:#1F6B4F;background:#E3F0EA}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; background: #F7F6F2; color: #1A1C1E; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+  <aside style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid #E3E1DA; display: flex; flex-direction: column; gap: 20px">
+    <div style="display: flex; align-items: center; gap: 10px; padding: 0 8px">
+      <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="#1A1C1E"></rect><circle cx="14" cy="14" r="6" fill="none" stroke="#F7F6F2" stroke-width="2.2"></circle><circle cx="14" cy="14" r="1.8" fill="#7FD1AE"></circle></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 19px">Clarity</span>
+    </div>
+    <a href="MainIdea.dc.html" style="padding: 12px; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 12px; display: flex; flex-direction: column; gap: 2px; color: #1A1C1E; text-decoration: none">
+      <span style="font-size: 14px; font-weight: 600">Your idea</span>
+      <span style="font-size: 12px; color: #5C6066">Cupcake business · Ballard, Seattle</span>
+    </a>
+    <nav class="nav" aria-label="Jobs" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="HomeIdea.dc.html">Home</a>
+      <a href="IdeaResult.dc.html" aria-current="page" style="background: #1A1C1E; color: #FFFFFF">Test my idea</a>
+      <a href="Competitors.dc.html">Size up competitors</a>
+      <a href="Events.dc.html">Find events</a>
+      <a href="#">Saved results</a>
+    </nav>
+  </aside>
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px clamp(16px, 4vw, 48px) 56px">
+    <div style="max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <a href="IdeaResult.dc.html" style="align-self: flex-start; font-size: 12px; font-weight: 500; color: #5C6066; background: #FFFFFF; border: 1px solid #E3E1DA; padding: 5px 10px; border-radius: 999px; text-decoration: none">← From your idea test</a>
+          <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.1; letter-spacing: -0.01em">Your one-page plan</h1>
+          <p style="margin: 0; font-size: 15px; color: #5C6066">Built only on numbers we found. Orange gaps are yours to fill.</p>
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap">
+          <button style="height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid #D6D3CA; background: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Copy text</button>
+          <button style="height: 44px; padding: 0 16px; border-radius: 12px; border: none; background: #1A1C1E; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Download PDF</button>
+        </div>
+      </header>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <article style="flex: 3 1 480px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 18px; padding: 32px 36px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px; font-size: 15px; line-height: 1.6">
+          <div style="display: flex; flex-direction: column; gap: 4px; padding-bottom: 18px; border-bottom: 1px solid #EFEDE7">
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; line-height: 1.2">Gluten-free cupcakes, Ballard</span>
+            <span style="font-size: 13px; color: #5C6066">Business plan · Dec 13, 2026 · <span class="fill">[your name]</span></span>
+          </div>
+
+          <section style="display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">The idea</h2>
+            <p style="margin: 0">Fresh gluten-free cupcakes for Ballard, sold first at weekend markets, then from a shop if market sales hold up.</p>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Why now</h2>
+            <p style="margin: 0">Locals ask for gluten-free treats on Nextdoor and Reddit<a href="#" class="src">1</a><a href="#" class="src">2</a>, and none of the 5 bakeries within 2 miles sell them<a href="#" class="src">3</a>. Their cupcakes cost $3.75 to $6.25.</p>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 10px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Start-up costs</h2>
+            <table class="t" style="width: 100%; font-size: 14px; line-height: 1.45">
+              <thead>
+                <tr style="background: #FAF9F6; font-size: 12px; color: #5C6066">
+                  <th scope="col" style="width: 70%; font-weight: 600">First 3 months</th>
+                  <th scope="col" style="width: 30%; font-weight: 600; text-align: right">Cost</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row" style="font-weight: 500">Home baking permit</th><td style="text-align: right">$230<a href="#" class="src">4</a></td></tr>
+                <tr><th scope="row" style="font-weight: 500">Food handler card</th><td style="text-align: right">$10<a href="#" class="src">5</a></td></tr>
+                <tr><th scope="row" style="font-weight: 500">Shared kitchen, 8 hrs a week × 12</th><td style="text-align: right">$2,400<a href="#" class="src">6</a></td></tr>
+                <tr><th scope="row" style="font-weight: 500">6 market tables at $45</th><td style="text-align: right">$270<a href="#" class="src">7</a></td></tr>
+                <tr><th scope="row" style="font-weight: 500">Liability insurance</th><td style="text-align: right"><span class="fill">[quote]</span></td></tr>
+                <tr><th scope="row" style="font-weight: 500">Ingredients and boxes</th><td style="text-align: right"><span class="fill">[your cost]</span></td></tr>
+              </tbody>
+              <tfoot>
+                <tr style="background: #FAF9F6"><th scope="row" style="font-weight: 600; border-top: 1px solid #E3E1DA">Known so far</th><td style="text-align: right; font-weight: 600; border-top: 1px solid #E3E1DA">$2,910 + 2 gaps</td></tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Sales</h2>
+            <p style="margin: 0">Selling <span class="fill">[cupcakes per market day]</span> at <span class="fill">[your price]</span> across 6 markets.</p>
+            <p style="margin: 0; font-size: 13px; color: #5C6066">We don't guess sales. Count them at your first two markets and add them here.</p>
+          </section>
+
+          <section style="display: flex; flex-direction: column; gap: 6px">
+            <h2 style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #5C6066">Next 30 days</h2>
+            <ol style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px">
+              <li>Apply for the home baking permit and food handler card.</li>
+              <li>Book a shared kitchen with a separate gluten-free area.</li>
+              <li>Apply to two markets, then count sales.</li>
+            </ol>
+          </section>
+        </article>
+
+        <aside style="flex: 2 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+          <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">Fill the gaps</h2>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="g1" style="font-size: 13px; font-weight: 600">Cupcakes per market day</label>
+              <input id="g1" placeholder="e.g. 60" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #D6D3CA; border-radius: 10px; font-size: 15px">
+              <span style="font-size: 12px; color: #5C6066">How to get it: count at your first two markets.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="g2" style="font-size: 13px; font-weight: 600">Your price per cupcake</label>
+              <input id="g2" placeholder="e.g. $5.50" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #D6D3CA; border-radius: 10px; font-size: 15px">
+              <span style="font-size: 12px; color: #5C6066">Nearby range: $3.75 to $6.25.</span>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <label for="g3" style="font-size: 13px; font-weight: 600">Insurance quote</label>
+              <input id="g3" placeholder="e.g. $40 a month" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #D6D3CA; border-radius: 10px; font-size: 15px">
+              <span style="font-size: 12px; color: #5C6066">How to get it: ask two insurers for a market-vendor quote.</span>
+            </div>
+            <button style="height: 44px; border-radius: 12px; border: none; background: #1A1C1E; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Update the plan</button>
+          </section>
+
+          <section style="background: #FFFFFF; border: 1px solid #E3E1DA; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px">
+            <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600">Ask a follow-up</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px">
+              <button style="padding: 7px 11px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; cursor: pointer">What if I skip the shared kitchen?</button>
+              <button style="padding: 7px 11px; border-radius: 999px; border: 1px solid #D6D3CA; background: #FFFFFF; cursor: pointer">Which permit comes first?</button>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <label for="fq" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Your question</label>
+              <input id="fq" placeholder="Type or speak a question" style="flex: 1; min-width: 0; height: 44px; box-sizing: border-box; padding: 0 12px; border: 1.5px solid #D6D3CA; border-radius: 10px; font-size: 14px">
+              <button aria-label="Speak instead" style="width: 44px; height: 44px; border: 1.5px solid #D6D3CA; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A1C1E" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1300}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
