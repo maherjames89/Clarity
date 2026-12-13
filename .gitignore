@@ -9,3 +9,5 @@ trash/
 evals/results/
 tavily_cache_market.json
 market_watch.json
+.cache/
+.DS_Store

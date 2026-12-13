@@ -1,4 +1,4 @@
-"""Front end: the Streamlit chat screen. The agent lives in backend/."""
+"""Streamlit screen for Clarity. All the work happens in clarity/ (see clarity/engine.py)."""
 import base64
 import json
 import os
@@ -8,11 +8,12 @@ import streamlit as st
 
 st.set_page_config(page_title="Clarity", page_icon="assets/clarity-mark.png")
 
-from backend.agent import run_agent
-from backend.features import FEATURES, instructions_for
-from backend import config
-from backend.llm import model_id
-from backend.profile import read_business
+from clarity import config, plan
+from clarity.engine import run_job
+from clarity.jobs import JOBS
+from clarity.jobs.base import Business
+from clarity.llm import model_id
+from clarity.profile import read_business
 from frontend import RENDERERS
 from frontend.common import clean
 
@@ -42,13 +43,12 @@ def cancel_button():
     return slot
 
 
-def answer_live(provider, history, instructions="", report=None, extra_tools=()):
-    """Run the agent, showing searches and text as they arrive. Return (answer, searches, report data)."""
+def run_live(task):
+    """Run task(on_event), showing searches and text as they arrive. Return what task returns."""
     progress = st.empty()
     cancel = cancel_button()
     status = progress.status("Thinking...")
     live = st.empty()
-    result = {}
 
     def on_event(event, data):
         if event == "text":
@@ -58,7 +58,6 @@ def answer_live(provider, history, instructions="", report=None, extra_tools=())
             if data:
                 status.text(data)
         elif event == "report":
-            result["report"] = data
             status.update(label="Laying out results...")
         elif event == "search_start":
             status.update(label=f"Searching: {data}")
@@ -68,10 +67,7 @@ def answer_live(provider, history, instructions="", report=None, extra_tools=())
             status.update(label="Reading results...")
 
     try:
-        answer, searches = run_agent(
-            provider, history, on_event, instructions=instructions, report=report, extra_tools=extra_tools
-        )
-        return answer, searches, result.get("report")
+        return task(on_event)
     finally:
         cancel.empty()
         progress.empty()
@@ -95,65 +91,49 @@ if not available or not os.environ.get("TAVILY_API_KEY"):
 provider = st.sidebar.radio("Provider", available)
 st.sidebar.caption(f"Model: {model_id(provider)}")
 
-def feature_tab(provider, feature, business, area, details, context):
-    """One tab: an optional text box, a button, and the last result."""
-    extra = st.text_area(feature.EXTRA_LABEL, key=f"extra-{feature.NAME}") if feature.EXTRA_LABEL else ""
-    # A feature can offer checkboxes: OPTIONS = {key: (label, on by default, help)}.
+def job_tab(provider, job, business):
+    """One tab: an optional text box, the job's switches, a button, and the last result."""
+    extra = st.text_area(job.input_label, key=f"extra-{job.name}") if job.input_label else ""
     options = {
-        key: st.checkbox(label, value=on, key=f"option-{feature.NAME}-{key}", help=tip)
-        for key, (label, on, tip) in getattr(feature, "OPTIONS", {}).items()
+        key: st.checkbox(o.label, value=o.default, key=f"option-{job.name}-{key}", help=o.help)
+        for key, o in job.options.items()
     }
     saved = st.session_state.setdefault("results", {})
-    if st.button(feature.BUTTON, key=f"run-{feature.NAME}", type="primary"):
-        if not business.strip() or not area.strip():
+    if st.button(job.button, key=f"run-{job.name}", type="primary"):
+        if not business.name.strip() or not business.area.strip():
             st.warning("Fill in your business and neighborhood first.")
             return
-        question = feature.build_question(business, area, extra)
-        question += f"\n\n{context}"
-        if details.strip():
-            question += f"\n\nMore about my business or idea, in my own words: {details.strip()}"
-        instructions, extra_tools = instructions_for(feature.NAME), getattr(feature, "TOOLS", ())
-        if options:  # the feature turns its options into instructions and tools
-            more, extra_tools = feature.configure(options)
-            instructions += more
+        earlier = {name: found["report"] for name, found in saved.items() if found.get("report")}
         try:
-            answer, searches, report = answer_live(
-                provider, [{"role": "user", "content": question}], instructions, feature.Report, extra_tools
-            )
+            result = run_live(lambda on_event: run_job(
+                job.name, business, extra, options, earlier, provider=provider, on_event=on_event,
+            ))
         except anthropic.APIError as error:
             st.error(f"{provider} API error: {error.message}")
             return
-        if report and hasattr(feature, "after_run"):
-            report = feature.after_run(report, business, area, options, searches)
-        saved[feature.NAME] = {
-            "content": answer, "searches": searches, "report": report, "feature": feature.NAME,
-            "for": f"{business}, {area}", "details": details.strip(),
+        saved[job.name] = {
+            "content": result.answer, "searches": result.searches, "report": result.report, "feature": job.name,
+            "for": f"{business.name}, {business.area}", "business": business,
         }
-    if feature.NAME in saved:
-        st.caption(f"For {saved[feature.NAME]['for']}")
-        render(saved[feature.NAME])
-        if feature.NAME == "feasibility" and saved[feature.NAME]["report"]:
-            plan_and_follow_up(provider, saved[feature.NAME])
+    if job.name in saved:
+        st.caption(f"For {saved[job.name]['for']}")
+        render(saved[job.name])
+        if job.name == "feasibility" and saved[job.name]["report"]:
+            plan_and_follow_up(provider, saved[job.name])
 
 
 def plan_and_follow_up(provider, saved):
     """Under the feasibility results: a business plan built from them, and a chat about both."""
-    context = (
-        f"The owner's idea: {saved['for']}.\nIn their words: {saved['details'] or 'not given'}\n\n"
-        f"Feasibility results (JSON):\n{json.dumps(saved['report'], indent=1)}"
-    )
+    business, report = saved["business"], saved["report"]
     st.divider()
     st.markdown("### Business plan")
     if st.button("Turn this into a business plan", key="make-plan"):
         try:
-            plan, _, _ = answer_live(
-                provider, [{"role": "user", "content": "Write my one-page business plan."}],
-                f"{instructions_for('business_plan')}\n\n{context}",
-            )
+            saved["plan"] = run_live(lambda on_event: plan.write_plan(
+                business, report, provider=provider, on_event=on_event,
+            ))
         except anthropic.APIError as error:
             st.error(f"{provider} API error: {error.message}")
-        else:
-            saved["plan"] = plan
     if saved.get("plan"):
         with st.container(border=True):
             st.markdown(clean(saved["plan"]))
@@ -173,45 +153,17 @@ def plan_and_follow_up(provider, saved):
     if question:
         with st.chat_message("user"):
             st.markdown(clean(question))
-        if saved.get("plan"):
-            context += f"\n\nBusiness plan:\n{saved['plan']}"
-        history = [{"role": m["role"], "content": m["content"]} for m in chat]
         with st.chat_message("assistant"):
             try:
-                answer, searches, _ = answer_live(
-                    provider, history + [{"role": "user", "content": question}],
-                    f"{instructions_for('follow_up')}\n\n{context}",
-                )
+                answer, _ = run_live(lambda on_event: plan.follow_up(
+                    business, report, list(chat), question, saved.get("plan", ""), provider=provider,
+                    on_event=on_event,
+                ))
             except anthropic.APIError as error:
                 st.error(f"{provider} API error: {error.message}")
                 return
             st.markdown(clean(answer))
         chat += [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]
-
-
-def chat_tab(provider):
-    st.session_state.setdefault("messages", [])
-    conversation = st.container()
-    question = st.chat_input(config.INPUT_HINT, key="ask-anything")
-    with conversation:
-        for past in st.session_state.messages:
-            with st.chat_message(past["role"]):
-                render(past)
-        if not question:
-            return
-        user_message = {"role": "user", "content": question}
-        with st.chat_message("user"):
-            render(user_message)
-        history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
-        with st.chat_message("assistant"):
-            try:
-                answer, searches, _ = answer_live(provider, history + [user_message])
-            except anthropic.APIError as error:
-                st.error(f"{provider} API error: {error.message}")
-            else:
-                reply = {"role": "assistant", "content": answer, "searches": searches}
-                st.session_state.messages += [user_message, reply]
-                render(reply)
 
 
 def read_business_into_form(provider, link):
@@ -224,7 +176,7 @@ def read_business_into_form(provider, link):
             elif event == "search_done":
                 status.text(f"{data['query']} - {len(data['results'])} results")
         try:
-            found, _ = read_business(provider, link, on_event)
+            found, _ = read_business(link, provider=provider, on_event=on_event)
         except anthropic.APIError as error:
             cancel.empty()
             status.update(label="Couldn't read it", state="error")
@@ -270,11 +222,9 @@ if stage == EXISTING:
         help="What you sell, your prices, your goals right now. All the tabs use this.",
         key="biz-details", height=110,
     )
-    context = "I already run this business; it is open now."
-    if website.strip():
-        context += f" Our link: {website.strip()} (search it to learn what we sell and charge)."
+    profile = Business(business, area, details, "running", website)
     # A running business looks for events first; a new idea for it is the last tab.
-    order = [f for f in FEATURES if f.NAME != "feasibility"] + [f for f in FEATURES if f.NAME == "feasibility"]
+    order = [j for j in JOBS.values() if j.name != "feasibility"] + [JOBS["feasibility"]]
     labels = {"feasibility": "Test a new idea"}
 else:
     name_box, area_box = st.columns(2)
@@ -286,16 +236,12 @@ else:
         help="What you sell, your prices, who it's for, what makes it different. All the tabs use this.",
         height=110,
     )
-    context = "This is an idea: the business is not open yet, so read \"I run\" as \"I plan to run\"."
-    order, labels = FEATURES, {}
+    profile = Business(business, area, details, "idea")
+    order, labels = list(JOBS.values()), {"feasibility": "Feasibility"}
 st.caption("Tip: tap the microphone on your keyboard, or use dictation on your Mac, to talk instead of typing.")
 
 # key + on_change make the tabs stateful, so a button (like "Draft outreach for this") can switch tabs.
-extra_tabs = ["Ask anything"] if config.SHOW_ASK_ANYTHING else []
-tabs = st.tabs([labels.get(f.NAME, f.TITLE) for f in order] + extra_tabs, key="active_tab", on_change="rerun")
-for tab, feature in zip(tabs, order):
+tabs = st.tabs([labels.get(j.name, j.title) for j in order], key="active_tab", on_change="rerun")
+for tab, job in zip(tabs, order):
     with tab:
-        feature_tab(provider, feature, business, area, details, context)
-if config.SHOW_ASK_ANYTHING:
-    with tabs[-1]:
-        chat_tab(provider)
+        job_tab(provider, job, profile)

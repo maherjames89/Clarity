@@ -1,4 +1,7 @@
 anthropic>=1.0
-streamlit
-python-dotenv
 tavily-python
+python-dotenv
+pydantic>=2
+fastapi
+uvicorn
+streamlit

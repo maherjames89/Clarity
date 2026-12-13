@@ -37,7 +37,22 @@ https://github.com/user-attachments/assets/a418a912-cf06-4a8a-84ae-3d3a16571ca7
     cd Claude-Build-Event-Dec-2026
     python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
     cp .env.example .env   # add TAVILY_API_KEY and ANTHROPIC_API_KEY
-    .venv/bin/streamlit run app.py
+    .venv/bin/streamlit run app.py              # the app
+    .venv/bin/uvicorn clarity.api:app --port 8000   # or the API, for a web front end
+
+## Code layout
+All the work happens in `clarity/`, in three shared layers. A job only describes itself.
+
+| Layer | File | Does |
+|---|---|---|
+| Tavily | `clarity/tavily.py`, `clarity/cache.py` | The only code that calls Tavily: Search, Extract, Map, Crawl and Research, with one client and one SQLite cache that expires old answers and shares a fetch between runs asking the same thing |
+| Tools | `clarity/tools.py` | Every tool Claude can call, built on the Tavily layer. Jobs pick tools by name. Page-reading tools only open sites that already came up in the run |
+| Agent | `clarity/agent.py` | One function that runs Claude with tools: all the tool calls of a turn run at once, progress streams, the round limit holds and a run can be cancelled |
+| Jobs | `clarity/jobs/*.py` + `prompts/*.txt` | Each job is a question, a report shape, its tool names and switches, and any checks of its own |
+| Engine | `clarity/engine.py`, `clarity/grounding.py` | Runs any job, then checks every link in its report against the pages its tools really returned |
+| API | `clarity/api.py` | `GET /api/jobs`, `POST /api/jobs/{name}`, `/api/profile`, `/api/plan`, `/api/chat`. Long runs stream JSON lines; closing the connection cancels the run |
+
+To add a job, write `clarity/jobs/<name>.py` with a `JOB` and list it in `clarity/jobs/__init__.py`. The price watch also runs on its own: `python -m clarity.watch "Cupcake shop" "Ballard, Seattle"`.
 
 ## Quality checks
 Test cases are in evals/cases.jsonl, with at least one per feature. They check that answers cite sources, use only what was searched, and never invent dates, prices or contacts. Run one with:

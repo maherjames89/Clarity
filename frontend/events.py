@@ -14,7 +14,7 @@ from datetime import date
 
 import streamlit as st
 
-from backend.features.events import DISTANCES, EVENT_TYPES, NOT_PUBLISHED, event_photos, search_window
+from clarity.jobs.events import DISTANCES, EVENT_TYPES, NOT_PUBLISHED, search_window
 
 from .common import clean, safe_url
 
@@ -382,7 +382,7 @@ def render(data):
     narrowed = bool(must_haves) or f["max_fee"] is not None or f["dates"] or f["types"] or f["statuses"] \
         or f["min_score"] > 1 or len(f["distances"]) < len(DISTANCES)
     nice = prefs.get("nice_to_have", [])
-    photos = _photos(data["events"], sig)
+    photos = {e["url"]: e.get("photo", "") for e in data["events"]}  # found by the backend with the events
     shown = len(groups["match"]) + len(groups["verify"])
     count, order = st.columns([3, 2], vertical_alignment="bottom")
     count.markdown(f"#### {shown} {'opportunity' if shown == 1 else 'opportunities'}")
@@ -408,14 +408,3 @@ def render(data):
     if any(photos.values()):
         st.caption("Photos come from each event's own page. Pictures marked Illustration are stand-ins.")
 
-
-def _photos(events, sig):
-    """Look up photos once per set of results (one Tavily Extract call, cached). Filters never trigger it."""
-    key = f"events-photos-{sig}"
-    if key not in st.session_state:
-        try:
-            with st.spinner("Finding event photos..."):
-                st.session_state[key] = event_photos(events)
-        except Exception:  # photos are a nice-to-have; the cards work without them
-            st.session_state[key] = {}
-    return st.session_state[key]
